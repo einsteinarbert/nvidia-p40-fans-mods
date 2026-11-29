@@ -39,7 +39,7 @@ Nguyên lý failsafe: dùng **Module Relay 5V (1 kênh, kích mức CAO / High-l
               │      │                         ▼
               │      │                    Quạt +12V (Dây đỏ/vàng)
               │      │                    Quạt GND  (Dây đen) ───► GND 12V
-              │      │                    Quạt Tach (Dây xanh) ──► (Để trống hoặc đo RPM)
+              │      │                    Quạt Tach (Dây xanh) ──► [Diode 1N4148*] ──► Arduino D2 (đo RPM)
               ▼      ▼
          [ X9C103S: VW & VL ]
 ```
@@ -74,6 +74,22 @@ Nguyên lý failsafe: dùng **Module Relay 5V (1 kênh, kích mức CAO / High-l
 - Nối **`VH` chung với `VW`** → đưa vào **1 chân** của cổng cảm biến 10kΩ.
 - Nối **`VL`** → đưa vào **chân còn lại** của cổng cảm biến 10kΩ (ưu tiên chân `GND`/mức áp thấp hơn của cổng cảm biến).
 - Nếu cổng cảm biến có một chân nối `GND` của nguồn 12V, nối chung `GND` nguồn 12V với `GND` Arduino (kiểm tra kỹ trước bằng đồng hồ để tránh chập).
+
+### D. Chân Tach (Tachometer) của quạt ↔ Arduino Uno (`D2`) — Đo RPM & Cảnh báo kẹt/cháy quạt
+Chân **Tach** xuất xung vuông từ cảm biến Hall (thường **2 xung/vòng quay**) để đo RPM và phát hiện khi quạt bị kẹt/chết. Nếu không sử dụng, có thể để trống chân này và đặt `TACH_ENABLED = false` trong code Arduino.
+
+| Chân Arduino Uno | Kết nối | Ghi chú |
+|---|---|---|
+| `D2` (`INT0`, bật `INPUT_PULLUP`) | Dây **Tach** của quạt *(qua diode bảo vệ)* | Đọc xung tốc độ quay (RPM) |
+| `GND` | `GND` 12V của quạt | Cần chung mass để đo đúng xung Tach |
+
+> [!WARNING]
+> **Lưu ý an toàn bắt buộc khi đấu chân Tach:**
+> 1. **Chỉ đấu khi mạch điều tốc là loại High-side (giảm áp phía `+12V`, chung `GND` 0V):** Nếu mạch điều tốc điều khiển phía **`GND` (Low-side)**, chân `GND` của quạt bị nâng áp lơ lửng khi giảm tốc → tín hiệu Tach sẽ bị sai/nhiễu và có thể đưa áp cao về Arduino, **không nên nối thẳng**.
+> 2. **Kiểm tra điện áp chân Tach trước khi nối vào `D2`:** Phần lớn quạt PC dùng ngõ ra *open-collector* (chỉ kéo xuống `GND`), nhưng một số quạt server/công nghiệp có sẵn điện trở kéo lên **12V** bên trong. Dùng đồng hồ VOM đo giữa `Tach` và `GND` khi quạt chạy 12V:
+>    - Nếu ≤ `5V`: nối qua điện trở bảo vệ `1kΩ` vào `D2`.
+>    - Nếu > `5V` (ví dụ `12V`): **không nối trực tiếp!** Mắc thêm **1 diode chặn** (ví dụ `1N4148` hoặc `1N5819`): **Cathode (vạch trắng) hướng về dây `Tach` quạt, Anode hướng về `D2`** (Arduino bật `INPUT_PULLUP` 5V). Khi quạt kéo xuống `GND`, diode dẫn kéo `D2` về ~0V; khi quạt thả nổi lên `12V`, diode chặn ngược bảo vệ hoàn toàn cho `D2`.
+> 3. **Ngưỡng điện áp tối thiểu của cảm biến Hall:** Nếu giảm áp quạt quá thấp (thường < `5V–6V`), cảm biến Hall bên trong quạt có thể mất nguồn hoạt động ổn định làm RPM đọc về `0` hoặc sai số. Hãy đặt `FAN_MIN_PCT` đủ cao để quạt quay ổn định.
 
 ---
 

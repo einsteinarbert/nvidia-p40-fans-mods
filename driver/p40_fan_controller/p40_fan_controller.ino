@@ -1,16 +1,17 @@
 /*
- * P40 12V Blower Fan Controller - Arduino Uno + X9C103S + 5V Failsafe Relay
+ * P40 12V Blower Fan Controller - Arduino Uno + X9C103S + 5V Failsafe Relay + Tach RPM
  *
  * Dieu khien quat 12V muot ma theo nhiet do GPU tu nvidia-smi qua USB-UART.
- * - Dung thuat toan loc EMA + Fan Curve + PID + gioi han toc do chuyen buoc (Slew-rate).
- * - Failsafe cung & mem: mat tin hieu > 5s hoac qua nhiet (>= 88C) -> nha Relay ve NC (12V MAX)
- *   va keo X9C103S ve muc toc do toi da.
+ * - Loc EMA + Fan Curve + PID + gioi han toc do chuyen buoc (Slew-rate).
+ * - Doc chan Tach tren D2 (INT0) de tinh RPM va phat hien quat ket / chay.
+ * - Failsafe cung & mem: mat tin hieu > 5s, qua nhiet (>= 88C), hoac ket quat ->
+ *   nha Relay ve NC (12V MAX) va keo X9C103S ve muc toc do toi da.
  *
  * Lenh giao tiep Serial (115200 baud, ket thuc bang '\n'):
- *   T:62.5     -> Cap nhat nhiet do GPU (tu dong kich hoat che do AUTO)
+ *   T:62.5     -> Cap nhat nhiet do GPU (tu dong kich hoat che do AUTO neu khong bi khoa stall)
  *   RAW:45     -> Dat vi tri bien tro tho (0..99) de do/can chinh mach
  *   PCT:50     -> Dat phan tram toc do quat (0..100) thu cong
- *   AUTO       -> Quay lai che do tu dong theo nhiet do
+ *   AUTO       -> Quay lai che do tu dong theo nhiet do (xoa khoa stall)
  *   FAILSAFE   -> Ep ve che do an toan 100%
  *   STATUS     -> In trang thai hien tai
  */
@@ -18,6 +19,7 @@
 #include <Arduino.h>
 
 // ===================== CAU HINH CHAN KET NOI =====================
+const int PIN_TACH    = 2;   // Chan doc xung Tach cua quat (INT0, INPUT_PULLUP)
 const int PIN_RELAY   = 7;   // Chan dieu khien Relay 5V (LOW = NC = 12V MAX)
 const int PIN_X9C_CS  = 8;   // X9C103S CS  (tich cuc muc LOW)
 const int PIN_X9C_INC = 9;   // X9C103S INC (tren module thuong ghi nham la NC)
@@ -26,11 +28,20 @@ const int PIN_LED     = LED_BUILTIN;
 
 const bool RELAY_ACTIVE_HIGH = true; // true = kich muc HIGH, false = kich muc LOW
 
+// ===================== CAU HINH TACHOMETER (DO RPM) =====================
+// Dat TACH_ENABLED = false neu ban CHUA dau day Tach vao D2 (tranh bao loi ket quat gia)
+const bool TACH_ENABLED        = true;
+const bool TACH_STALL_FAILSAFE = true; // RPM = 0 qua lau -> nha Relay len 12V MAX
+const uint8_t TACH_PULSES_PER_REV = 2; // Chuan quat PC 3-pin/4-pin: 2 xung/vong
+const unsigned long TACH_SAMPLE_MS        = 1000; // Chu ky tinh RPM (ms)
+const unsigned long TACH_STALL_TIMEOUT_MS = 3000; // RPM = 0 lien tuc 3s -> ket/chay quat
+const unsigned long TACH_STARTUP_GRACE_MS = 4000; // Cho quat khoi dong sau boot/chuyen che do
+const unsigned long TACH_MIN_PULSE_US     = 500;  // Loc nhieu xung gia (> 60.000 RPM)
+
 // ===================== CAU HINH BIEN TRO X9C103S =====================
 // Mac dinh cho cam bien nhiet 10k NTC (dien tro cang THAP -> quat cang NHANH):
 //   Tap 0  (~40 Ohm)  -> Quat nhanh nhat (100%)
 //   Tap 99 (~10 kOhm) -> Quat cham nhat (MIN)
-// Neu mach cua ban chay nguoc lai (PTC / dau nguoc), chi can dao 2 gia tri nay:
 const int TAP_AT_MAX_SPEED = 0;
 const int TAP_AT_MIN_SPEED = 99;
 
@@ -40,24 +51,20 @@ const float TEMP_MAX      = 82.0f; // Nhiet do dat 100% quat (C)
 const float TEMP_TARGET   = 68.0f; // Nhiet do muc tieu cho bo bu PID (C)
 const float TEMP_CRITICAL = 88.0f; // Nguong qua nhiet khan cap -> Failsafe 12V MAX
 
-const float FAN_MIN_PCT   = 25.0f; // Toc do toi thieu (%) de luon giu luong gio qua P40
+const float FAN_MIN_PCT   = 25.0f; // Toc do toi thieu (%) de giu gio & cam bien Hall on dinh
 const float FAN_MAX_PCT   = 100.0f;
 
-// Bo loc lam muot nhiet do (EMA): nho hon = muot hon, lon hon = phan hoi nhanh hon
 const float TEMP_EMA_ALPHA = 0.25f;
 
-// He so PID (dong vai tro bu sai lech quanh TEMP_TARGET, ket hop voi Fan Curve)
 const float PID_KP = 1.2f;
 const float PID_KI = 0.08f;
 const float PID_KD = 0.6f;
 const float PID_OUT_MIN = -15.0f;
 const float PID_OUT_MAX =  30.0f;
 
-// Gioi han toc do buoc X9C103S (ms cho moi 1 tap, tong 100 tap)
-const unsigned long RAMP_UP_INTERVAL_MS   = 60;  // Tang toc: ~6 giay tu 0 -> 100%
-const unsigned long RAMP_DOWN_INTERVAL_MS = 180; // Giam toc: ~18 giay tu 100 -> 0% (rat muot)
+const unsigned long RAMP_UP_INTERVAL_MS   = 60;
+const unsigned long RAMP_DOWN_INTERVAL_MS = 180;
 
-// Thoi gian cho tin hieu PC (Watchdog)
 const unsigned long WATCHDOG_TIMEOUT_MS   = 5000;
 const unsigned long TELEMETRY_INTERVAL_MS = 1000;
 const unsigned long CONTROL_INTERVAL_MS   = 250;
@@ -72,13 +79,11 @@ public:
     pinMode(_cs, OUTPUT);
     pinMode(_inc, OUTPUT);
     pinMode(_ud, OUTPUT);
-    // Giu INC = LOW khi dua CS = HIGH de KHONG ghi EEPROM (tranh chai EEPROM)
     digitalWrite(_inc, LOW);
     digitalWrite(_cs, HIGH);
     digitalWrite(_ud, LOW);
   }
 
-  // Dua con truot ve vi tri 0 de dong bo vi tri vat ly khi khoi dong
   void homeToZero() {
     digitalWrite(_ud, LOW);
     digitalWrite(_cs, LOW);
@@ -90,7 +95,6 @@ public:
     _tap = 0;
   }
 
-  // Di chuyen ngay lap tuc (dung cho Failsafe / khoi dong)
   void setImmediate(int targetTap) {
     targetTap = constrain(targetTap, 0, 99);
     while (_tap != targetTap) {
@@ -98,7 +102,6 @@ public:
     }
   }
 
-  // Dich chuyen toi da 1 buoc ve phia targetTap
   bool stepToward(int targetTap) {
     targetTap = constrain(targetTap, 0, 99);
     if (_tap == targetTap) {
@@ -108,7 +111,7 @@ public:
     bool goUp = (targetTap > _tap);
     digitalWrite(_ud, goUp ? HIGH : LOW);
     digitalWrite(_cs, LOW);
-    delayMicroseconds(3); // t_DI setup
+    delayMicroseconds(3);
     pulseInc();
     digitalWrite(_cs, HIGH); // INC dang LOW -> khong luu EEPROM
 
@@ -123,7 +126,7 @@ private:
     digitalWrite(_inc, HIGH);
     delayMicroseconds(2);
     digitalWrite(_inc, LOW);
-    delayMicroseconds(100); // t_IW thoi gian on dinh bien tro
+    delayMicroseconds(100);
   }
 
   int _cs;
@@ -131,6 +134,18 @@ private:
   int _ud;
   int _tap;
 };
+
+// ===================== BIEN NGAT TACHOMETER =====================
+volatile uint32_t tachPulses = 0;
+volatile unsigned long lastTachPulseUs = 0;
+
+void onTachPulse() {
+  unsigned long nowUs = micros();
+  if (nowUs - lastTachPulseUs >= TACH_MIN_PULSE_US) {
+    tachPulses++;
+    lastTachPulseUs = nowUs;
+  }
+}
 
 // ===================== TRANG THAI HE THONG =====================
 enum ControlMode {
@@ -149,6 +164,14 @@ bool hasTempSample = false;
 float targetPct = 100.0f;
 int targetTap = TAP_AT_MAX_SPEED;
 
+// Trang thai Tachometer
+uint32_t currentRpm = 0;
+bool fanStalled = false;
+bool stallLatched = false; // Khoa failsafe neu da tung ket quat de tranh dao mach lien tuc
+unsigned long lastTachMs = 0;
+unsigned long lastNonZeroRpmMs = 0;
+unsigned long modeChangedMs = 0;
+
 // Bien PID
 float pidIntegral = 0.0f;
 float prevEmaTemp = 0.0f;
@@ -162,7 +185,6 @@ unsigned long lastTelemetryMs = 0;
 unsigned long lastLedMs = 0;
 bool ledState = false;
 
-// Bo dem nhan Serial (khong dung String de tranh phan manh RAM)
 char rxBuf[40];
 uint8_t rxLen = 0;
 
@@ -174,14 +196,12 @@ void setRelayControlled(bool enableController) {
 
 int pctToTap(float pct) {
   pct = constrain(pct, 0.0f, 100.0f);
-  // Noi suy tuyen tinh tu TAP_AT_MIN_SPEED (0%) -> TAP_AT_MAX_SPEED (100%)
   float tapF = (float)TAP_AT_MIN_SPEED +
                (pct / 100.0f) * (float)(TAP_AT_MAX_SPEED - TAP_AT_MIN_SPEED);
   return constrain((int)(tapF + 0.5f), 0, 99);
 }
 
 bool isMovingFaster(int current, int target) {
-  // Kiem tra xem buoc tiep theo co phai huong ve TAP_AT_MAX_SPEED hay khong
   return abs(target - TAP_AT_MAX_SPEED) < abs(current - TAP_AT_MAX_SPEED);
 }
 
@@ -193,6 +213,7 @@ void resetPid() {
 void enterFailsafe(const char *reason) {
   if (mode != MODE_FAILSAFE) {
     mode = MODE_FAILSAFE;
+    modeChangedMs = millis();
     setRelayControlled(false); // Nha Relay ve NC -> cap 12V truc tiep cho quat
     targetPct = 100.0f;
     targetTap = TAP_AT_MAX_SPEED;
@@ -222,7 +243,6 @@ float computeDesiredPct(float tempC, float dtSec) {
   float derivative = (dtSec > 0.001f) ? ((tempC - prevEmaTemp) / dtSec) : 0.0f;
   prevEmaTemp = tempC;
 
-  // Tich phan co anti-windup
   float candidateIntegral = pidIntegral + (error * dtSec);
   float candidatePid = (PID_KP * error) + (PID_KI * candidateIntegral) + (PID_KD * derivative);
   if (candidatePid > PID_OUT_MIN && candidatePid < PID_OUT_MAX) {
@@ -232,9 +252,7 @@ float computeDesiredPct(float tempC, float dtSec) {
   float pidTrim = constrain((PID_KP * error) + (PID_KI * pidIntegral) + (PID_KD * derivative),
                             PID_OUT_MIN, PID_OUT_MAX);
 
-  // Khi nhiet do thap hon TEMP_MIN nhieu, khong de PID giam duoi muc an toan
-  float combined = basePct + pidTrim;
-  return constrain(combined, FAN_MIN_PCT, FAN_MAX_PCT);
+  return constrain(basePct + pidTrim, FAN_MIN_PCT, FAN_MAX_PCT);
 }
 
 void sendStatus() {
@@ -252,11 +270,14 @@ void sendStatus() {
   Serial.print(F(",tap="));
   Serial.print(pot.currentTap());
   Serial.print(F(",relay="));
-  Serial.println(mode == MODE_FAILSAFE ? 0 : 1);
+  Serial.print(mode == MODE_FAILSAFE ? 0 : 1);
+  Serial.print(F(",rpm="));
+  Serial.print(TACH_ENABLED ? (long)currentRpm : -1L);
+  Serial.print(F(",stall="));
+  Serial.println(fanStalled ? 1 : 0);
 }
 
 void handleLine(char *line) {
-  // Xoa khoang trang / \r o cuoi
   size_t len = strlen(line);
   while (len > 0 && (line[len - 1] == '\r' || line[len - 1] == ' ' || line[len - 1] == '\t')) {
     line[--len] = '\0';
@@ -280,14 +301,15 @@ void handleLine(char *line) {
 
     lastPacketMs = millis();
 
-    // Kiem tra qua nhiet khan cap (co hysteresis 4C de tranh nhap nhay Relay)
     if (rawTemp >= TEMP_CRITICAL) {
       enterFailsafe("OVER_TEMP");
       return;
     }
 
-    if (mode == MODE_FAILSAFE && rawTemp <= (TEMP_CRITICAL - 4.0f)) {
+    if (mode == MODE_FAILSAFE && !stallLatched && rawTemp <= (TEMP_CRITICAL - 4.0f)) {
       mode = MODE_AUTO;
+      modeChangedMs = millis();
+      lastNonZeroRpmMs = modeChangedMs;
       resetPid();
       setRelayControlled(true);
       Serial.println(F("INFO:AUTO_ACTIVE"));
@@ -295,7 +317,11 @@ void handleLine(char *line) {
     Serial.println(F("OK"));
   } else if (strncmp(line, "RAW:", 4) == 0) {
     int tap = constrain(atoi(line + 4), 0, 99);
+    stallLatched = false;
+    fanStalled = false;
     mode = MODE_MANUAL;
+    modeChangedMs = millis();
+    lastNonZeroRpmMs = modeChangedMs;
     setRelayControlled(true);
     targetTap = tap;
     pot.setImmediate(tap);
@@ -303,15 +329,23 @@ void handleLine(char *line) {
     Serial.println(tap);
   } else if (strncmp(line, "PCT:", 4) == 0) {
     float pct = constrain(atof(line + 4), 0.0f, 100.0f);
+    stallLatched = false;
+    fanStalled = false;
     mode = MODE_MANUAL;
+    modeChangedMs = millis();
+    lastNonZeroRpmMs = modeChangedMs;
     setRelayControlled(true);
     targetPct = pct;
     targetTap = pctToTap(pct);
     Serial.print(F("OK:PCT="));
     Serial.println(pct, 1);
   } else if (strcmp(line, "AUTO") == 0) {
+    stallLatched = false;
+    fanStalled = false;
     mode = MODE_AUTO;
-    lastPacketMs = millis();
+    modeChangedMs = millis();
+    lastPacketMs = modeChangedMs;
+    lastNonZeroRpmMs = modeChangedMs;
     resetPid();
     setRelayControlled(true);
     Serial.println(F("OK:AUTO"));
@@ -334,8 +368,40 @@ void processSerial() {
     } else if (rxLen < sizeof(rxBuf) - 1) {
       rxBuf[rxLen++] = c;
     } else {
-      // Tran bo dem: bo dong loi
       rxLen = 0;
+    }
+  }
+}
+
+void updateTach(unsigned long now) {
+  if (!TACH_ENABLED) return;
+
+  unsigned long dtMs = now - lastTachMs;
+  if (dtMs < TACH_SAMPLE_MS) return;
+
+  lastTachMs = now;
+  noInterrupts();
+  uint32_t pulses = tachPulses;
+  tachPulses = 0;
+  interrupts();
+
+  currentRpm = (uint32_t)((pulses * 60000ULL) / ((uint64_t)dtMs * TACH_PULSES_PER_REV));
+
+  if (currentRpm > 0) {
+    lastNonZeroRpmMs = now;
+    if (fanStalled) {
+      fanStalled = false;
+      Serial.println(F("INFO:FAN_RECOVERED"));
+    }
+  } else if ((now - modeChangedMs >= TACH_STARTUP_GRACE_MS) &&
+             (now - lastNonZeroRpmMs >= TACH_STALL_TIMEOUT_MS)) {
+    if (!fanStalled) {
+      fanStalled = true;
+      Serial.println(F("WARN:FAN_STALL"));
+      if (TACH_STALL_FAILSAFE && mode != MODE_FAILSAFE) {
+        stallLatched = true;
+        enterFailsafe("FAN_STALL");
+      }
     }
   }
 }
@@ -348,9 +414,19 @@ void setup() {
   pinMode(PIN_LED, OUTPUT);
   digitalWrite(PIN_LED, HIGH);
 
+  pinMode(PIN_TACH, INPUT_PULLUP);
+  if (TACH_ENABLED) {
+    attachInterrupt(digitalPinToInterrupt(PIN_TACH), onTachPulse, FALLING);
+  }
+
   pot.begin();
   pot.homeToZero();
-  pot.setImmediate(TAP_AT_MAX_SPEED); // Dat bien tro ve muc max speed san sang
+  pot.setImmediate(TAP_AT_MAX_SPEED);
+
+  unsigned long now = millis();
+  lastTachMs = now;
+  lastNonZeroRpmMs = now;
+  modeChangedMs = now;
 
   Serial.begin(115200);
   Serial.println(F("BOOT:P40_FAN_CONTROLLER_READY"));
@@ -360,6 +436,7 @@ void loop() {
   unsigned long now = millis();
 
   processSerial();
+  updateTach(now);
 
   // 1. Kiem tra Watchdog trong che do AUTO
   if (mode == MODE_AUTO && (now - lastPacketMs > WATCHDOG_TIMEOUT_MS)) {
@@ -391,8 +468,8 @@ void loop() {
     }
   }
 
-  // 4. Den bao trang thai: nhay nhanh = Failsafe, nhay cham = AUTO/MANUAL
-  unsigned long ledPeriod = (mode == MODE_FAILSAFE) ? 150 : 1000;
+  // 4. Den bao trang thai: nhay nhanh = Failsafe/Stall, nhay cham = AUTO/MANUAL
+  unsigned long ledPeriod = (mode == MODE_FAILSAFE || fanStalled) ? 150 : 1000;
   if (now - lastLedMs >= ledPeriod) {
     lastLedMs = now;
     ledState = !ledState;

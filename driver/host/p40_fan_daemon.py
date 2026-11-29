@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
 Daemon đọc nhiệt độ GPU từ nvidia-smi và gửi sang Arduino Uno qua USB-UART.
+- Xuất trạng thái thời gian thực (bao gồm RPM từ chân Tach) ra JSON để p40-smi đọc.
+- Hiện hộp thoại cảnh báo trên Ubuntu Desktop khi phát hiện quạt kẹt/cháy (stall).
+
 Chạy trên Ubuntu 24.04 / 26.04 (cần gói: sudo apt install -y python3-serial).
 """
 
@@ -8,12 +11,15 @@ from __future__ import annotations
 
 import argparse
 import glob
+import json
 import logging
+import os
+import shutil
 import signal
 import subprocess
 import sys
 import time
-from typing import Optional
+from typing import Any, Dict, Optional
 
 try:
     import serial
@@ -26,9 +32,10 @@ except ImportError:
 
 LOG = logging.getLogger("p40-fan")
 RUNNING = True
+DEFAULT_STATUS_FILE = "/tmp/p40-fan-status.json"
 
 
-def handle_signal(signum: int, _frame) -> None:
+def handle_signal(signum: int, _frame: Any) -> None:
     global RUNNING
     LOG.info("Nhận tín hiệu %s, chuẩn bị dừng và đưa quạt về chế độ an toàn...", signum)
     RUNNING = False
@@ -102,8 +109,147 @@ def read_gpu_temp(gpu_index: str) -> Optional[float]:
     return max(temps) if temps else None
 
 
-def drain_serial_lines(ser: serial.Serial, log_stat: bool) -> None:
-    """Đọc các dòng phản hồi từ Arduino để tránh đầy buffer và ghi log cảnh báo."""
+def write_status_json(path: str, payload: Dict[str, Any]) -> None:
+    """Ghi trạng thái ra JSON theo kiểu atomic để p40-smi đọc không bị lỗi cắt nửa chừng."""
+    parent = os.path.dirname(os.path.abspath(path))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp_path = f"{path}.tmp.{os.getpid()}"
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, ensure_ascii=False)
+        os.chmod(tmp_path, 0o644)
+        os.replace(tmp_path, path)
+    except OSError as exc:
+        LOG.debug("Không ghi được status file %s: %s", path, exc)
+        try:
+            if os.path.exists(tmp_path):
+                os.unlink(tmp_path)
+        except OSError:
+            pass
+
+
+def parse_stat_line(text: str) -> Optional[Dict[str, Any]]:
+    """Phân tích chuỗi STAT,mode=AUTO,temp=54.2,...,rpm=2400,stall=0 từ Arduino."""
+    if not text.startswith("STAT,"):
+        return None
+    result: Dict[str, Any] = {}
+    for token in text[5:].split(","):
+        if "=" not in token:
+            continue
+        key, val = token.split("=", 1)
+        if key in ("temp", "ema", "pct"):
+            try:
+                result[key] = float(val)
+            except ValueError:
+                pass
+        elif key in ("tap", "relay", "rpm"):
+            try:
+                result[key] = int(val)
+            except ValueError:
+                pass
+        elif key == "stall":
+            result[key] = (val == "1")
+        else:
+            result[key] = val
+    return result
+
+
+def build_desktop_env() -> Dict[str, str]:
+    """Chuẩn bị biến môi trường DISPLAY/DBUS để popup GUI chạy được cả từ systemd."""
+    env = os.environ.copy()
+    uid = os.getuid()
+    runtime_dir = env.get("XDG_RUNTIME_DIR") or f"/run/user/{uid}"
+    if os.path.isdir(runtime_dir):
+        env.setdefault("XDG_RUNTIME_DIR", runtime_dir)
+        bus_path = os.path.join(runtime_dir, "bus")
+        if os.path.exists(bus_path):
+            env.setdefault("DBUS_SESSION_BUS_ADDRESS", f"unix:path={bus_path}")
+
+    if "DISPLAY" not in env:
+        x_sockets = sorted(glob.glob("/tmp/.X11-unix/X*"))
+        if x_sockets:
+            disp_num = os.path.basename(x_sockets[0]).lstrip("X")
+            env["DISPLAY"] = f":{disp_num}"
+        else:
+            env["DISPLAY"] = ":0"
+    return env
+
+
+class AlertManager:
+    """Hiển thị thông báo + hộp thoại cảnh báo trên Ubuntu Desktop có giới hạn tần suất."""
+
+    def __init__(self, enabled: bool, cooldown_sec: float) -> None:
+        self.enabled = enabled
+        self.cooldown_sec = cooldown_sec
+        self.last_alert_ts = 0.0
+        self.active_dialog: Optional[subprocess.Popen] = None
+
+    def notify_fan_stall(self, rpm: Optional[int], gpu_temp: Optional[float]) -> None:
+        if not self.enabled:
+            return
+        now = time.monotonic()
+        if now - self.last_alert_ts < self.cooldown_sec:
+            return
+        # Không mở thêm hộp thoại nếu hộp thoại trước đó chưa được đóng
+        if self.active_dialog is not None and self.active_dialog.poll() is None:
+            return
+
+        self.last_alert_ts = now
+        env = build_desktop_env()
+        temp_txt = f"{gpu_temp:.0f}°C" if gpu_temp is not None else "N/A"
+        rpm_txt = str(rpm) if rpm is not None else "0"
+        title = "CẢNH BÁO QUẠT TESLA P40"
+        body = (
+            f"Phát hiện quạt tản nhiệt P40 bị KẸT hoặc CHÁY (RPM = {rpm_txt})!\n"
+            f"Nhiệt độ GPU hiện tại: {temp_txt}.\n\n"
+            "Arduino đã chuyển Relay sang chế độ Failsafe 12V MAX.\n"
+            "Vui lòng kiểm tra ngay quạt, nguồn 12V và dây Tach!"
+        )
+
+        notify_bin = shutil.which("notify-send")
+        if notify_bin:
+            try:
+                subprocess.Popen(
+                    [notify_bin, "-u", "critical", "-i", "dialog-warning", title, body],
+                    env=env,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+            except OSError:
+                pass
+
+        for cmd_builder in (
+            lambda b: [b, "--error", f"--title={title}", f"--text={body}", "--no-wrap"],
+            lambda b: [b, "--error", body, "--title", title],
+            lambda b: [b, "-center", f"{title}\n\n{body}"],
+        ):
+            for name, idx in (("zenity", 0), ("kdialog", 1), ("xmessage", 2)):
+                binary = shutil.which(name)
+                if binary and (
+                    (name == "zenity" and idx == 0)
+                    or (name == "kdialog" and idx == 1)
+                    or (name == "xmessage" and idx == 2)
+                ):
+                    try:
+                        self.active_dialog = subprocess.Popen(
+                            cmd_builder(binary),
+                            env=env,
+                            stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL,
+                        )
+                        return
+                    except OSError:
+                        pass
+
+
+def drain_serial_lines(
+    ser: serial.Serial,
+    log_stat: bool,
+    state: Dict[str, Any],
+    alerts: AlertManager,
+) -> None:
+    """Đọc các dòng phản hồi từ Arduino, cập nhật state và kích hoạt cảnh báo nếu kẹt quạt."""
     while ser.in_waiting > 0:
         try:
             raw = ser.readline()
@@ -112,23 +258,54 @@ def drain_serial_lines(ser: serial.Serial, log_stat: bool) -> None:
         text = raw.decode("utf-8", errors="replace").strip()
         if not text:
             continue
-        if text.startswith("WARN:") or text.startswith("ERR:"):
+
+        if text.startswith("STAT,"):
+            parsed = parse_stat_line(text)
+            if parsed:
+                state.update(parsed)
+                if parsed.get("stall"):
+                    alerts.notify_fan_stall(parsed.get("rpm"), state.get("gpu_temp"))
+            if log_stat:
+                LOG.info("[Arduino] %s", text)
+        elif text.startswith("WARN:") or text.startswith("ERR:"):
             LOG.warning("[Arduino] %s", text)
+            if "FAN_STALL" in text:
+                state["stall"] = True
+                alerts.notify_fan_stall(state.get("rpm"), state.get("gpu_temp"))
         elif text.startswith("INFO:") or text.startswith("BOOT:"):
             LOG.info("[Arduino] %s", text)
-        elif text.startswith("STAT,") and log_stat:
-            LOG.info("[Arduino] %s", text)
+            if "FAN_RECOVERED" in text:
+                state["stall"] = False
 
 
 def run_loop(args: argparse.Namespace) -> int:
     ser: Optional[serial.Serial] = None
     last_stat_log = 0.0
+    alerts = AlertManager(enabled=not args.no_gui_alert, cooldown_sec=args.alert_cooldown)
+    state: Dict[str, Any] = {
+        "updated_at": time.time(),
+        "connected": False,
+        "port": None,
+        "gpu_index": args.gpu,
+        "gpu_temp": None,
+        "mode": "DISCONNECTED",
+        "ema": None,
+        "pct": None,
+        "tap": None,
+        "relay": None,
+        "rpm": None,
+        "stall": False,
+    }
 
     while RUNNING:
         # 1. Mở kết nối Serial nếu chưa kết nối
         if ser is None or not ser.is_open:
             port = args.port or find_arduino_port()
             if not port:
+                state["connected"] = False
+                state["mode"] = "DISCONNECTED"
+                state["updated_at"] = time.time()
+                write_status_json(args.status_file, state)
                 LOG.warning("Chưa tìm thấy cổng Serial của Arduino. Thử lại sau 2s...")
                 time.sleep(2.0)
                 continue
@@ -136,19 +313,26 @@ def run_loop(args: argparse.Namespace) -> int:
             try:
                 LOG.info("Đang kết nối Arduino tại %s (%d baud)...", port, args.baud)
                 ser = serial.Serial(port, args.baud, timeout=0.5, write_timeout=1.0)
-                # Mở cổng Serial trên Uno kích hoạt DTR reset -> chờ bootloader khởi động
-                time.sleep(2.2)
+                time.sleep(2.2)  # Chờ Uno reset qua DTR xong
                 ser.reset_input_buffer()
-                drain_serial_lines(ser, log_stat=True)
+                state["connected"] = True
+                state["port"] = port
+                drain_serial_lines(ser, log_stat=True, state=state, alerts=alerts)
             except (serial.SerialException, OSError) as exc:
                 LOG.error("Không mở được cổng %s: %s", port, exc)
                 ser = None
+                state["connected"] = False
+                state["mode"] = "DISCONNECTED"
+                state["updated_at"] = time.time()
+                write_status_json(args.status_file, state)
                 time.sleep(2.0)
                 continue
 
         # 2. Đọc nhiệt độ GPU
         gpu_idx = resolve_gpu_index(args.gpu, args.gpu_match)
         temp = read_gpu_temp(gpu_idx) if gpu_idx is not None else None
+        state["gpu_index"] = gpu_idx or args.gpu
+        state["gpu_temp"] = temp
 
         # 3. Gửi qua USB-UART sang Arduino
         try:
@@ -158,7 +342,6 @@ def run_loop(args: argparse.Namespace) -> int:
                 ser.flush()
                 LOG.debug("Sent: T:%.1f", temp)
             else:
-                # Không đọc được nhiệt độ -> ép Arduino về failsafe 12V MAX ngay
                 ser.write(b"FAILSAFE\n")
                 ser.flush()
                 LOG.warning("Không đọc được nhiệt độ GPU -> gửi FAILSAFE")
@@ -168,7 +351,11 @@ def run_loop(args: argparse.Namespace) -> int:
             show_stat = (now - last_stat_log) >= args.stat_interval
             if show_stat:
                 last_stat_log = now
-            drain_serial_lines(ser, log_stat=show_stat)
+            drain_serial_lines(ser, log_stat=show_stat, state=state, alerts=alerts)
+
+            state["connected"] = True
+            state["updated_at"] = time.time()
+            write_status_json(args.status_file, state)
         except (serial.SerialException, OSError) as exc:
             LOG.error("Mất kết nối Serial với Arduino: %s", exc)
             try:
@@ -176,17 +363,19 @@ def run_loop(args: argparse.Namespace) -> int:
             except OSError:
                 pass
             ser = None
+            state["connected"] = False
+            state["mode"] = "DISCONNECTED"
+            state["updated_at"] = time.time()
+            write_status_json(args.status_file, state)
             time.sleep(2.0)
             continue
 
-        # Nghỉ tới chu kỳ tiếp theo
         sleep_step = 0.2
         slept = 0.0
         while RUNNING and slept < args.interval:
             time.sleep(min(sleep_step, args.interval - slept))
             slept += sleep_step
 
-    # Khi dừng service sạch sẽ -> đưa Arduino về Failsafe 12V MAX
     if ser is not None and ser.is_open:
         try:
             ser.write(b"FAILSAFE\n")
@@ -196,6 +385,10 @@ def run_loop(args: argparse.Namespace) -> int:
         except OSError:
             pass
 
+    state["connected"] = False
+    state["mode"] = "STOPPED"
+    state["updated_at"] = time.time()
+    write_status_json(args.status_file, state)
     LOG.info("Đã dừng p40-fan daemon.")
     return 0
 
@@ -236,6 +429,22 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=10.0,
         help="Chu kỳ in dòng STAT từ Arduino ra log (giây, mặc định: 10.0).",
+    )
+    parser.add_argument(
+        "--status-file",
+        default=DEFAULT_STATUS_FILE,
+        help=f"Đường dẫn ghi file trạng thái JSON (mặc định: {DEFAULT_STATUS_FILE}).",
+    )
+    parser.add_argument(
+        "--alert-cooldown",
+        type=float,
+        default=60.0,
+        help="Thời gian giãn cách giữa các hộp thoại cảnh báo kẹt quạt (giây, mặc định: 60).",
+    )
+    parser.add_argument(
+        "--no-gui-alert",
+        action="store_true",
+        help="Tắt popup GUI cảnh báo (dùng cho server không có màn hình).",
     )
     parser.add_argument(
         "--verbose",
