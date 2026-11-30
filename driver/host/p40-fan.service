@@ -7,6 +7,7 @@ Wants=nvidia-persistenced.service
 Type=simple
 User=hieutt
 SupplementaryGroups=dialout
+Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/python3 /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40_fan_daemon.py --gpu-match P40 --interval 1.0
 Restart=always
 RestartSec=3

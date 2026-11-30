@@ -48,7 +48,8 @@ Nguyên lý failsafe: dùng **Module Relay 5V** đặt jumper ở mức **`H` (H
    Chân COM ──► Dây Dương (+12V) của Quạt
 
 3) CẢM BIẾN & TÍN HIỆU:
-   Cổng cảm biến 10kΩ (2 chân) [ Mạch điều tốc ] ◄──► X9C103S (VH+VW và VL)
+   X9C103S (nối tắt VH+VW) ──[ Điện trở 3.3kΩ ]──► Chân 1 cổng cảm biến 10kΩ [ Mạch điều tốc ]
+   X9C103S (VL)           ───────────────────────► Chân 2 cổng cảm biến 10kΩ [ Mạch điều tốc ]
    Arduino (5V / GND / D7)     ──► Relay (DC+ / DC- / IN)
    Arduino (5V / GND / D8,9,10)──► X9C103S (VCC / GND / CS,INC,U/D)
    Dây Tach của Quạt           ──► (Tạm bỏ trống bọc cách điện; hoặc qua diode 1N4148 vào D2)
@@ -71,7 +72,12 @@ Nguyên lý failsafe: dùng **Module Relay 5V** đặt jumper ở mức **`H` (H
 | `D9` | `INC` *(hay ghi nhầm là `NC`)* | Xung bước |
 | `D10` | `U/D` | Hướng tăng/giảm điện trở |
 
-*Đấu X9C103S vào cổng cảm biến 10kΩ:* chập **`VH` với `VW`** vào 1 chân cổng cảm biến; **`VL`** vào chân còn lại (ưu tiên chân `GND`).
+*Đấu X9C103S vào cổng cảm biến 10kΩ:* nối tắt **`VH` với `VW`** bằng dây dẫn, từ `VW` mắc nối tiếp **điện trở `3.3 kΩ`** vào 1 chân cổng cảm biến; **`VL`** nối thẳng vào chân còn lại (ưu tiên chân `GND`).
+
+> [!WARNING]
+> **Lưu ý chống sai số & mất bước trên X9C103S:**
+> - **Lỏng dây gây sai số / kẹt LED:** Dây dupont cắm breadboard rất dễ lỏng ở các chân `CS (D8)`, `INC/NC (D9)`, `U/D (D10)`, `5V/GND` hoặc `VW/VL` → làm chip đứng im một mức điện trở (ví dụ kẹt mãi ở LED 3) hoặc nhảy số ảo khi đo VOM. Nên hàn/cắm chắc chân; khi nghi ngờ hãy tháo rời khỏi bo FA01, đo nguội `VH ↔ VL` phải ra `8–12 kΩ` và chạy [test_x9c103s.ino](./test_x9c103s/test_x9c103s.ino) đo áp `VW` nhảy `0V → 5V`.
+> - **Dây dài nuốt xung tín hiệu `INC`:** Nếu đi dây tín hiệu quá dài hoặc điện dung ký sinh lớn, xung ngắn `2–5 µs` sẽ bị suy hao khiến X9C103S nuốt mất bước (chạy thiếu hoặc tụt hẳn về `0` khi đổi chiều). Firmware [p40_fan_controller.ino](./p40_fan_controller/p40_fan_controller.ino) đã đặt độ rộng xung chậm an toàn **`500 µs` (`1 kHz`)**, tuy nhiên vẫn nên giữ dây `D8/D9/D10` ngắn gọn (≤ `15–20 cm`).
 
 #### B. Arduino Uno ↔ Module Relay 5V (`SRD-05VDC-SL-C`, `5V DC - 220V AC`)
 | Arduino Uno | Relay | Ghi chú |
@@ -107,12 +113,12 @@ Nguyên lý failsafe: dùng **Module Relay 5V** đặt jumper ở mức **`H` (H
 3. **Nếu chạy Arduino IDE bản AppImage trên Ubuntu 24.04:** cài thêm `sudo apt install -y libfuse2t64`. *(Tránh bản Snap nếu bị sandbox chặn cổng USB.)*
 4. **Cài đặt bo điều tốc 9 LED (T3C FA01) & Nạp code ([p40_fan_controller.ino](./p40_fan_controller/p40_fan_controller.ino)):**
    - Gạt công tắc trên bo FA01 sang **`AUTO`**. Ở chế độ mặc định, bo FA01 chia 9 mức từ `25°C` (`< 25°C` tắt quạt) đến `45°C` (MAX). *(Lưu ý phần cứng: bo FA01 chịu dòng tối đa **`1.2A`**, kiểm tra tem quạt để tránh quá tải bo khi chạy lâu ở mức cao.)*
-   - Firmware dùng **bảng 9 mức cứng** `LEVEL_TEMP[]` / `LEVEL_TAP[]` (có trễ `1.5°C` khi hạ nhiệt và dịch từng tap mượt `60ms / 180ms`):
-     - `30°C → tap 99` · `35°C → tap 85` · `40°C → tap 75` · `45°C → tap 67` · `50°C → tap 59` · `60°C → tap 54` · `70°C → tap 50` · `75°C → tap 46` · `80°C → tap 41`.
+   - Firmware dùng **bảng 9 mức cứng** `LEVEL_TEMP[]` / `LEVEL_TAP[]` (cho cấu hình nối tắt `VH–VW` + mắc nối tiếp `3.3 kΩ` từ `VW` sang FA01, dịch tap mượt `120ms / 220ms`, trễ `1.5°C` khi hạ nhiệt):
+     - `30°C → 99` · `35°C → 88` · `40°C → 80` · `45°C → 74` · `50°C → 68` · `60°C → 52` · `70°C → 34` · `74.5°C → 16` · `≥ 79°C (Mức 9)` → `tap 0` + **nhả Relay về `NC` cấp thẳng 12V FULL SPEED**.
    - Chọn **Tools → Board → Arduino Uno**, **Tools → Port → `/dev/ttyACM0`** (hoặc `/dev/ttyUSB0`), rồi bấm **Upload**. *(Mặc định `TACH_ENABLED = false`; chỉ đổi thành `true` ở [dòng 33](./p40_fan_controller/p40_fan_controller.ino#L33) sau khi đã đấu dây Tach qua diode vào `D2`.)*
-5. **Chỉnh tay trực tiếp từng mức nếu LED lệch:**
-   - Mở Serial Monitor (`115200` baud, `Newline`), gửi thử `RAW:99`, `RAW:75`, `RAW:59`, `RAW:50`, `RAW:41` xem đèn LED trên bo sáng ở mức nào.
-   - Sửa thẳng 9 con số trong mảng `LEVEL_TAP[NUM_LEVELS]` ở [dòng 48](./p40_fan_controller/p40_fan_controller.ino#L48) cho khớp từng đèn `1..9` trên bo rồi Upload lại. *(Lưu ý: `tap = 99` (`10 kΩ`) là mức điện trở tối đa của X9C103S.)*
+5. **Chỉnh tay trực tiếp từng mức nếu cần:**
+   - Mở Serial Monitor (`115200` baud, `Newline`), gửi thử `RAW:99`, `RAW:80`, `RAW:52`, `RAW:16`, `RAW:0` xem đèn LED trên bo sáng ở mức nào.
+   - Sửa thẳng 9 con số trong mảng `LEVEL_TAP[NUM_LEVELS]` ở [dòng 49](./p40_fan_controller/p40_fan_controller.ino#L49) rồi Upload lại. *(Nếu muốn LED 8–9 sáng trực tiếp trên bo FA01 thay vì dùng Relay bypass ở mức 9, giảm trở nối tiếp từ `3.3 kΩ` xuống `2.2 kΩ`.)*
    - Gửi `T:55` → Relay đóng `tách` (`relay=1`), quạt chạy êm; đợi quá `5s` không gửi gì → tự về `FAILSAFE` (`relay=0`, quạt lên 12V MAX).
 
 ---
@@ -155,7 +161,7 @@ Nguyên lý failsafe: dùng **Module Relay 5V** đặt jumper ở mức **`H` (H
    # Giả lập cố định 75°C
    python3 /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40_fan_daemon.py --sim-temp 75 --stat-interval 1 --verbose
 
-   # Quét tự động cả 9 mức 30 -> 80°C (và 88°C failsafe), mỗi nấc 6 giây
-   python3 /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40_fan_daemon.py --test-sweep --stat-interval 1 --verbose
+   # Quét tự động cả 9 mức 30 -> 80°C rồi hạ xuống, mỗi nấc 8 giây
+   python3 /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40_fan_daemon.py --test-sweep --sweep-step-sec 8 --stat-interval 1 --verbose
    ```
    *(Nếu vẫn muốn ép tải nóng GPU thật trên Ubuntu: cài `sudo apt install -y glmark2` rồi chạy `glmark2 --run-forever`, hoặc dùng `gpu-burn` cho Tesla P40.)*

@@ -44,15 +44,16 @@ const unsigned long TACH_MIN_PULSE_US     = 500;  // Loc nhieu xung gia (> 60.00
 const int TAP_AT_MAX_SPEED = 0; // Dung cho Failsafe khan cap (dien tro nho nhat)
 
 const int NUM_LEVELS = 9;
-const float LEVEL_TEMP[NUM_LEVELS] = {30.0f, 35.0f, 40.0f, 45.0f, 50.0f, 60.0f, 70.0f, 75.0f, 80.0f};
-const int   LEVEL_TAP[NUM_LEVELS]  = {   99,    85,    75,    67,    59,    54,    50,    46,    41};
+const float LEVEL_TEMP[NUM_LEVELS] = {30.0f, 35.0f, 40.0f, 45.0f, 50.0f, 60.0f, 70.0f, 74.5f, 79.0f};
+// Map cho cau hinh noi tiep dien tro 3.3kOhm (tong tro = 3.3k + R(VW,VL)):
+const int   LEVEL_TAP[NUM_LEVELS]  = {   99,    88,    80,    74,    68,    52,    34,    16,     0};
 
 const float TEMP_HYSTERESIS = 1.5f;  // Tre 1.5C khi ha nhiet de tranh nhay LED o ranh gioi
 const float TEMP_CRITICAL   = 88.0f; // Nguong qua nhiet khan cap -> Failsafe 12V MAX
-const float TEMP_EMA_ALPHA  = 0.25f;
+const float TEMP_EMA_ALPHA  = 0.35f;
 
-const unsigned long RAMP_UP_INTERVAL_MS   = 60;
-const unsigned long RAMP_DOWN_INTERVAL_MS = 180;
+const unsigned long RAMP_UP_INTERVAL_MS   = 120;
+const unsigned long RAMP_DOWN_INTERVAL_MS = 220;
 
 const unsigned long WATCHDOG_TIMEOUT_MS   = 5000;
 const unsigned long TELEMETRY_INTERVAL_MS = 1000;
@@ -68,27 +69,22 @@ public:
     pinMode(_cs, OUTPUT);
     pinMode(_inc, OUTPUT);
     pinMode(_ud, OUTPUT);
-    digitalWrite(_inc, LOW);
+    digitalWrite(_inc, HIGH);
     digitalWrite(_cs, HIGH);
     digitalWrite(_ud, LOW);
   }
 
   void homeToZero() {
-    digitalWrite(_ud, LOW);
-    digitalWrite(_cs, LOW);
-    delayMicroseconds(5);
-    for (int i = 0; i < 105; i++) {
-      pulseInc();
-    }
-    digitalWrite(_cs, HIGH); // INC dang LOW -> khong luu EEPROM
+    moveSteps(105, false);
     _tap = 0;
   }
 
   void setImmediate(int targetTap) {
     targetTap = constrain(targetTap, 0, 99);
-    while (_tap != targetTap) {
-      stepToward(targetTap);
-    }
+    int diff = targetTap - _tap;
+    if (diff == 0) return;
+    moveSteps(abs(diff), diff > 0);
+    _tap = targetTap;
   }
 
   bool stepToward(int targetTap) {
@@ -98,12 +94,7 @@ public:
     }
 
     bool goUp = (targetTap > _tap);
-    digitalWrite(_ud, goUp ? HIGH : LOW);
-    digitalWrite(_cs, LOW);
-    delayMicroseconds(3);
-    pulseInc();
-    digitalWrite(_cs, HIGH); // INC dang LOW -> khong luu EEPROM
-
+    moveSteps(1, goUp);
     _tap += goUp ? 1 : -1;
     return true;
   }
@@ -111,10 +102,27 @@ public:
   int currentTap() const { return _tap; }
 
 private:
-  void pulseInc() {
+  // Xung cham 500us (1kHz) de day dupont/IC clone khong bao gio bi truot buoc
+  void moveSteps(int steps, bool goUp) {
+    if (steps <= 0) return;
     digitalWrite(_inc, HIGH);
-    delayMicroseconds(2);
-    digitalWrite(_inc, LOW);
+    digitalWrite(_ud, goUp ? HIGH : LOW);
+    delayMicroseconds(100);
+    digitalWrite(_cs, LOW);
+    delayMicroseconds(100);
+
+    for (int i = 0; i < steps; i++) {
+      digitalWrite(_inc, LOW); // Suon xuong dich 1 tap
+      delayMicroseconds(500);
+      if (i < steps - 1) {
+        digitalWrite(_inc, HIGH);
+        delayMicroseconds(500);
+      }
+    }
+
+    digitalWrite(_cs, HIGH); // Giu INC=LOW khi CS len HIGH de khong ghi EEPROM
+    delayMicroseconds(100);
+    digitalWrite(_inc, HIGH);
     delayMicroseconds(100);
   }
 
@@ -170,12 +178,14 @@ unsigned long lastRampMs = 0;
 unsigned long lastTelemetryMs = 0;
 unsigned long lastLedMs = 0;
 bool ledState = false;
+bool relayControlled = false;
 
 char rxBuf[40];
 uint8_t rxLen = 0;
 
 // ===================== HAM HO TRO =====================
 void setRelayControlled(bool enableController) {
+  relayControlled = enableController;
   bool level = enableController ? RELAY_ACTIVE_HIGH : !RELAY_ACTIVE_HIGH;
   digitalWrite(PIN_RELAY, level ? HIGH : LOW);
 }
@@ -240,7 +250,7 @@ void sendStatus() {
   Serial.print(F(",tap="));
   Serial.print(pot.currentTap());
   Serial.print(F(",relay="));
-  Serial.print(mode == MODE_FAILSAFE ? 0 : 1);
+  Serial.print(relayControlled ? 1 : 0);
   Serial.print(F(",rpm="));
   Serial.print(TACH_ENABLED ? (long)currentRpm : -1L);
   Serial.print(F(",stall="));
@@ -284,7 +294,7 @@ void handleLine(char *line) {
       targetPct = (currentLevel * 100.0f) / (float)(NUM_LEVELS - 1);
       targetTap = LEVEL_TAP[currentLevel];
       pot.setImmediate(targetTap);
-      setRelayControlled(true);
+      setRelayControlled(currentLevel < (NUM_LEVELS - 1));
       Serial.println(F("INFO:AUTO_ACTIVE"));
     }
     Serial.println(F("OK"));
@@ -424,6 +434,8 @@ void loop() {
       int lvl = selectLevelWithHysteresis(emaTemp);
       targetPct = (lvl * 100.0f) / (float)(NUM_LEVELS - 1);
       targetTap = LEVEL_TAP[lvl];
+      // Muc 9 (>= 79C): nha Relay ve NC cap thang 12V FULL SPEED
+      setRelayControlled(lvl < (NUM_LEVELS - 1));
     }
   }
 

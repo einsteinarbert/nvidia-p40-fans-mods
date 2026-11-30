@@ -297,8 +297,9 @@ def run_loop(args: argparse.Namespace) -> int:
         "stall": False,
     }
 
-    sweep_temps = [30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 75.0, 80.0, 88.0, 75.0, 60.0, 45.0]
+    sweep_temps = [30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 75.0, 80.0, 70.0, 50.0, 35.0]
     sweep_start: Optional[float] = None
+    last_sweep_idx = -1
 
     while RUNNING:
         # 1. Mở kết nối Serial nếu chưa kết nối
@@ -338,6 +339,9 @@ def run_loop(args: argparse.Namespace) -> int:
             step_idx = int((time.monotonic() - sweep_start) // args.sweep_step_sec) % len(sweep_temps)
             gpu_idx = "SIM"
             temp = sweep_temps[step_idx]
+            if step_idx != last_sweep_idx:
+                last_sweep_idx = step_idx
+                LOG.info("[TEST] Chuyển mốc giả lập %d/%d -> GPU = %.1f°C", step_idx + 1, len(sweep_temps), temp)
         elif args.sim_temp is not None:
             gpu_idx = "SIM"
             temp = args.sim_temp
