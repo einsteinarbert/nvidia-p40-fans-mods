@@ -1,98 +1,161 @@
-# Sơ đồ đấu nối phần cứng & Mạch an toàn (Failsafe 12V)
+# Hướng dẫn Phần cứng, Cài đặt & Vận hành Quạt P40 (Arduino Uno + X9C103S + `nvidia-smi`)
 
-Tài liệu này mô tả cách đấu nối **Arduino Uno + X9C103S + Mạch điều tốc 12V (cảm biến 10kΩ) + Quạt 3-pin** kèm **cầu chì 12V** và **mạch failsafe mặc định 12V MAX** khi không có tín hiệu từ Arduino.
-
----
-
-## 1. Lưu ý an toàn bắt buộc trước khi đấu
-
-1. **Chân `NC` trên module X9C103S thực chất là `INC` (Increment)** — cần nối vào chân digital của Arduino, **không** bỏ trống.
-2. **Kiểm tra điện áp cổng cảm biến 10kΩ trước khi nối X9C103S:**
-   - Cấp nguồn 12V cho mạch điều tốc (chưa cắm X9C103S), dùng đồng hồ VOM đo 2 chân cắm cảm biến nhiệt.
-   - X9C103S chỉ chịu được điện áp trên `VH`, `VW`, `VL` trong khoảng **`-5V` đến `+5V`** so với `GND` của nó.
-   - Nếu đo thấy điện áp ≤ `5V` (thường là `3.3V` hoặc `5V`) → đấu được trực tiếp. Nếu > `5V` → **không đấu trực tiếp**, phải dùng mạch phân áp hoặc cách ly.
-3. **Kiểm tra kiểu điều khiển của mạch điều tốc (High-side hay Low-side):**
-   - Đo thông mạch giữa chân `GND` nguồn 12V với chân `Fan -` (cực âm ra quạt) trên mạch điều tốc:
-     - Nếu `Fan -` thông thẳng ra `GND` → mạch điều chỉnh phía **`+12V` (High-side)** *(dùng phương án A bên dưới)*.
-     - Nếu `Fan +` thông thẳng ra `+12V` → mạch điều chỉnh phía **`GND` (Low-side)** *(dùng phương án B bên dưới)*.
+Tài liệu tổng hợp duy nhất cho toàn bộ hệ thống điều tốc quạt 12V cho GPU NVIDIA Tesla P40:
+- **Firmware Arduino:** [p40_fan_controller.ino](./p40_fan_controller/p40_fan_controller.ino)
+- **Daemon Ubuntu (`nvidia-smi` → USB):** [p40_fan_daemon.py](./host/p40_fan_daemon.py)
+- **CLI theo dõi giống `nvidia-smi`:** [p40_smi.py](./host/p40_smi.py)
+- **Systemd service:** [p40-fan.service](./host/p40-fan.service)
 
 ---
 
-## 2. Sơ đồ khối tổng thể (Kèm cầu chì & Failsafe Relay 5V)
+## 1. Kiểm tra an toàn bắt buộc trước khi đấu
 
-Nguyên lý failsafe: dùng **Module Relay 5V (1 kênh, kích mức CAO / High-level trigger)**:
-- Khi **mất điện Arduino / đang boot / treo / mất tín hiệu `nvidia-smi`**, chân điều khiển Relay ở mức `LOW` → Relay ở tiếp điểm **NC (Thường đóng)** → Quạt nhận **trực tiếp 12V (chạy 100% MAX)**.
-- Khi **Arduino nhận đều dữ liệu nhiệt độ hợp lệ**, chân Relay kéo lên `HIGH` → Relay chuyển sang **NO (Thường mở)** → Quạt chạy qua **mạch điều tốc**.
+1. **Chân `NC` trên module X9C103S thực chất là `INC` (Increment):** phải nối vào `D9` của Arduino, **không** bỏ trống.
+2. **Đo điện áp cổng cảm biến 10kΩ trước khi nối X9C103S:**
+   - Cấp 12V cho mạch điều tốc (chưa cắm X9C103S), đo DC giữa 2 chân jack cảm biến nhiệt.
+   - X9C103S chỉ chịu được `-5V` đến `+5V` trên `VH`/`VW`/`VL`. Nếu đo thấy `≤ 5V` (thường `3.3V` hoặc `5V`) → đấu được trực tiếp; nếu `> 5V` → phải qua mạch phân áp hoặc cách ly.
+3. **Kiểm tra kiểu mạch điều tốc (High-side hay Low-side):**
+   - Đo thông mạch giữa chân `IN-` (`GND` nguồn 12V) với chân `Out-` (`Fan-`) của mạch điều tốc:
+     - Nếu thông thẳng (`0Ω`) → mạch **High-side** (điều chỉnh dây `+12V`, dùng **Phương án A**).
+     - Nếu `IN+` (`+12V`) thông thẳng ra `Out+` (`Fan+`) → mạch **Low-side** (điều chỉnh dây `GND`, dùng **Phương án B**).
+4. **Chọn cầu chì 12V:** chọn cầu chì có dòng cắt khoảng **`1.5 ×` dòng định mức trên tem quạt** (thường **3A – 5A** cho quạt blower 12V).
+
+---
+
+## 2. Sơ đồ đấu nối & Mạch an toàn (Failsafe 12V MAX)
+
+Nguyên lý failsafe: dùng **Module Relay 5V** đặt jumper ở mức **`H` (HIGH)**:
+- Khi **mất điện Arduino / đang boot / treo / chưa chạy script Ubuntu (`D7 = LOW`)**: Relay ở tiếp điểm **`NC`** → quạt nhận thẳng **12V (chạy 100% MAX)**.
+- Khi **Ubuntu gửi đều `nvidia-smi` (`D7 = HIGH`)**: Relay đóng sang **`NO`** → quạt chạy êm qua **mạch điều tốc + X9C103S**.
+
+### Phương án A — Mạch điều tốc High-side (phổ biến, chung `GND`)
+*(Relay chỉ đóng cắt **duy nhất 1 dây `+12V`** của quạt.)*
 
 ```text
-+12V PSU ──[ Cầu chì 3A–5A ]──┬──────────────────────────────────┐
-                              │                                  │
-                              ▼                                  ▼
-                    [ Mạch điều tốc 12V ]               Relay Chân NC (Thường đóng)
-                     │        │        │                         │
-           Cảm biến  │        │ Out+   │ Out-                    │
-           10kΩ (2p) │        │        ▼                         │
-              │      │        │     (GND / Fan-)                 │
-              │      │        ▼                                  │
-              │      │   Relay Chân NO ──► [ Relay COM ] ◄───────┘
-              │      │                         │
-              │      │                         ▼
-              │      │                    Quạt +12V (Dây đỏ/vàng)
-              │      │                    Quạt GND  (Dây đen) ───► GND 12V
-              │      │                    Quạt Tach (Dây xanh) ──► [Diode 1N4148*] ──► Arduino D2 (đo RPM)
-              ▼      ▼
-         [ X9C103S: VW & VL ]
+1) NGUỒN 12V & CẦU CHÌ:
+   +12V PSU ──[ Cầu chì 3A–5A ]──┬──► Chân IN+  [ Mạch điều tốc 12V ]
+                                 └──► Chân NC   [ Relay 5V ]
+
+   GND PSU  ─────────────────────┬──► Chân IN-  [ Mạch điều tốc 12V ]
+                                 ├──► Chân Out- [ Mạch điều tốc 12V ] *(nối chung GND)*
+                                 ├──► Dây Âm (GND) của Quạt
+                                 └──► GND Arduino Uno
+   *(Nối chung Out-, dây Âm quạt và GND PSU cùng điểm giúp dòng chạy thẳng khi Relay ở NC mà không đi vòng qua mạch đồng của bo điều tốc.)*
+
+2) CỤM TIẾP ĐIỂM RELAY (bên trái module — chỉ 1 dây dương cấp cho quạt):
+   Chân NC  ◄── +12V trực tiếp (sau cầu chì)
+   Chân NO  ◄── Chân Out+ của [ Mạch điều tốc 12V ]
+   Chân COM ──► Dây Dương (+12V) của Quạt
+
+3) CẢM BIẾN & TÍN HIỆU:
+   Cổng cảm biến 10kΩ (2 chân) [ Mạch điều tốc ] ◄──► X9C103S (VH+VW và VL)
+   Arduino (5V / GND / D7)     ──► Relay (DC+ / DC- / IN)
+   Arduino (5V / GND / D8,9,10)──► X9C103S (VCC / GND / CS,INC,U/D)
+   Dây Tach của Quạt           ──► (Tạm bỏ trống bọc cách điện; hoặc qua diode 1N4148 vào D2)
 ```
-*(Sơ đồ trên áp dụng cho **Phương án A - mạch điều tốc High-side**; nếu mạch là **Low-side**, đổi Relay sang cắt/nối dây `Quạt -`: `COM → Quạt -`, `NC → GND 12V`, `NO → Out - của mạch điều tốc`, còn `Quạt +` nối thẳng sau cầu chì `+12V`.)*
 
----
+### Phương án B — Mạch điều tốc Low-side (chung `+12V`, điều chỉnh dây `GND`)
+- Dây Dương (`+12V`) của Quạt nối thẳng với `Out+` của mạch điều tốc / sau **cầu chì `+12V`** (không qua Relay).
+- Relay **`NC`** ← `GND PSU` (và `IN-` của mạch điều tốc).
+- Relay **`NO`** ← chân `Out-` (`Fan-`) của mạch điều tốc.
+- Relay **`COM`** → Dây Âm (`GND`) của Quạt.
 
-## 3. Bảng nối dây chi tiết
+### Bảng nối dây chi tiết
 
-### A. Arduino Uno ↔ Module X9C103S
-| Chân Arduino Uno | Chân X9C103S | Ghi chú |
+#### A. Arduino Uno ↔ X9C103S
+| Arduino Uno | X9C103S | Ghi chú |
 |---|---|---|
 | `5V` | `VCC` | Nguồn nuôi X9C103S |
 | `GND` | `GND` | Mass chung |
-| `D8` | `CS` | Chip Select (tích cực mức LOW) |
-| `D9` | `INC` *(trên mạch hay ghi nhầm là `NC`)* | Xung bước (sườn xuống) |
+| `D8` | `CS` | Chip Select (tích cực `LOW`) |
+| `D9` | `INC` *(hay ghi nhầm là `NC`)* | Xung bước |
 | `D10` | `U/D` | Hướng tăng/giảm điện trở |
 
-### B. Arduino Uno ↔ Relay 5V & LED báo trạng thái
-| Chân Arduino Uno | Kết nối | Ghi chú |
+*Đấu X9C103S vào cổng cảm biến 10kΩ:* chập **`VH` với `VW`** vào 1 chân cổng cảm biến; **`VL`** vào chân còn lại (ưu tiên chân `GND`).
+
+#### B. Arduino Uno ↔ Module Relay 5V (`SRD-05VDC-SL-C`, `5V DC - 220V AC`)
+| Arduino Uno | Relay | Ghi chú |
 |---|---|---|
-| `5V` | `VCC` Relay | Nguồn cuộn hút Relay |
-| `GND` | `GND` Relay | Mass chung |
-| `D7` | `IN` Relay | Kích mức `HIGH` để cho phép điều tốc; `LOW` = bypass 12V MAX |
-| `D13` (`LED_BUILTIN`) | *(Có sẵn trên board)* | Sáng/nháy chậm = Bình thường; Nháy nhanh = Failsafe |
+| `5V` | `DC+` *(hoặc `VCC`)* | Nguồn **5V** nuôi cuộn hút *(không cấp 12V vào đây)* |
+| `GND` | `DC-` *(hoặc `GND`)* | Mass chung |
+| `D7` | `IN` | Cắm jumper ở chân **`H`** (`HIGH` để điều tốc, `LOW` = 12V MAX) |
+| `D13` (`LED_BUILTIN`) | *(Có sẵn)* | Nháy chậm (1s) = đang nhận `AUTO`; nháy nhanh (0.15s) = `FAILSAFE` |
 
-> **Lưu ý nếu dùng Relay kích mức THẤP (Low-level trigger):**
-> Chỉnh jumper trên module Relay sang `HIGH`, hoặc sửa `#define RELAY_ACTIVE_HIGH false` trong code Arduino. Lưu ý: nếu dùng loại kích `LOW` thuần (không có opto/jumper), khi Arduino mất nguồn thì chân IO thả nổi vẫn an toàn về `NC`, nhưng lúc Arduino đang boot cần đảm bảo không vô tình kéo xuống `LOW`. Khuyên dùng **Relay kích `HIGH`** với điện trở kéo xuống `10kΩ` từ `D7` xuống `GND` để chắc chắn tuyệt đối.
+- Cụm `NO / COM / NC` cách ly hoàn toàn với cuộn hút `5V` và chịu tải tới `10A 30V DC` nên đóng cắt `12V` hoàn toàn bình thường.
+- Nếu chỉ có con Relay rời 5 chân (không có bo mạch kích), **không** nối thẳng vào `D7` mà phải qua transistor NPN (`2N2222`/`S8050`) + trở `1kΩ` + diode chống xung ngược `1N4007`.
 
-### C. X9C103S ↔ Cổng cảm biến nhiệt 10kΩ (Mạch điều tốc)
-Đấu kiểu **biến trở 2 chân (Rheostat)**:
-- Nối **`VH` chung với `VW`** → đưa vào **1 chân** của cổng cảm biến 10kΩ.
-- Nối **`VL`** → đưa vào **chân còn lại** của cổng cảm biến 10kΩ (ưu tiên chân `GND`/mức áp thấp hơn của cổng cảm biến).
-- Nếu cổng cảm biến có một chân nối `GND` của nguồn 12V, nối chung `GND` nguồn 12V với `GND` Arduino (kiểm tra kỹ trước bằng đồng hồ để tránh chập).
-
-### D. Chân Tach (Tachometer) của quạt ↔ Arduino Uno (`D2`) — Đo RPM & Cảnh báo kẹt/cháy quạt
-Chân **Tach** xuất xung vuông từ cảm biến Hall (thường **2 xung/vòng quay**) để đo RPM và phát hiện khi quạt bị kẹt/chết. Nếu không sử dụng, có thể để trống chân này và đặt `TACH_ENABLED = false` trong code Arduino.
-
-| Chân Arduino Uno | Kết nối | Ghi chú |
-|---|---|---|
-| `D2` (`INT0`, bật `INPUT_PULLUP`) | Dây **Tach** của quạt *(qua diode bảo vệ)* | Đọc xung tốc độ quay (RPM) |
-| `GND` | `GND` 12V của quạt | Cần chung mass để đo đúng xung Tach |
-
-> [!WARNING]
-> **Lưu ý an toàn bắt buộc khi đấu chân Tach:**
-> 1. **Chỉ đấu khi mạch điều tốc là loại High-side (giảm áp phía `+12V`, chung `GND` 0V):** Nếu mạch điều tốc điều khiển phía **`GND` (Low-side)**, chân `GND` của quạt bị nâng áp lơ lửng khi giảm tốc → tín hiệu Tach sẽ bị sai/nhiễu và có thể đưa áp cao về Arduino, **không nên nối thẳng**.
-> 2. **Kiểm tra điện áp chân Tach trước khi nối vào `D2`:** Phần lớn quạt PC dùng ngõ ra *open-collector* (chỉ kéo xuống `GND`), nhưng một số quạt server/công nghiệp có sẵn điện trở kéo lên **12V** bên trong. Dùng đồng hồ VOM đo giữa `Tach` và `GND` khi quạt chạy 12V:
->    - Nếu ≤ `5V`: nối qua điện trở bảo vệ `1kΩ` vào `D2`.
->    - Nếu > `5V` (ví dụ `12V`): **không nối trực tiếp!** Mắc thêm **1 diode chặn** (ví dụ `1N4148` hoặc `1N5819`): **Cathode (vạch trắng) hướng về dây `Tach` quạt, Anode hướng về `D2`** (Arduino bật `INPUT_PULLUP` 5V). Khi quạt kéo xuống `GND`, diode dẫn kéo `D2` về ~0V; khi quạt thả nổi lên `12V`, diode chặn ngược bảo vệ hoàn toàn cho `D2`.
-> 3. **Ngưỡng điện áp tối thiểu của cảm biến Hall:** Nếu giảm áp quạt quá thấp (thường < `5V–6V`), cảm biến Hall bên trong quạt có thể mất nguồn hoạt động ổn định làm RPM đọc về `0` hoặc sai số. Hãy đặt `FAN_MIN_PCT` đủ cao để quạt quay ổn định.
+#### C. Arduino Uno (`D2`) ↔ Chân Tach quạt *(Tùy chọn đo RPM & cảnh báo kẹt quạt)*
+- **Nếu chưa đấu dây Tach:** để trống chân `D2`, bọc cách điện dây Tach của quạt và đặt `const bool TACH_ENABLED = false;` ở dòng `33` trong [p40_fan_controller.ino](./p40_fan_controller/p40_fan_controller.ino#L33).
+- **Nếu muốn dùng:** chỉ đấu khi mạch điều tốc là **High-side** (chung `GND`). Đo áp dây `Tach` với `GND` lúc quạt quay 12V:
+  - Nếu `≤ 5V`: nối qua trở `1kΩ` vào `D2`.
+  - Nếu `> 5V` (`12V`): **bắt buộc** mắc nối tiếp diode chặn thường như `1N4148` / `1N4007` / `1N5819` (**đầu vạch trắng/Cathode hướng về dây `Tach` quạt, đầu không vạch/Anode hướng về `D2`**). Không dùng Zener áp cao kiểu kẹp xuống `GND`.
 
 ---
 
-## 4. Chọn cầu chì 12V
-- Xem dòng định mức (`A`) ghi trên tem quạt (ví dụ quạt blower `BFB1012VH-AF00`).
-- Chọn cầu chì ống thủy tinh hoặc cầu chì ô tô có dòng cắt khoảng **`1.5 ×` dòng định mức của quạt** (thường **3A – 5A** với quạt server 12V công suất cao), mắc nối tiếp ngay đầu dây `+12V` từ nguồn PSU trước khi vào cả mạch điều tốc lẫn chân `NC` của Relay.
+## 3. Cài Arduino IDE trên Ubuntu 24.04 & Nạp firmware
+
+1. **Cấp quyền cổng Serial (bắt buộc):**
+   ```bash
+   sudo usermod -aG dialout $USER
+   ```
+   *(Sau đó **đăng xuất và đăng nhập lại** để có hiệu lực.)*
+2. **Nếu dùng Uno clone chip CH340 (`/dev/ttyUSB0`) bị mất cổng do `brltty`:**
+   ```bash
+   sudo dmesg | grep -iE "ch341|brltty|ttyUSB|ttyACM"
+   sudo apt remove -y brltty   # Nếu thấy brltty xung đột với ch341
+   ```
+3. **Nếu chạy Arduino IDE bản AppImage trên Ubuntu 24.04:** cài thêm `sudo apt install -y libfuse2t64`. *(Tránh bản Snap nếu bị sandbox chặn cổng USB.)*
+4. **Cài đặt bo điều tốc 9 LED (T3C FA01) & Nạp code ([p40_fan_controller.ino](./p40_fan_controller/p40_fan_controller.ino)):**
+   - Gạt công tắc trên bo FA01 sang **`AUTO`**. Ở chế độ mặc định, bo FA01 chia 9 mức từ `25°C` (`< 25°C` tắt quạt) đến `45°C` (MAX). *(Lưu ý phần cứng: bo FA01 chịu dòng tối đa **`1.2A`**, kiểm tra tem quạt để tránh quá tải bo khi chạy lâu ở mức cao.)*
+   - Firmware dùng **bảng 9 mức cứng** `LEVEL_TEMP[]` / `LEVEL_TAP[]` (có trễ `1.5°C` khi hạ nhiệt và dịch từng tap mượt `60ms / 180ms`):
+     - `30°C → tap 99` · `35°C → tap 85` · `40°C → tap 75` · `45°C → tap 67` · `50°C → tap 59` · `60°C → tap 54` · `70°C → tap 50` · `75°C → tap 46` · `80°C → tap 41`.
+   - Chọn **Tools → Board → Arduino Uno**, **Tools → Port → `/dev/ttyACM0`** (hoặc `/dev/ttyUSB0`), rồi bấm **Upload**. *(Mặc định `TACH_ENABLED = false`; chỉ đổi thành `true` ở [dòng 33](./p40_fan_controller/p40_fan_controller.ino#L33) sau khi đã đấu dây Tach qua diode vào `D2`.)*
+5. **Chỉnh tay trực tiếp từng mức nếu LED lệch:**
+   - Mở Serial Monitor (`115200` baud, `Newline`), gửi thử `RAW:99`, `RAW:75`, `RAW:59`, `RAW:50`, `RAW:41` xem đèn LED trên bo sáng ở mức nào.
+   - Sửa thẳng 9 con số trong mảng `LEVEL_TAP[NUM_LEVELS]` ở [dòng 48](./p40_fan_controller/p40_fan_controller.ino#L48) cho khớp từng đèn `1..9` trên bo rồi Upload lại. *(Lưu ý: `tap = 99` (`10 kΩ`) là mức điện trở tối đa của X9C103S.)*
+   - Gửi `T:55` → Relay đóng `tách` (`relay=1`), quạt chạy êm; đợi quá `5s` không gửi gì → tự về `FAILSAFE` (`relay=0`, quạt lên 12V MAX).
+
+---
+
+## 4. Chạy Daemon `nvidia-smi` & Theo dõi (`p40-smi`)
+
+> **Quan trọng:** Arduino **không tự đọc được `nvidia-smi`**. Phải chạy script Python trên Ubuntu để đọc `nvidia-smi` gửi sang Arduino qua USB. **Nhớ đóng Serial Monitor / Arduino IDE** trước khi chạy script để nhả cổng `/dev/ttyACM0`.
+
+1. **Cài gói cần thiết trên Ubuntu:**
+   ```bash
+   sudo apt update && sudo apt install -y python3-serial zenity libnotify-bin
+   ```
+
+2. **Chạy thử trực tiếp và kiểm tra giao tiếp:**
+   *(Thay `--gpu-match P40` bằng `--gpu 0` nếu đang test trên máy có card NVIDIA khác.)*
+   ```bash
+   python3 /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40_fan_daemon.py --gpu-match P40 --verbose
+   ```
+   **Dấu hiệu chạy thành công:**
+   - Terminal in đều mỗi giây `Sent: T:...` và `[Arduino] STAT,mode=AUTO,...,relay=1,...`.
+   - Relay kêu **"tách"**, đèn `L` (`D13`) trên Arduino chuyển từ **nháy nhanh** sang **nháy chậm (1s/lần)**.
+
+3. **Cài chạy ngầm tự động khi khởi động (`systemd`):**
+   ```bash
+   sudo cp /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40-fan.service /etc/systemd/system/
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now p40-fan.service
+   ```
+   Xem log: `journalctl -u p40-fan.service -f`
+
+4. **Theo dõi RPM & nhiệt độ bằng `p40-smi` (giống `nvidia-smi`):**
+   *(Do `nvidia-smi` không nhận RPM từ thiết bị ngoài, dùng `p40-smi` để xem gộp cả GPU và quạt Arduino.)*
+   ```bash
+   sudo ln -sf /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40_smi.py /usr/local/bin/p40-smi
+   p40-smi -l 1 --clear
+   ```
+
+5. **Test dải nhiệt độ cao (`> 65°C`) không cần ép nóng GPU thật:**
+   ```bash
+   # Giả lập cố định 75°C
+   python3 /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40_fan_daemon.py --sim-temp 75 --stat-interval 1 --verbose
+
+   # Quét tự động cả 9 mức 30 -> 80°C (và 88°C failsafe), mỗi nấc 6 giây
+   python3 /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40_fan_daemon.py --test-sweep --stat-interval 1 --verbose
+   ```
+   *(Nếu vẫn muốn ép tải nóng GPU thật trên Ubuntu: cài `sudo apt install -y glmark2` rồi chạy `glmark2 --run-forever`, hoặc dùng `gpu-burn` cho Tesla P40.)*

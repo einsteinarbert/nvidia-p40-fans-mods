@@ -29,8 +29,8 @@ const int PIN_LED     = LED_BUILTIN;
 const bool RELAY_ACTIVE_HIGH = true; // true = kich muc HIGH, false = kich muc LOW
 
 // ===================== CAU HINH TACHOMETER (DO RPM) =====================
-// Dat TACH_ENABLED = false neu ban CHUA dau day Tach vao D2 (tranh bao loi ket quat gia)
-const bool TACH_ENABLED        = true;
+// Tam tat (false) khi chua dau day Tach vao D2. Doi thanh true sau khi dau diode + D2.
+const bool TACH_ENABLED        = false;
 const bool TACH_STALL_FAILSAFE = true; // RPM = 0 qua lau -> nha Relay len 12V MAX
 const uint8_t TACH_PULSES_PER_REV = 2; // Chuan quat PC 3-pin/4-pin: 2 xung/vong
 const unsigned long TACH_SAMPLE_MS        = 1000; // Chu ky tinh RPM (ms)
@@ -38,29 +38,18 @@ const unsigned long TACH_STALL_TIMEOUT_MS = 3000; // RPM = 0 lien tuc 3s -> ket/
 const unsigned long TACH_STARTUP_GRACE_MS = 4000; // Cho quat khoi dong sau boot/chuyen che do
 const unsigned long TACH_MIN_PULSE_US     = 500;  // Loc nhieu xung gia (> 60.000 RPM)
 
-// ===================== CAU HINH BIEN TRO X9C103S =====================
-// Mac dinh cho cam bien nhiet 10k NTC (dien tro cang THAP -> quat cang NHANH):
-//   Tap 0  (~40 Ohm)  -> Quat nhanh nhat (100%)
-//   Tap 99 (~10 kOhm) -> Quat cham nhat (MIN)
-const int TAP_AT_MAX_SPEED = 0;
-const int TAP_AT_MIN_SPEED = 99;
+// ===================== BANG 9 MUC CUNG (NHIET DO GPU -> TAP X9C103S) =====================
+// Sua truc tiep 9 gia tri trong LEVEL_TAP[] theo bo cua ban (0..99).
+// tap lon = dien tro lon (quat cham), tap nho = dien tro nho (quat nhanh).
+const int TAP_AT_MAX_SPEED = 0; // Dung cho Failsafe khan cap (dien tro nho nhat)
 
-// ===================== CAU HINH DUONG CONG & PID =====================
-const float TEMP_MIN      = 40.0f; // Nhiet do bat dau tang toc (C)
-const float TEMP_MAX      = 82.0f; // Nhiet do dat 100% quat (C)
-const float TEMP_TARGET   = 68.0f; // Nhiet do muc tieu cho bo bu PID (C)
-const float TEMP_CRITICAL = 88.0f; // Nguong qua nhiet khan cap -> Failsafe 12V MAX
+const int NUM_LEVELS = 9;
+const float LEVEL_TEMP[NUM_LEVELS] = {30.0f, 35.0f, 40.0f, 45.0f, 50.0f, 60.0f, 70.0f, 75.0f, 80.0f};
+const int   LEVEL_TAP[NUM_LEVELS]  = {   99,    85,    75,    67,    59,    54,    50,    46,    41};
 
-const float FAN_MIN_PCT   = 25.0f; // Toc do toi thieu (%) de giu gio & cam bien Hall on dinh
-const float FAN_MAX_PCT   = 100.0f;
-
-const float TEMP_EMA_ALPHA = 0.25f;
-
-const float PID_KP = 1.2f;
-const float PID_KI = 0.08f;
-const float PID_KD = 0.6f;
-const float PID_OUT_MIN = -15.0f;
-const float PID_OUT_MAX =  30.0f;
+const float TEMP_HYSTERESIS = 1.5f;  // Tre 1.5C khi ha nhiet de tranh nhay LED o ranh gioi
+const float TEMP_CRITICAL   = 88.0f; // Nguong qua nhiet khan cap -> Failsafe 12V MAX
+const float TEMP_EMA_ALPHA  = 0.25f;
 
 const unsigned long RAMP_UP_INTERVAL_MS   = 60;
 const unsigned long RAMP_DOWN_INTERVAL_MS = 180;
@@ -172,10 +161,7 @@ unsigned long lastTachMs = 0;
 unsigned long lastNonZeroRpmMs = 0;
 unsigned long modeChangedMs = 0;
 
-// Bien PID
-float pidIntegral = 0.0f;
-float prevEmaTemp = 0.0f;
-bool pidInitialized = false;
+int currentLevel = 0; // 0..8 tuong ung Level 1..9
 
 // Moc thoi gian
 unsigned long lastPacketMs = 0;
@@ -196,8 +182,8 @@ void setRelayControlled(bool enableController) {
 
 int pctToTap(float pct) {
   pct = constrain(pct, 0.0f, 100.0f);
-  float tapF = (float)TAP_AT_MIN_SPEED +
-               (pct / 100.0f) * (float)(TAP_AT_MAX_SPEED - TAP_AT_MIN_SPEED);
+  float tapF = (float)LEVEL_TAP[0] +
+               (pct / 100.0f) * (float)(LEVEL_TAP[NUM_LEVELS - 1] - LEVEL_TAP[0]);
   return constrain((int)(tapF + 0.5f), 0, 99);
 }
 
@@ -205,54 +191,38 @@ bool isMovingFaster(int current, int target) {
   return abs(target - TAP_AT_MAX_SPEED) < abs(current - TAP_AT_MAX_SPEED);
 }
 
-void resetPid() {
-  pidIntegral = 0.0f;
-  pidInitialized = false;
+int levelForTemp(float tempC) {
+  int lvl = 0;
+  for (int i = 0; i < NUM_LEVELS; i++) {
+    if (tempC >= LEVEL_TEMP[i]) {
+      lvl = i;
+    }
+  }
+  return lvl;
 }
 
-void enterFailsafe(const char *reason) {
+int selectLevelWithHysteresis(float tempC) {
+  int direct = levelForTemp(tempC);
+  if (direct > currentLevel) {
+    currentLevel = direct;
+  } else if (direct < currentLevel && tempC <= (LEVEL_TEMP[currentLevel] - TEMP_HYSTERESIS)) {
+    currentLevel = direct;
+  }
+  return currentLevel;
+}
+
+void enterFailsafe(const char *reason, unsigned long now) {
   if (mode != MODE_FAILSAFE) {
     mode = MODE_FAILSAFE;
-    modeChangedMs = millis();
+    modeChangedMs = now;
     setRelayControlled(false); // Nha Relay ve NC -> cap 12V truc tiep cho quat
+    currentLevel = NUM_LEVELS - 1;
     targetPct = 100.0f;
     targetTap = TAP_AT_MAX_SPEED;
     pot.setImmediate(TAP_AT_MAX_SPEED);
-    resetPid();
     Serial.print(F("WARN:FAILSAFE:"));
     Serial.println(reason);
   }
-}
-
-float computeFanCurve(float tempC) {
-  if (tempC <= TEMP_MIN) return FAN_MIN_PCT;
-  if (tempC >= TEMP_MAX) return FAN_MAX_PCT;
-  return FAN_MIN_PCT +
-         ((tempC - TEMP_MIN) / (TEMP_MAX - TEMP_MIN)) * (FAN_MAX_PCT - FAN_MIN_PCT);
-}
-
-float computeDesiredPct(float tempC, float dtSec) {
-  float basePct = computeFanCurve(tempC);
-
-  if (!pidInitialized) {
-    prevEmaTemp = tempC;
-    pidInitialized = true;
-  }
-
-  float error = tempC - TEMP_TARGET;
-  float derivative = (dtSec > 0.001f) ? ((tempC - prevEmaTemp) / dtSec) : 0.0f;
-  prevEmaTemp = tempC;
-
-  float candidateIntegral = pidIntegral + (error * dtSec);
-  float candidatePid = (PID_KP * error) + (PID_KI * candidateIntegral) + (PID_KD * derivative);
-  if (candidatePid > PID_OUT_MIN && candidatePid < PID_OUT_MAX) {
-    pidIntegral = candidateIntegral;
-  }
-
-  float pidTrim = constrain((PID_KP * error) + (PID_KI * pidIntegral) + (PID_KD * derivative),
-                            PID_OUT_MIN, PID_OUT_MAX);
-
-  return constrain(basePct + pidTrim, FAN_MIN_PCT, FAN_MAX_PCT);
 }
 
 void sendStatus() {
@@ -302,7 +272,7 @@ void handleLine(char *line) {
     lastPacketMs = millis();
 
     if (rawTemp >= TEMP_CRITICAL) {
-      enterFailsafe("OVER_TEMP");
+      enterFailsafe("OVER_TEMP", millis());
       return;
     }
 
@@ -310,7 +280,10 @@ void handleLine(char *line) {
       mode = MODE_AUTO;
       modeChangedMs = millis();
       lastNonZeroRpmMs = modeChangedMs;
-      resetPid();
+      currentLevel = levelForTemp(emaTemp);
+      targetPct = (currentLevel * 100.0f) / (float)(NUM_LEVELS - 1);
+      targetTap = LEVEL_TAP[currentLevel];
+      pot.setImmediate(targetTap);
       setRelayControlled(true);
       Serial.println(F("INFO:AUTO_ACTIVE"));
     }
@@ -346,11 +319,10 @@ void handleLine(char *line) {
     modeChangedMs = millis();
     lastPacketMs = modeChangedMs;
     lastNonZeroRpmMs = modeChangedMs;
-    resetPid();
     setRelayControlled(true);
     Serial.println(F("OK:AUTO"));
   } else if (strcmp(line, "FAILSAFE") == 0) {
-    enterFailsafe("CMD");
+    enterFailsafe("CMD", millis());
   } else if (strcmp(line, "STATUS") == 0) {
     sendStatus();
   } else {
@@ -400,7 +372,7 @@ void updateTach(unsigned long now) {
       Serial.println(F("WARN:FAN_STALL"));
       if (TACH_STALL_FAILSAFE && mode != MODE_FAILSAFE) {
         stallLatched = true;
-        enterFailsafe("FAN_STALL");
+        enterFailsafe("FAN_STALL", now);
       }
     }
   }
@@ -433,24 +405,25 @@ void setup() {
 }
 
 void loop() {
+  // Doc Serial truoc roi moi lay now = millis() de tranh tran so am (underflow) khi so sanh
+  processSerial();
   unsigned long now = millis();
 
-  processSerial();
   updateTach(now);
 
   // 1. Kiem tra Watchdog trong che do AUTO
   if (mode == MODE_AUTO && (now - lastPacketMs > WATCHDOG_TIMEOUT_MS)) {
-    enterFailsafe("WATCHDOG_TIMEOUT");
+    enterFailsafe("WATCHDOG_TIMEOUT", now);
   }
 
-  // 2. Cap nhat thuat toan dieu khien theo chu ky CONTROL_INTERVAL_MS
+  // 2. Cap nhat muc toc do theo bang 9 muc co dinh (co tre 1.5C)
   if (mode == MODE_AUTO && (now - lastControlMs >= CONTROL_INTERVAL_MS)) {
-    float dtSec = (now - lastControlMs) / 1000.0f;
     lastControlMs = now;
 
     if (hasTempSample) {
-      targetPct = computeDesiredPct(emaTemp, dtSec);
-      targetTap = pctToTap(targetPct);
+      int lvl = selectLevelWithHysteresis(emaTemp);
+      targetPct = (lvl * 100.0f) / (float)(NUM_LEVELS - 1);
+      targetTap = LEVEL_TAP[lvl];
     }
   }
 

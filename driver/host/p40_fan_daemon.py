@@ -297,6 +297,9 @@ def run_loop(args: argparse.Namespace) -> int:
         "stall": False,
     }
 
+    sweep_temps = [30.0, 35.0, 40.0, 45.0, 50.0, 60.0, 70.0, 75.0, 80.0, 88.0, 75.0, 60.0, 45.0]
+    sweep_start: Optional[float] = None
+
     while RUNNING:
         # 1. Mở kết nối Serial nếu chưa kết nối
         if ser is None or not ser.is_open:
@@ -328,9 +331,19 @@ def run_loop(args: argparse.Namespace) -> int:
                 time.sleep(2.0)
                 continue
 
-        # 2. Đọc nhiệt độ GPU
-        gpu_idx = resolve_gpu_index(args.gpu, args.gpu_match)
-        temp = read_gpu_temp(gpu_idx) if gpu_idx is not None else None
+        # 2. Đọc nhiệt độ GPU (hoặc dùng nhiệt độ giả lập để test)
+        if args.test_sweep:
+            if sweep_start is None:
+                sweep_start = time.monotonic()
+            step_idx = int((time.monotonic() - sweep_start) // args.sweep_step_sec) % len(sweep_temps)
+            gpu_idx = "SIM"
+            temp = sweep_temps[step_idx]
+        elif args.sim_temp is not None:
+            gpu_idx = "SIM"
+            temp = args.sim_temp
+        else:
+            gpu_idx = resolve_gpu_index(args.gpu, args.gpu_match)
+            temp = read_gpu_temp(gpu_idx) if gpu_idx is not None else None
         state["gpu_index"] = gpu_idx or args.gpu
         state["gpu_temp"] = temp
 
@@ -445,6 +458,23 @@ def parse_args() -> argparse.Namespace:
         "--no-gui-alert",
         action="store_true",
         help="Tắt popup GUI cảnh báo (dùng cho server không có màn hình).",
+    )
+    parser.add_argument(
+        "--sim-temp",
+        type=float,
+        default=None,
+        help="Giả lập nhiệt độ GPU cố định (độ C) để test không cần tải thật.",
+    )
+    parser.add_argument(
+        "--test-sweep",
+        action="store_true",
+        help="Quét tự động qua toàn bộ 9 mốc 30..80C (và 88C failsafe) để test LED/quạt.",
+    )
+    parser.add_argument(
+        "--sweep-step-sec",
+        type=float,
+        default=6.0,
+        help="Thời gian giữ mỗi mốc khi chạy --test-sweep (giây, mặc định: 6.0).",
     )
     parser.add_argument(
         "--verbose",
