@@ -1,0 +1,8086 @@
+999
+FreeCAD v0.21 33771 (Git)
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1014
+  9
+$ACADMAINTVER
+ 70
+     9
+  9
+$DWGCODEPAGE
+  3
+ANSI_1252
+  9
+$TEXTSTYLE
+  7
+STANDARD
+  9
+$DIMSTYLE
+  2
+STANDARD
+  9
+$DIMTXSTY
+  7
+STANDARD
+  9
+$CMLSTYLE
+  2
+STANDARD
+  9
+$LUNITS
+ 70
+2
+  9
+$INSUNITS
+ 70
+4
+  9
+$PEXTMAX
+ 10
+50
+ 20
+50
+ 30
+50
+  9
+$PEXTMIN
+ 10
+0
+ 20
+0
+ 30
+0
+  9
+$HANDSEED
+  5
+FFFF
+  0
+ENDSEC
+  0
+SECTION
+  2
+CLASSES
+  0
+CLASS
+  1
+ACDBDICTIONARYWDFLT
+  2
+AcDbDictionaryWithDefault
+  3
+ObjectDBX Classes
+ 90
+        0
+280
+     0
+281
+     0
+  0
+CLASS
+  1
+XRECORD
+  2
+AcDbXrecord
+  3
+ObjectDBX Classes
+ 90
+        0
+280
+     0
+281
+     0
+  0
+CLASS
+  1
+LWPOLYLINE
+  2
+AcDbPolyline
+  3
+ObjectDBX Classes
+ 90
+        0
+280
+     0
+281
+     1
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+VPORT
+  5
+20
+330
+0
+100
+AcDbSymbolTable
+ 70
+     1
+  0
+VPORT
+  5
+21
+330
+20
+100
+AcDbSymbolTableRecord
+100
+AcDbViewportTableRecord
+  2
+*ACTIVE
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LTYPE
+  5
+22
+330
+0
+100
+AcDbSymbolTable
+ 70
+     1
+  0
+LTYPE
+  5
+23
+330
+21
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+BYBLOCK
+ 70
+     0
+  3
+
+ 72
+    65
+ 73
+     0
+ 40
+0.0
+  0
+LTYPE
+  5
+24
+330
+21
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+BYLAYER
+ 70
+     0
+  3
+
+ 72
+    65
+ 73
+     0
+ 40
+0.0
+  0
+LTYPE
+  5
+25
+330
+21
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+CONTINUOUS
+ 70
+     0
+  3
+Solid line
+ 72
+    65
+ 73
+     0
+ 40
+0.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+  5
+B3D
+330
+0
+100
+AcDbSymbolTable
+ 70
+8
+  0
+LAYER
+  5
+B3E
+330
+B3D
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+0
+ 70
+   0
+ 62
+   7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+B3F
+330
+B3D
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+none
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+B40
+330
+B3D
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Laser_Bottom_Plate
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+B41
+330
+B3D
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Laser_Top_Lid
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+B42
+330
+B3D
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Laser_Front_Wall
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+B43
+330
+B3D
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Laser_Back_Wall
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+B44
+330
+B3D
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Laser_Left_Wall
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+B45
+330
+B3D
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Laser_Right_Wall
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+  5
+70
+330
+0
+100
+AcDbSymbolTable
+ 70
+     2
+  0
+STYLE
+  5
+71
+330
+70
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+STANDARD
+ 70
+     0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+2.5
+  3
+arial.ttf
+  4
+
+  0
+STYLE
+  5
+72
+330
+70
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+ANNOTATIVE
+ 70
+     0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+     0
+ 42
+2.5
+  3
+arial.ttf
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+  5
+73
+330
+0
+100
+AcDbSymbolTable
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+UCS
+  5
+74
+330
+0
+100
+AcDbSymbolTable
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+APPID
+  5
+75
+330
+0
+100
+AcDbSymbolTable
+ 70
+     2
+  0
+APPID
+  5
+76
+330
+75
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+ACAD
+ 70
+     0
+  0
+APPID
+  5
+77
+330
+75
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+ACADANNOTATIVE
+ 70
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+DIMSTYLE
+  5
+78
+330
+0
+100
+AcDbSymbolTable
+ 70
+     2
+  0
+DIMSTYLE
+105
+79
+330
+78
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+STANDARD
+ 70
+     0
+  3
+
+  4
+
+  5
+
+  6
+
+  7
+
+ 40
+0.0
+ 41
+2.5
+ 42
+0.625
+ 43
+3.75
+ 44
+1.25
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+2.5
+141
+2.5
+142
+0.0
+143
+0.03937007874016
+144
+1.0
+145
+0.0
+146
+1.0
+147
+0.625
+ 71
+     0
+ 72
+     0
+ 73
+     0
+ 74
+     0
+ 75
+     0
+ 76
+     0
+ 77
+     1
+ 78
+     8
+170
+     0
+171
+     3
+172
+     1
+173
+     0
+174
+     0
+175
+     0
+176
+     0
+177
+     0
+178
+     0
+270
+     2
+271
+     2
+272
+     2
+273
+     2
+274
+     3
+340
+71
+275
+     0
+280
+     0
+281
+     0
+282
+     0
+283
+     0
+284
+     8
+285
+     0
+286
+     0
+287
+     3
+288
+     0
+  0
+ENDTAB
+  0
+TABLE
+  2
+BLOCK_RECORD
+  5
+A01
+330
+0
+100
+AcDbSymbolTable
+  70
+5
+  0
+BLOCK_RECORD
+  5
+A02
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*MODEL_SPACE
+  0
+BLOCK_RECORD
+  5
+A03
+330
+A01
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*PAPER_SPACE
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  5
+A04
+330
+A02
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*MODEL_SPACE
+ 70
+   0
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*MODEL_SPACE
+  1
+ 
+  0
+ENDBLK
+  5
+A05
+330
+A02
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+A06
+330
+A03
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbBlockBegin
+  2
+*PAPER_SPACE
+ 70
+   0
+ 10
+0
+ 20
+0
+ 30
+0
+  3
+*PAPER_SPACE
+  1
+ 
+  0
+ENDBLK
+  5
+A07
+330
+A03
+100
+AcDbEntity
+ 67
+    1
+  8
+0
+100
+AcDbBlockEnd
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LINE
+  5
+A08
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+30.8
+ 30
+0
+ 11
+196
+ 21
+30.8
+ 31
+0
+  0
+LINE
+  5
+A09
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+30.8
+ 30
+0
+ 11
+193
+ 21
+8
+ 31
+0
+  0
+LINE
+  5
+A0A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+8
+ 30
+0
+ 11
+196
+ 21
+8
+ 31
+0
+  0
+LINE
+  5
+A0B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+196
+ 20
+8
+ 30
+0
+ 11
+196
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A0C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+196
+ 20
+5
+ 30
+0
+ 11
+217.714
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A0D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+217.714
+ 20
+8
+ 30
+0
+ 11
+217.714
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A0E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+217.714
+ 20
+8
+ 30
+0
+ 11
+239.429
+ 21
+8
+ 31
+0
+  0
+LINE
+  5
+A0F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+239.429
+ 20
+8
+ 30
+0
+ 11
+239.429
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A10
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+239.429
+ 20
+5
+ 30
+0
+ 11
+261.143
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A11
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+261.143
+ 20
+8
+ 30
+0
+ 11
+261.143
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A12
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+261.143
+ 20
+8
+ 30
+0
+ 11
+282.857
+ 21
+8
+ 31
+0
+  0
+LINE
+  5
+A13
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+282.857
+ 20
+8
+ 30
+0
+ 11
+282.857
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A14
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+282.857
+ 20
+5
+ 30
+0
+ 11
+304.571
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A15
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+304.571
+ 20
+8
+ 30
+0
+ 11
+304.571
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A16
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+304.571
+ 20
+8
+ 30
+0
+ 11
+326.286
+ 21
+8
+ 31
+0
+  0
+LINE
+  5
+A17
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+326.286
+ 20
+8
+ 30
+0
+ 11
+326.286
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A18
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+326.286
+ 20
+5
+ 30
+0
+ 11
+348
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A19
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+8
+ 30
+0
+ 11
+348
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+A1A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+8
+ 30
+0
+ 11
+351
+ 21
+8
+ 31
+0
+  0
+LINE
+  5
+A1B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+351
+ 20
+30.8
+ 30
+0
+ 11
+351
+ 21
+8
+ 31
+0
+  0
+LINE
+  5
+A1C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+30.8
+ 30
+0
+ 11
+351
+ 21
+30.8
+ 31
+0
+  0
+LINE
+  5
+A1D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+53.6
+ 30
+0
+ 11
+348
+ 21
+30.8
+ 31
+0
+  0
+LINE
+  5
+A1E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+53.6
+ 30
+0
+ 11
+351
+ 21
+53.6
+ 31
+0
+  0
+LINE
+  5
+A1F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+351
+ 20
+76.4
+ 30
+0
+ 11
+351
+ 21
+53.6
+ 31
+0
+  0
+LINE
+  5
+A20
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+76.4
+ 30
+0
+ 11
+351
+ 21
+76.4
+ 31
+0
+  0
+LINE
+  5
+A21
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+99.2
+ 30
+0
+ 11
+348
+ 21
+76.4
+ 31
+0
+  0
+LINE
+  5
+A22
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+99.2
+ 30
+0
+ 11
+351
+ 21
+99.2
+ 31
+0
+  0
+LINE
+  5
+A23
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+351
+ 20
+122
+ 30
+0
+ 11
+351
+ 21
+99.2
+ 31
+0
+  0
+LINE
+  5
+A24
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+122
+ 30
+0
+ 11
+351
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A25
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+348
+ 20
+125
+ 30
+0
+ 11
+348
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A26
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+326.286
+ 20
+125
+ 30
+0
+ 11
+348
+ 21
+125
+ 31
+0
+  0
+LINE
+  5
+A27
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+326.286
+ 20
+125
+ 30
+0
+ 11
+326.286
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A28
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+304.571
+ 20
+122
+ 30
+0
+ 11
+326.286
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A29
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+304.571
+ 20
+125
+ 30
+0
+ 11
+304.571
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A2A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+282.857
+ 20
+125
+ 30
+0
+ 11
+304.571
+ 21
+125
+ 31
+0
+  0
+LINE
+  5
+A2B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+282.857
+ 20
+125
+ 30
+0
+ 11
+282.857
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A2C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+261.143
+ 20
+122
+ 30
+0
+ 11
+282.857
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A2D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+261.143
+ 20
+125
+ 30
+0
+ 11
+261.143
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A2E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+239.429
+ 20
+125
+ 30
+0
+ 11
+261.143
+ 21
+125
+ 31
+0
+  0
+LINE
+  5
+A2F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+239.429
+ 20
+125
+ 30
+0
+ 11
+239.429
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A30
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+217.714
+ 20
+122
+ 30
+0
+ 11
+239.429
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A31
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+217.714
+ 20
+125
+ 30
+0
+ 11
+217.714
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A32
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+196
+ 20
+125
+ 30
+0
+ 11
+217.714
+ 21
+125
+ 31
+0
+  0
+LINE
+  5
+A33
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+196
+ 20
+125
+ 30
+0
+ 11
+196
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A34
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+122
+ 30
+0
+ 11
+196
+ 21
+122
+ 31
+0
+  0
+LINE
+  5
+A35
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+122
+ 30
+0
+ 11
+193
+ 21
+99.2
+ 31
+0
+  0
+LINE
+  5
+A36
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+99.2
+ 30
+0
+ 11
+196
+ 21
+99.2
+ 31
+0
+  0
+LINE
+  5
+A37
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+196
+ 20
+99.2
+ 30
+0
+ 11
+196
+ 21
+76.4
+ 31
+0
+  0
+LINE
+  5
+A38
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+76.4
+ 30
+0
+ 11
+196
+ 21
+76.4
+ 31
+0
+  0
+LINE
+  5
+A39
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+76.4
+ 30
+0
+ 11
+193
+ 21
+53.6
+ 31
+0
+  0
+LINE
+  5
+A3A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+193
+ 20
+53.6
+ 30
+0
+ 11
+196
+ 21
+53.6
+ 31
+0
+  0
+LINE
+  5
+A3B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+196
+ 20
+53.6
+ 30
+0
+ 11
+196
+ 21
+30.8
+ 31
+0
+  0
+CIRCLE
+  5
+A3C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+201
+ 20
+13
+ 40
+1.6
+  0
+CIRCLE
+  5
+A3D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+212
+ 20
+22.5
+ 40
+1.6
+  0
+CIRCLE
+  5
+A3E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+264
+ 20
+27.6
+ 40
+1.6
+  0
+LINE
+  5
+A3F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+215
+ 20
+54.5
+ 30
+0
+ 11
+227
+ 21
+54.5
+ 31
+0
+  0
+LINE
+  5
+A40
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+215
+ 20
+57.5
+ 30
+0
+ 11
+215
+ 21
+54.5
+ 31
+0
+  0
+LINE
+  5
+A41
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+215
+ 20
+57.5
+ 30
+0
+ 11
+227
+ 21
+57.5
+ 31
+0
+  0
+LINE
+  5
+A42
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+227
+ 20
+57.5
+ 30
+0
+ 11
+227
+ 21
+54.5
+ 31
+0
+  0
+LINE
+  5
+A43
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+235
+ 20
+54.5
+ 30
+0
+ 11
+247
+ 21
+54.5
+ 31
+0
+  0
+LINE
+  5
+A44
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+235
+ 20
+57.5
+ 30
+0
+ 11
+235
+ 21
+54.5
+ 31
+0
+  0
+LINE
+  5
+A45
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+235
+ 20
+57.5
+ 30
+0
+ 11
+247
+ 21
+57.5
+ 31
+0
+  0
+LINE
+  5
+A46
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+247
+ 20
+57.5
+ 30
+0
+ 11
+247
+ 21
+54.5
+ 31
+0
+  0
+CIRCLE
+  5
+A47
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+264
+ 20
+55.6
+ 40
+1.6
+  0
+CIRCLE
+  5
+A48
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+286.75
+ 20
+22.75
+ 40
+1.6
+  0
+CIRCLE
+  5
+A49
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+343
+ 20
+13
+ 40
+1.6
+  0
+CIRCLE
+  5
+A4A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+331.25
+ 20
+22.75
+ 40
+1.6
+  0
+CIRCLE
+  5
+A4B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+286.75
+ 20
+43.25
+ 40
+1.6
+  0
+LINE
+  5
+A4C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+292
+ 20
+56.5
+ 30
+0
+ 11
+304
+ 21
+56.5
+ 31
+0
+  0
+LINE
+  5
+A4D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+292
+ 20
+59.5
+ 30
+0
+ 11
+292
+ 21
+56.5
+ 31
+0
+  0
+LINE
+  5
+A4E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+292
+ 20
+59.5
+ 30
+0
+ 11
+304
+ 21
+59.5
+ 31
+0
+  0
+LINE
+  5
+A4F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+304
+ 20
+59.5
+ 30
+0
+ 11
+304
+ 21
+56.5
+ 31
+0
+  0
+CIRCLE
+  5
+A50
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+331.25
+ 20
+43.25
+ 40
+1.6
+  0
+LINE
+  5
+A51
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+312
+ 20
+56.5
+ 30
+0
+ 11
+324
+ 21
+56.5
+ 31
+0
+  0
+LINE
+  5
+A52
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+312
+ 20
+59.5
+ 30
+0
+ 11
+312
+ 21
+56.5
+ 31
+0
+  0
+LINE
+  5
+A53
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+312
+ 20
+59.5
+ 30
+0
+ 11
+324
+ 21
+59.5
+ 31
+0
+  0
+LINE
+  5
+A54
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+324
+ 20
+59.5
+ 30
+0
+ 11
+324
+ 21
+56.5
+ 31
+0
+  0
+CIRCLE
+  5
+A55
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+213.2
+ 20
+70.8
+ 40
+1.6
+  0
+LINE
+  5
+A56
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+219
+ 20
+86.25
+ 30
+0
+ 11
+224
+ 21
+86.25
+ 31
+0
+  0
+LINE
+  5
+A57
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+219
+ 20
+88.75
+ 30
+0
+ 11
+219
+ 21
+86.25
+ 31
+0
+  0
+LINE
+  5
+A58
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+219
+ 20
+88.75
+ 30
+0
+ 11
+224
+ 21
+88.75
+ 31
+0
+  0
+LINE
+  5
+A59
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+224
+ 20
+88.75
+ 30
+0
+ 11
+224
+ 21
+86.25
+ 31
+0
+  0
+LINE
+  5
+A5A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+248
+ 20
+82.75
+ 30
+0
+ 11
+254
+ 21
+82.75
+ 31
+0
+  0
+LINE
+  5
+A5B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+248
+ 20
+85.25
+ 30
+0
+ 11
+248
+ 21
+82.75
+ 31
+0
+  0
+LINE
+  5
+A5C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+248
+ 20
+85.25
+ 30
+0
+ 11
+254
+ 21
+85.25
+ 31
+0
+  0
+LINE
+  5
+A5D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+254
+ 20
+85.25
+ 30
+0
+ 11
+254
+ 21
+82.75
+ 31
+0
+  0
+CIRCLE
+  5
+A5E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+244
+ 20
+94
+ 40
+1.1
+  0
+CIRCLE
+  5
+A5F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+256
+ 20
+94
+ 40
+1.1
+  0
+CIRCLE
+  5
+A60
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+211
+ 20
+96.5
+ 40
+1.3
+  0
+CIRCLE
+  5
+A61
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+232
+ 20
+96.5
+ 40
+1.3
+  0
+LINE
+  5
+A62
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+219
+ 20
+104.25
+ 30
+0
+ 11
+224
+ 21
+104.25
+ 31
+0
+  0
+LINE
+  5
+A63
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+219
+ 20
+106.75
+ 30
+0
+ 11
+219
+ 21
+104.25
+ 31
+0
+  0
+LINE
+  5
+A64
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+219
+ 20
+106.75
+ 30
+0
+ 11
+224
+ 21
+106.75
+ 31
+0
+  0
+LINE
+  5
+A65
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+224
+ 20
+106.75
+ 30
+0
+ 11
+224
+ 21
+104.25
+ 31
+0
+  0
+CIRCLE
+  5
+A66
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+201
+ 20
+117
+ 40
+1.6
+  0
+CIRCLE
+  5
+A67
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+244
+ 20
+104
+ 40
+1.1
+  0
+LINE
+  5
+A68
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+264.75
+ 20
+95
+ 30
+0
+ 11
+267.25
+ 21
+95
+ 31
+0
+  0
+LINE
+  5
+A69
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+264.75
+ 20
+101
+ 30
+0
+ 11
+264.75
+ 21
+95
+ 31
+0
+  0
+LINE
+  5
+A6A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+264.75
+ 20
+101
+ 30
+0
+ 11
+267.25
+ 21
+101
+ 31
+0
+  0
+LINE
+  5
+A6B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+267.25
+ 20
+101
+ 30
+0
+ 11
+267.25
+ 21
+95
+ 31
+0
+  0
+CIRCLE
+  5
+A6C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+259
+ 20
+104
+ 40
+1.1
+  0
+LINE
+  5
+A6D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+291.75
+ 20
+69.75
+ 30
+0
+ 11
+296.25
+ 21
+69.75
+ 31
+0
+  0
+LINE
+  5
+A6E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+291.75
+ 20
+72.25
+ 30
+0
+ 11
+291.75
+ 21
+69.75
+ 31
+0
+  0
+LINE
+  5
+A6F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+291.75
+ 20
+72.25
+ 30
+0
+ 11
+296.25
+ 21
+72.25
+ 31
+0
+  0
+LINE
+  5
+A70
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+296.25
+ 20
+72.25
+ 30
+0
+ 11
+296.25
+ 21
+69.75
+ 31
+0
+  0
+LINE
+  5
+A71
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+323.75
+ 20
+69.75
+ 30
+0
+ 11
+328.25
+ 21
+69.75
+ 31
+0
+  0
+LINE
+  5
+A72
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+323.75
+ 20
+72.25
+ 30
+0
+ 11
+323.75
+ 21
+69.75
+ 31
+0
+  0
+LINE
+  5
+A73
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+323.75
+ 20
+72.25
+ 30
+0
+ 11
+328.25
+ 21
+72.25
+ 31
+0
+  0
+LINE
+  5
+A74
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbLine
+ 10
+328.25
+ 20
+72.25
+ 30
+0
+ 11
+328.25
+ 21
+69.75
+ 31
+0
+  0
+CIRCLE
+  5
+A75
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+285
+ 20
+98
+ 40
+1.6
+  0
+CIRCLE
+  5
+A76
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+335
+ 20
+98
+ 40
+1.6
+  0
+CIRCLE
+  5
+A77
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Bottom_Plate
+100
+AcDbCircle
+ 10
+343
+ 20
+117
+ 40
+1.6
+  0
+LINE
+  5
+A78
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+193
+ 20
+257
+ 30
+0
+ 11
+351
+ 21
+257
+ 31
+0
+  0
+LINE
+  5
+A79
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+193
+ 20
+257
+ 30
+0
+ 11
+193
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+A7A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+193
+ 20
+137
+ 30
+0
+ 11
+351
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+A7B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+351
+ 20
+257
+ 30
+0
+ 11
+351
+ 21
+137
+ 31
+0
+  0
+CIRCLE
+  5
+A7C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbCircle
+ 10
+201
+ 20
+145
+ 40
+1.6
+  0
+LINE
+  5
+A7D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+216.25
+ 20
+180
+ 30
+0
+ 11
+219.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A7E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+216.25
+ 20
+196
+ 30
+0
+ 11
+216.25
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A7F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+216.25
+ 20
+196
+ 30
+0
+ 11
+219.75
+ 21
+196
+ 31
+0
+  0
+LINE
+  5
+A80
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+219.75
+ 20
+196
+ 30
+0
+ 11
+219.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A81
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+232.25
+ 20
+180
+ 30
+0
+ 11
+235.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A82
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+232.25
+ 20
+196
+ 30
+0
+ 11
+232.25
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A83
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+232.25
+ 20
+196
+ 30
+0
+ 11
+235.75
+ 21
+196
+ 31
+0
+  0
+LINE
+  5
+A84
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+235.75
+ 20
+196
+ 30
+0
+ 11
+235.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A85
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+248.25
+ 20
+180
+ 30
+0
+ 11
+251.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A86
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+248.25
+ 20
+196
+ 30
+0
+ 11
+248.25
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A87
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+248.25
+ 20
+196
+ 30
+0
+ 11
+251.75
+ 21
+196
+ 31
+0
+  0
+LINE
+  5
+A88
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+251.75
+ 20
+196
+ 30
+0
+ 11
+251.75
+ 21
+180
+ 31
+0
+  0
+CIRCLE
+  5
+A89
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbCircle
+ 10
+343
+ 20
+145
+ 40
+1.6
+  0
+LINE
+  5
+A8A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+290.25
+ 20
+180
+ 30
+0
+ 11
+293.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A8B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+290.25
+ 20
+196
+ 30
+0
+ 11
+290.25
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A8C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+290.25
+ 20
+196
+ 30
+0
+ 11
+293.75
+ 21
+196
+ 31
+0
+  0
+LINE
+  5
+A8D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+293.75
+ 20
+196
+ 30
+0
+ 11
+293.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A8E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+306.25
+ 20
+180
+ 30
+0
+ 11
+309.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A8F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+306.25
+ 20
+196
+ 30
+0
+ 11
+306.25
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A90
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+306.25
+ 20
+196
+ 30
+0
+ 11
+309.75
+ 21
+196
+ 31
+0
+  0
+LINE
+  5
+A91
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+309.75
+ 20
+196
+ 30
+0
+ 11
+309.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A92
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+322.25
+ 20
+180
+ 30
+0
+ 11
+325.75
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A93
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+322.25
+ 20
+196
+ 30
+0
+ 11
+322.25
+ 21
+180
+ 31
+0
+  0
+LINE
+  5
+A94
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+322.25
+ 20
+196
+ 30
+0
+ 11
+325.75
+ 21
+196
+ 31
+0
+  0
+LINE
+  5
+A95
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+325.75
+ 20
+196
+ 30
+0
+ 11
+325.75
+ 21
+180
+ 31
+0
+  0
+CIRCLE
+  5
+A96
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbCircle
+ 10
+201
+ 20
+249
+ 40
+1.6
+  0
+LINE
+  5
+A97
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+318
+ 20
+214
+ 30
+0
+ 11
+336
+ 21
+214
+ 31
+0
+  0
+LINE
+  5
+A98
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+318
+ 20
+230
+ 30
+0
+ 11
+318
+ 21
+214
+ 31
+0
+  0
+LINE
+  5
+A99
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+318
+ 20
+230
+ 30
+0
+ 11
+336
+ 21
+230
+ 31
+0
+  0
+LINE
+  5
+A9A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+336
+ 20
+230
+ 30
+0
+ 11
+336
+ 21
+214
+ 31
+0
+  0
+CIRCLE
+  5
+A9B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbCircle
+ 10
+343
+ 20
+249
+ 40
+1.6
+  0
+LINE
+  5
+A9C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+30.3333
+ 30
+0
+ 11
+363
+ 21
+30.3333
+ 31
+0
+  0
+LINE
+  5
+A9D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+363
+ 20
+30.3333
+ 30
+0
+ 11
+363
+ 21
+17.6667
+ 31
+0
+  0
+LINE
+  5
+A9E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+17.6667
+ 30
+0
+ 11
+363
+ 21
+17.6667
+ 31
+0
+  0
+LINE
+  5
+A9F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+17.6667
+ 30
+0
+ 11
+366
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+AA0
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+518
+ 20
+5
+ 30
+0
+ 11
+366
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+AA1
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+518
+ 20
+17.6667
+ 30
+0
+ 11
+518
+ 21
+5
+ 31
+0
+  0
+LINE
+  5
+AA2
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+521
+ 20
+17.6667
+ 30
+0
+ 11
+518
+ 21
+17.6667
+ 31
+0
+  0
+LINE
+  5
+AA3
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+521
+ 20
+30.3333
+ 30
+0
+ 11
+521
+ 21
+17.6667
+ 31
+0
+  0
+LINE
+  5
+AA4
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+521
+ 20
+30.3333
+ 30
+0
+ 11
+518
+ 21
+30.3333
+ 31
+0
+  0
+LINE
+  5
+AA5
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+518
+ 20
+43
+ 30
+0
+ 11
+518
+ 21
+30.3333
+ 31
+0
+  0
+LINE
+  5
+AA6
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+518
+ 20
+43
+ 30
+0
+ 11
+496.286
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AA7
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+496.286
+ 20
+46
+ 30
+0
+ 11
+496.286
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AA8
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+496.286
+ 20
+46
+ 30
+0
+ 11
+474.571
+ 21
+46
+ 31
+0
+  0
+LINE
+  5
+AA9
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+474.571
+ 20
+46
+ 30
+0
+ 11
+474.571
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AAA
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+474.571
+ 20
+43
+ 30
+0
+ 11
+452.857
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AAB
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+452.857
+ 20
+46
+ 30
+0
+ 11
+452.857
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AAC
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+452.857
+ 20
+46
+ 30
+0
+ 11
+431.143
+ 21
+46
+ 31
+0
+  0
+LINE
+  5
+AAD
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+431.143
+ 20
+46
+ 30
+0
+ 11
+431.143
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AAE
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+431.143
+ 20
+43
+ 30
+0
+ 11
+409.429
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AAF
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+409.429
+ 20
+46
+ 30
+0
+ 11
+409.429
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AB0
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+409.429
+ 20
+46
+ 30
+0
+ 11
+387.714
+ 21
+46
+ 31
+0
+  0
+LINE
+  5
+AB1
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+387.714
+ 20
+46
+ 30
+0
+ 11
+387.714
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AB2
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+387.714
+ 20
+43
+ 30
+0
+ 11
+366
+ 21
+43
+ 31
+0
+  0
+LINE
+  5
+AB3
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+43
+ 30
+0
+ 11
+366
+ 21
+30.3333
+ 31
+0
+  0
+LINE
+  5
+AB4
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+397
+ 20
+29
+ 30
+0
+ 11
+397
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AB5
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+397
+ 20
+15
+ 30
+0
+ 11
+394
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AB6
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+394
+ 20
+29
+ 30
+0
+ 11
+394
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AB7
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+397
+ 20
+29
+ 30
+0
+ 11
+394
+ 21
+29
+ 31
+0
+  0
+LINE
+  5
+AB8
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+413
+ 20
+29
+ 30
+0
+ 11
+413
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AB9
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+413
+ 20
+15
+ 30
+0
+ 11
+410
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+ABA
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+410
+ 20
+29
+ 30
+0
+ 11
+410
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+ABB
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+413
+ 20
+29
+ 30
+0
+ 11
+410
+ 21
+29
+ 31
+0
+  0
+LINE
+  5
+ABC
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+429
+ 20
+29
+ 30
+0
+ 11
+429
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+ABD
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+429
+ 20
+15
+ 30
+0
+ 11
+426
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+ABE
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+426
+ 20
+29
+ 30
+0
+ 11
+426
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+ABF
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+429
+ 20
+29
+ 30
+0
+ 11
+426
+ 21
+29
+ 31
+0
+  0
+CIRCLE
+  5
+AC0
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbCircle
+ 10
+445
+ 20
+23
+ 40
+6.1
+  0
+LINE
+  5
+AC1
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+475
+ 20
+29
+ 30
+0
+ 11
+475
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AC2
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+475
+ 20
+15
+ 30
+0
+ 11
+472
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AC3
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+472
+ 20
+29
+ 30
+0
+ 11
+472
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AC4
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+475
+ 20
+29
+ 30
+0
+ 11
+472
+ 21
+29
+ 31
+0
+  0
+LINE
+  5
+AC5
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+491
+ 20
+29
+ 30
+0
+ 11
+491
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AC6
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+491
+ 20
+15
+ 30
+0
+ 11
+488
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AC7
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+488
+ 20
+29
+ 30
+0
+ 11
+488
+ 21
+15
+ 31
+0
+  0
+LINE
+  5
+AC8
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Front_Wall
+100
+AcDbLine
+ 10
+491
+ 20
+29
+ 30
+0
+ 11
+488
+ 21
+29
+ 31
+0
+  0
+LINE
+  5
+AC9
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+84.3333
+ 30
+0
+ 11
+363
+ 21
+84.3333
+ 31
+0
+  0
+LINE
+  5
+ACA
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+363
+ 20
+84.3333
+ 30
+0
+ 11
+363
+ 21
+71.6667
+ 31
+0
+  0
+LINE
+  5
+ACB
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+71.6667
+ 30
+0
+ 11
+363
+ 21
+71.6667
+ 31
+0
+  0
+LINE
+  5
+ACC
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+71.6667
+ 30
+0
+ 11
+366
+ 21
+59
+ 31
+0
+  0
+LINE
+  5
+ACD
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+518
+ 20
+59
+ 30
+0
+ 11
+366
+ 21
+59
+ 31
+0
+  0
+LINE
+  5
+ACE
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+518
+ 20
+71.6667
+ 30
+0
+ 11
+518
+ 21
+59
+ 31
+0
+  0
+LINE
+  5
+ACF
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+521
+ 20
+71.6667
+ 30
+0
+ 11
+518
+ 21
+71.6667
+ 31
+0
+  0
+LINE
+  5
+AD0
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+521
+ 20
+84.3333
+ 30
+0
+ 11
+521
+ 21
+71.6667
+ 31
+0
+  0
+LINE
+  5
+AD1
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+521
+ 20
+84.3333
+ 30
+0
+ 11
+518
+ 21
+84.3333
+ 31
+0
+  0
+LINE
+  5
+AD2
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+518
+ 20
+97
+ 30
+0
+ 11
+518
+ 21
+84.3333
+ 31
+0
+  0
+LINE
+  5
+AD3
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+518
+ 20
+97
+ 30
+0
+ 11
+496.286
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+AD4
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+496.286
+ 20
+100
+ 30
+0
+ 11
+496.286
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+AD5
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+496.286
+ 20
+100
+ 30
+0
+ 11
+474.571
+ 21
+100
+ 31
+0
+  0
+LINE
+  5
+AD6
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+474.571
+ 20
+100
+ 30
+0
+ 11
+474.571
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+AD7
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+474.571
+ 20
+97
+ 30
+0
+ 11
+452.857
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+AD8
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+452.857
+ 20
+100
+ 30
+0
+ 11
+452.857
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+AD9
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+452.857
+ 20
+100
+ 30
+0
+ 11
+431.143
+ 21
+100
+ 31
+0
+  0
+LINE
+  5
+ADA
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+431.143
+ 20
+100
+ 30
+0
+ 11
+431.143
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+ADB
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+431.143
+ 20
+97
+ 30
+0
+ 11
+409.429
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+ADC
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+409.429
+ 20
+100
+ 30
+0
+ 11
+409.429
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+ADD
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+409.429
+ 20
+100
+ 30
+0
+ 11
+387.714
+ 21
+100
+ 31
+0
+  0
+LINE
+  5
+ADE
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+387.714
+ 20
+100
+ 30
+0
+ 11
+387.714
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+ADF
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+387.714
+ 20
+97
+ 30
+0
+ 11
+366
+ 21
+97
+ 31
+0
+  0
+LINE
+  5
+AE0
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+97
+ 30
+0
+ 11
+366
+ 21
+84.3333
+ 31
+0
+  0
+LINE
+  5
+AE1
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+399
+ 20
+83
+ 30
+0
+ 11
+399
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AE2
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+399
+ 20
+69
+ 30
+0
+ 11
+396
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AE3
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+396
+ 20
+83
+ 30
+0
+ 11
+396
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AE4
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+399
+ 20
+83
+ 30
+0
+ 11
+396
+ 21
+83
+ 31
+0
+  0
+LINE
+  5
+AE5
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+419
+ 20
+83
+ 30
+0
+ 11
+419
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AE6
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+419
+ 20
+69
+ 30
+0
+ 11
+416
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AE7
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+416
+ 20
+83
+ 30
+0
+ 11
+416
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AE8
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+419
+ 20
+83
+ 30
+0
+ 11
+416
+ 21
+83
+ 31
+0
+  0
+LINE
+  5
+AE9
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+439
+ 20
+83
+ 30
+0
+ 11
+439
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AEA
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+439
+ 20
+69
+ 30
+0
+ 11
+436
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AEB
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+436
+ 20
+83
+ 30
+0
+ 11
+436
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AEC
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+439
+ 20
+83
+ 30
+0
+ 11
+436
+ 21
+83
+ 31
+0
+  0
+LINE
+  5
+AED
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+469
+ 20
+83
+ 30
+0
+ 11
+469
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AEE
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+469
+ 20
+69
+ 30
+0
+ 11
+466
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AEF
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+466
+ 20
+83
+ 30
+0
+ 11
+466
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AF0
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+469
+ 20
+83
+ 30
+0
+ 11
+466
+ 21
+83
+ 31
+0
+  0
+LINE
+  5
+AF1
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+489
+ 20
+83
+ 30
+0
+ 11
+489
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AF2
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+489
+ 20
+69
+ 30
+0
+ 11
+486
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AF3
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+486
+ 20
+83
+ 30
+0
+ 11
+486
+ 21
+69
+ 31
+0
+  0
+LINE
+  5
+AF4
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Back_Wall
+100
+AcDbLine
+ 10
+489
+ 20
+83
+ 30
+0
+ 11
+486
+ 21
+83
+ 31
+0
+  0
+LINE
+  5
+AF5
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+363
+ 20
+138.333
+ 30
+0
+ 11
+363
+ 21
+151
+ 31
+0
+  0
+LINE
+  5
+AF6
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+138.333
+ 30
+0
+ 11
+363
+ 21
+138.333
+ 31
+0
+  0
+LINE
+  5
+AF7
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+125.667
+ 30
+0
+ 11
+366
+ 21
+138.333
+ 31
+0
+  0
+LINE
+  5
+AF8
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+125.667
+ 30
+0
+ 11
+363
+ 21
+125.667
+ 31
+0
+  0
+LINE
+  5
+AF9
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+363
+ 20
+113
+ 30
+0
+ 11
+363
+ 21
+125.667
+ 31
+0
+  0
+LINE
+  5
+AFA
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+113
+ 30
+0
+ 11
+363
+ 21
+113
+ 31
+0
+  0
+LINE
+  5
+AFB
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+113
+ 30
+0
+ 11
+483
+ 21
+125.667
+ 31
+0
+  0
+LINE
+  5
+AFC
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+125.667
+ 30
+0
+ 11
+480
+ 21
+125.667
+ 31
+0
+  0
+LINE
+  5
+AFD
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+480
+ 20
+125.667
+ 30
+0
+ 11
+480
+ 21
+138.333
+ 31
+0
+  0
+LINE
+  5
+AFE
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+138.333
+ 30
+0
+ 11
+480
+ 21
+138.333
+ 31
+0
+  0
+LINE
+  5
+AFF
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+138.333
+ 30
+0
+ 11
+483
+ 21
+151
+ 31
+0
+  0
+LINE
+  5
+B00
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+457.2
+ 20
+151
+ 30
+0
+ 11
+483
+ 21
+151
+ 31
+0
+  0
+LINE
+  5
+B01
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+457.2
+ 20
+151
+ 30
+0
+ 11
+457.2
+ 21
+154
+ 31
+0
+  0
+LINE
+  5
+B02
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+457.2
+ 20
+154
+ 30
+0
+ 11
+434.4
+ 21
+154
+ 31
+0
+  0
+LINE
+  5
+B03
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+434.4
+ 20
+151
+ 30
+0
+ 11
+434.4
+ 21
+154
+ 31
+0
+  0
+LINE
+  5
+B04
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+434.4
+ 20
+151
+ 30
+0
+ 11
+411.6
+ 21
+151
+ 31
+0
+  0
+LINE
+  5
+B05
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+411.6
+ 20
+151
+ 30
+0
+ 11
+411.6
+ 21
+154
+ 31
+0
+  0
+LINE
+  5
+B06
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+411.6
+ 20
+154
+ 30
+0
+ 11
+388.8
+ 21
+154
+ 31
+0
+  0
+LINE
+  5
+B07
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+388.8
+ 20
+151
+ 30
+0
+ 11
+388.8
+ 21
+154
+ 31
+0
+  0
+LINE
+  5
+B08
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+363
+ 20
+151
+ 30
+0
+ 11
+388.8
+ 21
+151
+ 31
+0
+  0
+LINE
+  5
+B09
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+394
+ 20
+137
+ 30
+0
+ 11
+391
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B0A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+394
+ 20
+123
+ 30
+0
+ 11
+394
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B0B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+394
+ 20
+123
+ 30
+0
+ 11
+391
+ 21
+123
+ 31
+0
+  0
+LINE
+  5
+B0C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+391
+ 20
+123
+ 30
+0
+ 11
+391
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B0D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+406
+ 20
+137
+ 30
+0
+ 11
+403
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B0E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+406
+ 20
+123
+ 30
+0
+ 11
+406
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B0F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+406
+ 20
+123
+ 30
+0
+ 11
+403
+ 21
+123
+ 31
+0
+  0
+LINE
+  5
+B10
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+403
+ 20
+123
+ 30
+0
+ 11
+403
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B11
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+460
+ 20
+137
+ 30
+0
+ 11
+457
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B12
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+460
+ 20
+123
+ 30
+0
+ 11
+460
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B13
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+460
+ 20
+123
+ 30
+0
+ 11
+457
+ 21
+123
+ 31
+0
+  0
+LINE
+  5
+B14
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+457
+ 20
+123
+ 30
+0
+ 11
+457
+ 21
+137
+ 31
+0
+  0
+LINE
+  5
+B15
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+438
+ 20
+145
+ 30
+0
+ 11
+422
+ 21
+145
+ 31
+0
+  0
+LINE
+  5
+B16
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+438
+ 20
+130
+ 30
+0
+ 11
+438
+ 21
+145
+ 31
+0
+  0
+LINE
+  5
+B17
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+438
+ 20
+130
+ 30
+0
+ 11
+422
+ 21
+130
+ 31
+0
+  0
+LINE
+  5
+B18
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Left_Wall
+100
+AcDbLine
+ 10
+422
+ 20
+130
+ 30
+0
+ 11
+422
+ 21
+145
+ 31
+0
+  0
+LINE
+  5
+B19
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+363
+ 20
+192.333
+ 30
+0
+ 11
+363
+ 21
+205
+ 31
+0
+  0
+LINE
+  5
+B1A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+192.333
+ 30
+0
+ 11
+363
+ 21
+192.333
+ 31
+0
+  0
+LINE
+  5
+B1B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+179.667
+ 30
+0
+ 11
+366
+ 21
+192.333
+ 31
+0
+  0
+LINE
+  5
+B1C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+366
+ 20
+179.667
+ 30
+0
+ 11
+363
+ 21
+179.667
+ 31
+0
+  0
+LINE
+  5
+B1D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+363
+ 20
+167
+ 30
+0
+ 11
+363
+ 21
+179.667
+ 31
+0
+  0
+LINE
+  5
+B1E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+167
+ 30
+0
+ 11
+363
+ 21
+167
+ 31
+0
+  0
+LINE
+  5
+B1F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+167
+ 30
+0
+ 11
+483
+ 21
+179.667
+ 31
+0
+  0
+LINE
+  5
+B20
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+179.667
+ 30
+0
+ 11
+480
+ 21
+179.667
+ 31
+0
+  0
+LINE
+  5
+B21
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+480
+ 20
+179.667
+ 30
+0
+ 11
+480
+ 21
+192.333
+ 31
+0
+  0
+LINE
+  5
+B22
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+192.333
+ 30
+0
+ 11
+480
+ 21
+192.333
+ 31
+0
+  0
+LINE
+  5
+B23
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+483
+ 20
+192.333
+ 30
+0
+ 11
+483
+ 21
+205
+ 31
+0
+  0
+LINE
+  5
+B24
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+457.2
+ 20
+205
+ 30
+0
+ 11
+483
+ 21
+205
+ 31
+0
+  0
+LINE
+  5
+B25
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+457.2
+ 20
+205
+ 30
+0
+ 11
+457.2
+ 21
+208
+ 31
+0
+  0
+LINE
+  5
+B26
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+457.2
+ 20
+208
+ 30
+0
+ 11
+434.4
+ 21
+208
+ 31
+0
+  0
+LINE
+  5
+B27
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+434.4
+ 20
+205
+ 30
+0
+ 11
+434.4
+ 21
+208
+ 31
+0
+  0
+LINE
+  5
+B28
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+434.4
+ 20
+205
+ 30
+0
+ 11
+411.6
+ 21
+205
+ 31
+0
+  0
+LINE
+  5
+B29
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+411.6
+ 20
+205
+ 30
+0
+ 11
+411.6
+ 21
+208
+ 31
+0
+  0
+LINE
+  5
+B2A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+411.6
+ 20
+208
+ 30
+0
+ 11
+388.8
+ 21
+208
+ 31
+0
+  0
+LINE
+  5
+B2B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+388.8
+ 20
+205
+ 30
+0
+ 11
+388.8
+ 21
+208
+ 31
+0
+  0
+LINE
+  5
+B2C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+363
+ 20
+205
+ 30
+0
+ 11
+388.8
+ 21
+205
+ 31
+0
+  0
+LINE
+  5
+B2D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+424
+ 20
+191
+ 30
+0
+ 11
+421
+ 21
+191
+ 31
+0
+  0
+LINE
+  5
+B2E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+424
+ 20
+177
+ 30
+0
+ 11
+424
+ 21
+191
+ 31
+0
+  0
+LINE
+  5
+B2F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+424
+ 20
+177
+ 30
+0
+ 11
+421
+ 21
+177
+ 31
+0
+  0
+LINE
+  5
+B30
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+421
+ 20
+177
+ 30
+0
+ 11
+421
+ 21
+191
+ 31
+0
+  0
+LINE
+  5
+B31
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+432
+ 20
+191
+ 30
+0
+ 11
+429
+ 21
+191
+ 31
+0
+  0
+LINE
+  5
+B32
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+432
+ 20
+177
+ 30
+0
+ 11
+432
+ 21
+191
+ 31
+0
+  0
+LINE
+  5
+B33
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+432
+ 20
+177
+ 30
+0
+ 11
+429
+ 21
+177
+ 31
+0
+  0
+LINE
+  5
+B34
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+429
+ 20
+177
+ 30
+0
+ 11
+429
+ 21
+191
+ 31
+0
+  0
+LINE
+  5
+B35
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+410
+ 20
+195
+ 30
+0
+ 11
+396
+ 21
+195
+ 31
+0
+  0
+LINE
+  5
+B36
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+410
+ 20
+185
+ 30
+0
+ 11
+410
+ 21
+195
+ 31
+0
+  0
+LINE
+  5
+B37
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+410
+ 20
+185
+ 30
+0
+ 11
+396
+ 21
+185
+ 31
+0
+  0
+LINE
+  5
+B38
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+396
+ 20
+185
+ 30
+0
+ 11
+396
+ 21
+195
+ 31
+0
+  0
+LINE
+  5
+B39
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+460
+ 20
+195
+ 30
+0
+ 11
+446
+ 21
+195
+ 31
+0
+  0
+LINE
+  5
+B3A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+460
+ 20
+185
+ 30
+0
+ 11
+460
+ 21
+195
+ 31
+0
+  0
+LINE
+  5
+B3B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+460
+ 20
+185
+ 30
+0
+ 11
+446
+ 21
+185
+ 31
+0
+  0
+LINE
+  5
+B3C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+446
+ 20
+185
+ 30
+0
+ 11
+446
+ 21
+195
+ 31
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+OBJECTS
+  0
+DICTIONARY
+  5
+F000
+330
+0
+100
+AcDbDictionary
+  3
+ACAD_GROUP
+350
+F001
+  0
+DICTIONARY
+  5
+F001
+330
+F000
+100
+AcDbDictionary
+  0
+ENDSEC
+  0
+EOF
