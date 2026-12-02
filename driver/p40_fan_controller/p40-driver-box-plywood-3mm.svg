@@ -1,89 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="350.00mm" height="270.00mm" viewBox="0 0 350.00 270.00">
-  <rect x="0" y="0" width="350.00" height="270.00" fill="#ffffff" stroke="#cccccc" stroke-width="0.2"/>
-  <text x="8.00" y="267.50" font-family="sans-serif" font-size="3.2" fill="#666666">P40 Driver Box - Plywood/Acrylic 3mm (350x270mm) | Cut: Red #ff0000 | Info: Blue #0000ff</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.00mm" height="222.00mm" viewBox="0 0 340.00 222.00">
+  <rect x="0" y="0" width="340.00" height="222.00" fill="#ffffff" stroke="#cccccc" stroke-width="0.2"/>
+  <text x="8.00" y="219.50" font-family="sans-serif" font-size="3.2" fill="#666666">P40 Driver Box (2-Tier Compact 102x82x62mm) - 3mm (340x222mm) | Cut: Red #ff0000 | Info: Blue #0000ff</text>
   <g id="Bottom_Plate">
-    <path d="M 11.0000 236.2000 L 8.0000 236.2000 L 8.0000 259.0000 L 11.0000 259.0000 L 11.0000 262.0000 L 32.7143 262.0000 L 32.7143 259.0000 L 54.4286 259.0000 L 54.4286 262.0000 L 76.1429 262.0000 L 76.1429 259.0000 L 97.8571 259.0000 L 97.8571 262.0000 L 119.5714 262.0000 L 119.5714 259.0000 L 141.2857 259.0000 L 141.2857 262.0000 L 163.0000 262.0000 L 163.0000 259.0000 L 166.0000 259.0000 L 166.0000 236.2000 L 163.0000 236.2000 L 163.0000 213.4000 L 166.0000 213.4000 L 166.0000 190.6000 L 163.0000 190.6000 L 163.0000 167.8000 L 166.0000 167.8000 L 166.0000 145.0000 L 163.0000 145.0000 L 163.0000 142.0000 L 141.2857 142.0000 L 141.2857 145.0000 L 119.5714 145.0000 L 119.5714 142.0000 L 97.8571 142.0000 L 97.8571 145.0000 L 76.1429 145.0000 L 76.1429 142.0000 L 54.4286 142.0000 L 54.4286 145.0000 L 32.7143 145.0000 L 32.7143 142.0000 L 11.0000 142.0000 L 11.0000 145.0000 L 8.0000 145.0000 L 8.0000 167.8000 L 11.0000 167.8000 L 11.0000 190.6000 L 8.0000 190.6000 L 8.0000 213.4000 L 11.0000 213.4000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="16.0000" cy="254.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="27.0000" cy="244.5000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="79.0000" cy="239.4000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 42.0000 212.5000 L 30.0000 212.5000 L 30.0000 209.5000 L 42.0000 209.5000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 62.0000 212.5000 L 50.0000 212.5000 L 50.0000 209.5000 L 62.0000 209.5000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="79.0000" cy="211.4000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="101.7500" cy="244.2500" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="158.0000" cy="254.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="146.2500" cy="244.2500" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="101.7500" cy="223.7500" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 119.0000 210.5000 L 107.0000 210.5000 L 107.0000 207.5000 L 119.0000 207.5000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="146.2500" cy="223.7500" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 139.0000 210.5000 L 127.0000 210.5000 L 127.0000 207.5000 L 139.0000 207.5000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="28.2000" cy="196.2000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 39.0000 180.7500 L 34.0000 180.7500 L 34.0000 178.2500 L 39.0000 178.2500 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 69.0000 184.2500 L 63.0000 184.2500 L 63.0000 181.7500 L 69.0000 181.7500 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="59.0000" cy="173.0000" r="1.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="71.0000" cy="173.0000" r="1.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="26.0000" cy="170.5000" r="1.3000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="47.0000" cy="170.5000" r="1.3000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 39.0000 162.7500 L 34.0000 162.7500 L 34.0000 160.2500 L 39.0000 160.2500 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="16.0000" cy="150.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="59.0000" cy="163.0000" r="1.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 82.2500 172.0000 L 79.7500 172.0000 L 79.7500 166.0000 L 82.2500 166.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="74.0000" cy="163.0000" r="1.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 111.2500 197.2500 L 106.7500 197.2500 L 106.7500 194.7500 L 111.2500 194.7500 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 143.2500 197.2500 L 138.7500 197.2500 L 138.7500 194.7500 L 143.2500 194.7500 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="100.0000" cy="169.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="150.0000" cy="169.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="158.0000" cy="150.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <text x="8.00" y="139.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#01 Bottom_Plate (158x120x3mm)</text>
+    <path d="M 11.0000 195.8000 L 8.0000 195.8000 L 8.0000 211.0000 L 11.0000 211.0000 L 11.0000 214.0000 L 30.2000 214.0000 L 30.2000 211.0000 L 49.4000 211.0000 L 49.4000 214.0000 L 68.6000 214.0000 L 68.6000 211.0000 L 87.8000 211.0000 L 87.8000 214.0000 L 107.0000 214.0000 L 107.0000 211.0000 L 110.0000 211.0000 L 110.0000 195.8000 L 107.0000 195.8000 L 107.0000 180.6000 L 110.0000 180.6000 L 110.0000 165.4000 L 107.0000 165.4000 L 107.0000 150.2000 L 110.0000 150.2000 L 110.0000 135.0000 L 107.0000 135.0000 L 107.0000 132.0000 L 87.8000 132.0000 L 87.8000 135.0000 L 68.6000 135.0000 L 68.6000 132.0000 L 49.4000 132.0000 L 49.4000 135.0000 L 30.2000 135.0000 L 30.2000 132.0000 L 11.0000 132.0000 L 11.0000 135.0000 L 8.0000 135.0000 L 8.0000 150.2000 L 11.0000 150.2000 L 11.0000 165.4000 L 8.0000 165.4000 L 8.0000 180.6000 L 11.0000 180.6000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="16.0000" cy="206.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="27.0000" cy="198.5000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 41.0000 176.5000 L 29.0000 176.5000 L 29.0000 173.5000 L 41.0000 173.5000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 61.0000 176.5000 L 49.0000 176.5000 L 49.0000 173.5000 L 61.0000 173.5000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="102.0000" cy="206.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="79.0000" cy="193.4000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="92.5000" cy="178.0000" r="1.3000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="28.2000" cy="150.2000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="16.0000" cy="140.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="79.0000" cy="165.4000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 84.7500 170.0000 L 82.2500 170.0000 L 82.2500 165.0000 L 84.7500 165.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 102.7500 170.0000 L 100.2500 170.0000 L 100.2500 165.0000 L 102.7500 165.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="92.5000" cy="157.0000" r="1.3000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="102.0000" cy="140.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <text x="8.00" y="129.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#01 Bottom_Plate (102x82x3mm)</text>
   </g>
   <g id="Top_Lid">
-    <path d="M 166.0000 10.0000 L 8.0000 10.0000 L 8.0000 130.0000 L 166.0000 130.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="16.0000" cy="122.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 34.7500 87.0000 L 31.2500 87.0000 L 31.2500 71.0000 L 34.7500 71.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 50.7500 87.0000 L 47.2500 87.0000 L 47.2500 71.0000 L 50.7500 71.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 66.7500 87.0000 L 63.2500 87.0000 L 63.2500 71.0000 L 66.7500 71.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="158.0000" cy="122.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 108.7500 87.0000 L 105.2500 87.0000 L 105.2500 71.0000 L 108.7500 71.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 124.7500 87.0000 L 121.2500 87.0000 L 121.2500 71.0000 L 124.7500 71.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 140.7500 87.0000 L 137.2500 87.0000 L 137.2500 71.0000 L 140.7500 71.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="16.0000" cy="18.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 151.0000 53.0000 L 133.0000 53.0000 L 133.0000 37.0000 L 151.0000 37.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="158.0000" cy="18.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <text x="8.00" y="7.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#02 Top_Lid (158x120x3mm)</text>
+    <path d="M 110.0000 38.0000 L 8.0000 38.0000 L 8.0000 120.0000 L 110.0000 120.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="16.0000" cy="112.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 34.7500 104.0000 L 31.2500 104.0000 L 31.2500 90.0000 L 34.7500 90.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 46.7500 104.0000 L 43.2500 104.0000 L 43.2500 90.0000 L 46.7500 90.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 58.7500 104.0000 L 55.2500 104.0000 L 55.2500 90.0000 L 58.7500 90.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="102.0000" cy="112.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 86.7500 104.0000 L 83.2500 104.0000 L 83.2500 90.0000 L 86.7500 90.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="16.0000" cy="46.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 81.0000 67.0000 L 63.0000 67.0000 L 63.0000 51.0000 L 81.0000 51.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="102.0000" cy="46.0000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <text x="8.00" y="35.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#02 Top_Lid (102x82x3mm)</text>
+  </g>
+  <g id="Middle_Deck">
+    <path d="M 213.6000 138.4000 L 118.0000 138.4000 L 118.0000 214.0000 L 213.6000 214.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="122.8000" cy="209.2000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="132.5500" cy="205.4500" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="132.5500" cy="184.9500" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 162.8000 181.9500 L 148.8000 181.9500 L 148.8000 178.4500 L 162.8000 178.4500 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="177.0500" cy="205.4500" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="187.8000" cy="198.2000" r="1.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="208.8000" cy="209.2000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="199.8000" cy="198.2000" r="1.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="187.8000" cy="188.2000" r="1.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="177.0500" cy="184.9500" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="202.8000" cy="188.2000" r="1.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 148.0500 176.4500 L 143.5500 176.4500 L 143.5500 173.9500 L 148.0500 173.9500 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="136.8000" cy="148.2000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="122.8000" cy="143.2000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 180.0500 176.4500 L 175.5500 176.4500 L 175.5500 173.9500 L 180.0500 173.9500 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 205.8000 177.2000 L 195.8000 177.2000 L 195.8000 155.2000 L 205.8000 155.2000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="186.8000" cy="148.2000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="208.8000" cy="143.2000" r="1.6000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <text x="118.00" y="136.20" font-family="sans-serif" font-size="3.4" fill="#0000ff">#03 Middle_Deck (95.6x75.6x3mm)</text>
   </g>
   <g id="Front_Wall">
-    <path d="M 181.0000 236.6667 L 178.0000 236.6667 L 178.0000 249.3333 L 181.0000 249.3333 L 181.0000 262.0000 L 333.0000 262.0000 L 333.0000 249.3333 L 336.0000 249.3333 L 336.0000 236.6667 L 333.0000 236.6667 L 333.0000 224.0000 L 311.2857 224.0000 L 311.2857 221.0000 L 289.5714 221.0000 L 289.5714 224.0000 L 267.8571 224.0000 L 267.8571 221.0000 L 246.1429 221.0000 L 246.1429 224.0000 L 224.4286 224.0000 L 224.4286 221.0000 L 202.7143 221.0000 L 202.7143 224.0000 L 181.0000 224.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 212.0000 238.0000 L 212.0000 252.0000 L 209.0000 252.0000 L 209.0000 238.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 228.0000 238.0000 L 228.0000 252.0000 L 225.0000 252.0000 L 225.0000 238.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 244.0000 238.0000 L 244.0000 252.0000 L 241.0000 252.0000 L 241.0000 238.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <circle cx="260.0000" cy="244.0000" r="6.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 290.0000 238.0000 L 290.0000 252.0000 L 287.0000 252.0000 L 287.0000 238.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 306.0000 238.0000 L 306.0000 252.0000 L 303.0000 252.0000 L 303.0000 238.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <text x="178.00" y="218.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#03 Front_Wall (158x41x3mm)</text>
+    <path d="M 121.0000 75.2000 L 118.0000 75.2000 L 118.0000 86.4000 L 121.0000 86.4000 L 121.0000 97.6000 L 118.0000 97.6000 L 118.0000 108.8000 L 121.0000 108.8000 L 121.0000 120.0000 L 217.0000 120.0000 L 217.0000 108.8000 L 220.0000 108.8000 L 220.0000 97.6000 L 217.0000 97.6000 L 217.0000 86.4000 L 220.0000 86.4000 L 220.0000 75.2000 L 217.0000 75.2000 L 217.0000 64.0000 L 197.8000 64.0000 L 197.8000 61.0000 L 178.6000 61.0000 L 178.6000 64.0000 L 159.4000 64.0000 L 159.4000 61.0000 L 140.2000 61.0000 L 140.2000 64.0000 L 121.0000 64.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 146.0000 100.0000 L 146.0000 113.0000 L 143.0000 113.0000 L 143.0000 100.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 162.0000 100.0000 L 162.0000 113.0000 L 159.0000 113.0000 L 159.0000 100.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 178.0000 100.0000 L 178.0000 113.0000 L 175.0000 113.0000 L 175.0000 100.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 198.0000 100.0000 L 198.0000 113.0000 L 195.0000 113.0000 L 195.0000 100.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 146.0000 73.0000 L 146.0000 86.0000 L 143.0000 86.0000 L 143.0000 73.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 160.0000 73.0000 L 160.0000 86.0000 L 157.0000 86.0000 L 157.0000 73.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 174.0000 73.0000 L 174.0000 86.0000 L 171.0000 86.0000 L 171.0000 73.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <circle cx="201.0000" cy="79.0000" r="6.1000" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <text x="118.00" y="58.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#04 Front_Wall (102x59x3mm)</text>
   </g>
   <g id="Back_Wall">
-    <path d="M 181.0000 182.6667 L 178.0000 182.6667 L 178.0000 195.3333 L 181.0000 195.3333 L 181.0000 208.0000 L 333.0000 208.0000 L 333.0000 195.3333 L 336.0000 195.3333 L 336.0000 182.6667 L 333.0000 182.6667 L 333.0000 170.0000 L 311.2857 170.0000 L 311.2857 167.0000 L 289.5714 167.0000 L 289.5714 170.0000 L 267.8571 170.0000 L 267.8571 167.0000 L 246.1429 167.0000 L 246.1429 170.0000 L 224.4286 170.0000 L 224.4286 167.0000 L 202.7143 167.0000 L 202.7143 170.0000 L 181.0000 170.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 214.0000 184.0000 L 214.0000 198.0000 L 211.0000 198.0000 L 211.0000 184.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 234.0000 184.0000 L 234.0000 198.0000 L 231.0000 198.0000 L 231.0000 184.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 254.0000 184.0000 L 254.0000 198.0000 L 251.0000 198.0000 L 251.0000 184.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 284.0000 184.0000 L 284.0000 198.0000 L 281.0000 198.0000 L 281.0000 184.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 304.0000 184.0000 L 304.0000 198.0000 L 301.0000 198.0000 L 301.0000 184.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <text x="178.00" y="164.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#04 Back_Wall (158x41x3mm)</text>
+    <path d="M 231.0000 169.2000 L 228.0000 169.2000 L 228.0000 180.4000 L 231.0000 180.4000 L 231.0000 191.6000 L 228.0000 191.6000 L 228.0000 202.8000 L 231.0000 202.8000 L 231.0000 214.0000 L 327.0000 214.0000 L 327.0000 202.8000 L 330.0000 202.8000 L 330.0000 191.6000 L 327.0000 191.6000 L 327.0000 180.4000 L 330.0000 180.4000 L 330.0000 169.2000 L 327.0000 169.2000 L 327.0000 158.0000 L 307.8000 158.0000 L 307.8000 155.0000 L 288.6000 155.0000 L 288.6000 158.0000 L 269.4000 158.0000 L 269.4000 155.0000 L 250.2000 155.0000 L 250.2000 158.0000 L 231.0000 158.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 254.0000 194.0000 L 254.0000 207.0000 L 251.0000 207.0000 L 251.0000 194.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 272.0000 194.0000 L 272.0000 207.0000 L 269.0000 207.0000 L 269.0000 194.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 290.0000 194.0000 L 290.0000 207.0000 L 287.0000 207.0000 L 287.0000 194.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 308.0000 194.0000 L 308.0000 207.0000 L 305.0000 207.0000 L 305.0000 194.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 254.0000 167.0000 L 254.0000 180.0000 L 251.0000 180.0000 L 251.0000 167.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 272.0000 167.0000 L 272.0000 180.0000 L 269.0000 180.0000 L 269.0000 167.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 290.0000 167.0000 L 290.0000 180.0000 L 287.0000 180.0000 L 287.0000 167.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 308.0000 167.0000 L 308.0000 180.0000 L 305.0000 180.0000 L 305.0000 167.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <text x="228.00" y="152.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#05 Back_Wall (102x59x3mm)</text>
   </g>
   <g id="Left_Wall">
-    <path d="M 178.0000 116.0000 L 178.0000 128.6667 L 181.0000 128.6667 L 181.0000 141.3333 L 178.0000 141.3333 L 178.0000 154.0000 L 298.0000 154.0000 L 298.0000 141.3333 L 295.0000 141.3333 L 295.0000 128.6667 L 298.0000 128.6667 L 298.0000 116.0000 L 272.2000 116.0000 L 272.2000 113.0000 L 249.4000 113.0000 L 249.4000 116.0000 L 226.6000 116.0000 L 226.6000 113.0000 L 203.8000 113.0000 L 203.8000 116.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 206.0000 130.0000 L 209.0000 130.0000 L 209.0000 144.0000 L 206.0000 144.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 218.0000 130.0000 L 221.0000 130.0000 L 221.0000 144.0000 L 218.0000 144.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 272.0000 130.0000 L 275.0000 130.0000 L 275.0000 144.0000 L 272.0000 144.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 237.0000 122.0000 L 253.0000 122.0000 L 253.0000 137.0000 L 237.0000 137.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <text x="178.00" y="110.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#05 Left_Wall (120x41x3mm)</text>
+    <path d="M 228.0000 87.0000 L 228.0000 98.2000 L 231.0000 98.2000 L 231.0000 109.4000 L 228.0000 109.4000 L 228.0000 120.6000 L 231.0000 120.6000 L 231.0000 131.8000 L 228.0000 131.8000 L 228.0000 143.0000 L 310.0000 143.0000 L 310.0000 131.8000 L 307.0000 131.8000 L 307.0000 120.6000 L 310.0000 120.6000 L 310.0000 109.4000 L 307.0000 109.4000 L 307.0000 98.2000 L 310.0000 98.2000 L 310.0000 87.0000 L 291.8000 87.0000 L 291.8000 84.0000 L 276.6000 84.0000 L 276.6000 87.0000 L 261.4000 87.0000 L 261.4000 84.0000 L 246.2000 84.0000 L 246.2000 87.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 252.0000 123.0000 L 255.0000 123.0000 L 255.0000 136.0000 L 252.0000 136.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 268.0000 123.0000 L 271.0000 123.0000 L 271.0000 136.0000 L 268.0000 136.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 284.0000 123.0000 L 287.0000 123.0000 L 287.0000 136.0000 L 284.0000 136.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 251.0000 92.0000 L 267.0000 92.0000 L 267.0000 107.0000 L 251.0000 107.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 278.0000 96.0000 L 281.0000 96.0000 L 281.0000 109.0000 L 278.0000 109.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 286.0000 96.0000 L 289.0000 96.0000 L 289.0000 109.0000 L 286.0000 109.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <text x="228.00" y="81.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#06 Left_Wall (82x59x3mm)</text>
   </g>
   <g id="Right_Wall">
-    <path d="M 178.0000 62.0000 L 178.0000 74.6667 L 181.0000 74.6667 L 181.0000 87.3333 L 178.0000 87.3333 L 178.0000 100.0000 L 298.0000 100.0000 L 298.0000 87.3333 L 295.0000 87.3333 L 295.0000 74.6667 L 298.0000 74.6667 L 298.0000 62.0000 L 272.2000 62.0000 L 272.2000 59.0000 L 249.4000 59.0000 L 249.4000 62.0000 L 226.6000 62.0000 L 226.6000 59.0000 L 203.8000 59.0000 L 203.8000 62.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 236.0000 76.0000 L 239.0000 76.0000 L 239.0000 90.0000 L 236.0000 90.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 244.0000 76.0000 L 247.0000 76.0000 L 247.0000 90.0000 L 244.0000 90.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 211.0000 72.0000 L 225.0000 72.0000 L 225.0000 82.0000 L 211.0000 82.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <path d="M 261.0000 72.0000 L 275.0000 72.0000 L 275.0000 82.0000 L 261.0000 82.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
-    <text x="178.00" y="56.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#06 Right_Wall (120x41x3mm)</text>
+    <path d="M 228.0000 16.0000 L 228.0000 27.2000 L 231.0000 27.2000 L 231.0000 38.4000 L 228.0000 38.4000 L 228.0000 49.6000 L 231.0000 49.6000 L 231.0000 60.8000 L 228.0000 60.8000 L 228.0000 72.0000 L 310.0000 72.0000 L 310.0000 60.8000 L 307.0000 60.8000 L 307.0000 49.6000 L 310.0000 49.6000 L 310.0000 38.4000 L 307.0000 38.4000 L 307.0000 27.2000 L 310.0000 27.2000 L 310.0000 16.0000 L 291.8000 16.0000 L 291.8000 13.0000 L 276.6000 13.0000 L 276.6000 16.0000 L 261.4000 16.0000 L 261.4000 13.0000 L 246.2000 13.0000 L 246.2000 16.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 247.0000 50.0000 L 261.0000 50.0000 L 261.0000 60.0000 L 247.0000 60.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 279.0000 50.0000 L 293.0000 50.0000 L 293.0000 60.0000 L 279.0000 60.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 250.0000 25.0000 L 253.0000 25.0000 L 253.0000 38.0000 L 250.0000 38.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 260.0000 25.0000 L 263.0000 25.0000 L 263.0000 38.0000 L 260.0000 38.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <path d="M 270.0000 25.0000 L 273.0000 25.0000 L 273.0000 38.0000 L 270.0000 38.0000 Z" fill="none" stroke="#ff0000" stroke-width="0.15"/>
+    <text x="228.00" y="10.80" font-family="sans-serif" font-size="3.4" fill="#0000ff">#07 Right_Wall (82x59x3mm)</text>
   </g>
 </svg>

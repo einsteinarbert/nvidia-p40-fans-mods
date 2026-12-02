@@ -227,19 +227,19 @@ TABLE
   2
 LAYER
   5
-B3D
+B65
 330
 0
 100
 AcDbSymbolTable
  70
-8
+9
   0
 LAYER
   5
-B3E
+B66
 330
-B3D
+B65
 100
 AcDbSymbolTableRecord
 100
@@ -255,9 +255,9 @@ CONTINUOUS
   0
 LAYER
   5
-B3F
+B67
 330
-B3D
+B65
 100
 AcDbSymbolTableRecord
 100
@@ -273,9 +273,9 @@ CONTINUOUS
   0
 LAYER
   5
-B40
+B68
 330
-B3D
+B65
 100
 AcDbSymbolTableRecord
 100
@@ -291,9 +291,9 @@ CONTINUOUS
   0
 LAYER
   5
-B41
+B69
 330
-B3D
+B65
 100
 AcDbSymbolTableRecord
 100
@@ -309,9 +309,27 @@ CONTINUOUS
   0
 LAYER
   5
-B42
+B6A
 330
-B3D
+B65
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Laser_Middle_Deck
+ 70
+    0
+ 62
+    7
+  6
+CONTINUOUS
+  0
+LAYER
+  5
+B6B
+330
+B65
 100
 AcDbSymbolTableRecord
 100
@@ -327,9 +345,9 @@ CONTINUOUS
   0
 LAYER
   5
-B43
+B6C
 330
-B3D
+B65
 100
 AcDbSymbolTableRecord
 100
@@ -345,9 +363,9 @@ CONTINUOUS
   0
 LAYER
   5
-B44
+B6D
 330
-B3D
+B65
 100
 AcDbSymbolTableRecord
 100
@@ -363,9 +381,9 @@ CONTINUOUS
   0
 LAYER
   5
-B45
+B6E
 330
-B3D
+B65
 100
 AcDbSymbolTableRecord
 100
@@ -801,15 +819,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-193
+138
  20
-30.8
+23.2
  30
 0
  11
-196
+141
  21
-30.8
+23.2
  31
 0
   0
@@ -825,13 +843,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-193
+138
  20
-30.8
+23.2
  30
 0
  11
-193
+138
  21
 8
  31
@@ -849,13 +867,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-193
+138
  20
 8
  30
 0
  11
-196
+141
  21
 8
  31
@@ -873,13 +891,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-196
+141
  20
 8
  30
 0
  11
-196
+141
  21
 5
  31
@@ -897,13 +915,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-196
+141
  20
 5
  30
 0
  11
-217.714
+160.2
  21
 5
  31
@@ -921,13 +939,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-217.714
+160.2
  20
 8
  30
 0
  11
-217.714
+160.2
  21
 5
  31
@@ -945,13 +963,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-217.714
+160.2
  20
 8
  30
 0
  11
-239.429
+179.4
  21
 8
  31
@@ -969,13 +987,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-239.429
+179.4
  20
 8
  30
 0
  11
-239.429
+179.4
  21
 5
  31
@@ -993,13 +1011,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-239.429
+179.4
  20
 5
  30
 0
  11
-261.143
+198.6
  21
 5
  31
@@ -1017,13 +1035,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-261.143
+198.6
  20
 8
  30
 0
  11
-261.143
+198.6
  21
 5
  31
@@ -1041,13 +1059,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-261.143
+198.6
  20
 8
  30
 0
  11
-282.857
+217.8
  21
 8
  31
@@ -1065,13 +1083,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-282.857
+217.8
  20
 8
  30
 0
  11
-282.857
+217.8
  21
 5
  31
@@ -1089,13 +1107,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-282.857
+217.8
  20
 5
  30
 0
  11
-304.571
+237
  21
 5
  31
@@ -1113,13 +1131,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-304.571
+237
  20
 8
  30
 0
  11
-304.571
+237
  21
 5
  31
@@ -1137,13 +1155,13 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-304.571
+237
  20
 8
  30
 0
  11
-326.286
+240
  21
 8
  31
@@ -1161,15 +1179,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-326.286
+240
  20
-8
+23.2
  30
 0
  11
-326.286
+240
  21
-5
+8
  31
 0
   0
@@ -1185,15 +1203,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-326.286
+237
  20
-5
+23.2
  30
 0
  11
-348
+240
  21
-5
+23.2
  31
 0
   0
@@ -1209,15 +1227,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+237
  20
-8
+38.4
  30
 0
  11
-348
+237
  21
-5
+23.2
  31
 0
   0
@@ -1233,15 +1251,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+237
  20
-8
+38.4
  30
 0
  11
-351
+240
  21
-8
+38.4
  31
 0
   0
@@ -1257,15 +1275,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-351
+240
  20
-30.8
+53.6
  30
 0
  11
-351
+240
  21
-8
+38.4
  31
 0
   0
@@ -1281,15 +1299,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+237
  20
-30.8
+53.6
  30
 0
  11
-351
+240
  21
-30.8
+53.6
  31
 0
   0
@@ -1305,15 +1323,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+237
  20
-53.6
+68.8
  30
 0
  11
-348
+237
  21
-30.8
+53.6
  31
 0
   0
@@ -1329,15 +1347,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+237
  20
-53.6
+68.8
  30
 0
  11
-351
+240
  21
-53.6
+68.8
  31
 0
   0
@@ -1353,15 +1371,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-351
+240
  20
-76.4
+84
  30
 0
  11
-351
+240
  21
-53.6
+68.8
  31
 0
   0
@@ -1377,15 +1395,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+237
  20
-76.4
+84
  30
 0
  11
-351
+240
  21
-76.4
+84
  31
 0
   0
@@ -1401,15 +1419,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+237
  20
-99.2
+87
  30
 0
  11
-348
+237
  21
-76.4
+84
  31
 0
   0
@@ -1425,15 +1443,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+217.8
  20
-99.2
+87
  30
 0
  11
-351
+237
  21
-99.2
+87
  31
 0
   0
@@ -1449,15 +1467,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-351
+217.8
  20
-122
+87
  30
 0
  11
-351
+217.8
  21
-99.2
+84
  31
 0
   0
@@ -1473,15 +1491,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+198.6
  20
-122
+84
  30
 0
  11
-351
+217.8
  21
-122
+84
  31
 0
   0
@@ -1497,15 +1515,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-348
+198.6
  20
-125
+87
  30
 0
  11
-348
+198.6
  21
-122
+84
  31
 0
   0
@@ -1521,15 +1539,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-326.286
+179.4
  20
-125
+87
  30
 0
  11
-348
+198.6
  21
-125
+87
  31
 0
   0
@@ -1545,15 +1563,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-326.286
+179.4
  20
-125
+87
  30
 0
  11
-326.286
+179.4
  21
-122
+84
  31
 0
   0
@@ -1569,15 +1587,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-304.571
+160.2
  20
-122
+84
  30
 0
  11
-326.286
+179.4
  21
-122
+84
  31
 0
   0
@@ -1593,15 +1611,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-304.571
+160.2
  20
-125
+87
  30
 0
  11
-304.571
+160.2
  21
-122
+84
  31
 0
   0
@@ -1617,15 +1635,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-282.857
+141
  20
-125
+87
  30
 0
  11
-304.571
+160.2
  21
-125
+87
  31
 0
   0
@@ -1641,15 +1659,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-282.857
+141
  20
-125
+87
  30
 0
  11
-282.857
+141
  21
-122
+84
  31
 0
   0
@@ -1665,15 +1683,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-261.143
+138
  20
-122
+84
  30
 0
  11
-282.857
+141
  21
-122
+84
  31
 0
   0
@@ -1689,15 +1707,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-261.143
+138
  20
-125
+84
  30
 0
  11
-261.143
+138
  21
-122
+68.8
  31
 0
   0
@@ -1713,15 +1731,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-239.429
+138
  20
-125
+68.8
  30
 0
  11
-261.143
+141
  21
-125
+68.8
  31
 0
   0
@@ -1737,15 +1755,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-239.429
+141
  20
-125
+68.8
  30
 0
  11
-239.429
+141
  21
-122
+53.6
  31
 0
   0
@@ -1761,15 +1779,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-217.714
+138
  20
-122
+53.6
  30
 0
  11
-239.429
+141
  21
-122
+53.6
  31
 0
   0
@@ -1785,15 +1803,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-217.714
+138
  20
-125
+53.6
  30
 0
  11
-217.714
+138
  21
-122
+38.4
  31
 0
   0
@@ -1809,15 +1827,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-196
+138
  20
-125
+38.4
  30
 0
  11
-217.714
+141
  21
-125
+38.4
  31
 0
   0
@@ -1833,19 +1851,19 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-196
+141
  20
-125
+38.4
  30
 0
  11
-196
+141
  21
-122
+23.2
  31
 0
   0
-LINE
+CIRCLE
   5
 A34
 330
@@ -1855,21 +1873,15 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbLine
+AcDbCircle
  10
-193
+146
  20
-122
- 30
-0
- 11
-196
- 21
-122
- 31
-0
+13
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A35
 330
@@ -1879,19 +1891,13 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbLine
+AcDbCircle
  10
-193
+157
  20
-122
- 30
-0
- 11
-193
- 21
-99.2
- 31
-0
+20.5
+ 40
+1.6
   0
 LINE
   5
@@ -1905,15 +1911,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-193
+159
  20
-99.2
+42.5
  30
 0
  11
-196
+171
  21
-99.2
+42.5
  31
 0
   0
@@ -1929,15 +1935,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-196
+159
  20
-99.2
+45.5
  30
 0
  11
-196
+159
  21
-76.4
+42.5
  31
 0
   0
@@ -1953,15 +1959,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-193
+159
  20
-76.4
+45.5
  30
 0
  11
-196
+171
  21
-76.4
+45.5
  31
 0
   0
@@ -1977,15 +1983,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-193
+171
  20
-76.4
+45.5
  30
 0
  11
-193
+171
  21
-53.6
+42.5
  31
 0
   0
@@ -2001,15 +2007,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-193
+179
  20
-53.6
+42.5
  30
 0
  11
-196
+191
  21
-53.6
+42.5
  31
 0
   0
@@ -2025,19 +2031,19 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-196
+179
  20
-53.6
+45.5
  30
 0
  11
-196
+179
  21
-30.8
+42.5
  31
 0
   0
-CIRCLE
+LINE
   5
 A3C
 330
@@ -2047,15 +2053,21 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbCircle
+AcDbLine
  10
-201
+179
  20
-13
- 40
-1.6
+45.5
+ 30
+0
+ 11
+191
+ 21
+45.5
+ 31
+0
   0
-CIRCLE
+LINE
   5
 A3D
 330
@@ -2065,13 +2077,19 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbCircle
+AcDbLine
  10
-212
+191
  20
-22.5
- 40
-1.6
+45.5
+ 30
+0
+ 11
+191
+ 21
+42.5
+ 31
+0
   0
 CIRCLE
   5
@@ -2085,13 +2103,13 @@ Laser_Bottom_Plate
 100
 AcDbCircle
  10
-264
+232
  20
-27.6
+13
  40
 1.6
   0
-LINE
+CIRCLE
   5
 A3F
 330
@@ -2101,21 +2119,15 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbLine
+AcDbCircle
  10
-215
+209
  20
-54.5
- 30
-0
- 11
-227
- 21
-54.5
- 31
-0
+25.6
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A40
 330
@@ -2125,21 +2137,15 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbLine
+AcDbCircle
  10
-215
+222.5
  20
-57.5
- 30
-0
- 11
-215
- 21
-54.5
- 31
-0
+41
+ 40
+1.3
   0
-LINE
+CIRCLE
   5
 A41
 330
@@ -2149,21 +2155,15 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbLine
+AcDbCircle
  10
-215
+158.2
  20
-57.5
- 30
-0
- 11
-227
- 21
-57.5
- 31
-0
+68.8
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A42
 330
@@ -2173,21 +2173,15 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbLine
+AcDbCircle
  10
-227
+146
  20
-57.5
- 30
-0
- 11
-227
- 21
-54.5
- 31
-0
+79
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A43
 330
@@ -2197,19 +2191,13 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbLine
+AcDbCircle
  10
-235
+209
  20
-54.5
- 30
-0
- 11
-247
- 21
-54.5
- 31
-0
+53.6
+ 40
+1.6
   0
 LINE
   5
@@ -2223,15 +2211,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-235
+212.25
  20
-57.5
+49
  30
 0
  11
-235
+214.75
  21
-54.5
+49
  31
 0
   0
@@ -2247,15 +2235,15 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-235
+212.25
  20
-57.5
+54
  30
 0
  11
-247
+212.25
  21
-57.5
+49
  31
 0
   0
@@ -2271,19 +2259,19 @@ Laser_Bottom_Plate
 100
 AcDbLine
  10
-247
+212.25
  20
-57.5
+54
  30
 0
  11
-247
+214.75
  21
-54.5
+54
  31
 0
   0
-CIRCLE
+LINE
   5
 A47
 330
@@ -2293,15 +2281,21 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbCircle
+AcDbLine
  10
-264
+214.75
  20
-55.6
- 40
-1.6
+54
+ 30
+0
+ 11
+214.75
+ 21
+49
+ 31
+0
   0
-CIRCLE
+LINE
   5
 A48
 330
@@ -2311,15 +2305,21 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbCircle
+AcDbLine
  10
-286.75
+230.25
  20
-22.75
- 40
-1.6
+49
+ 30
+0
+ 11
+232.75
+ 21
+49
+ 31
+0
   0
-CIRCLE
+LINE
   5
 A49
 330
@@ -2329,15 +2329,21 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbCircle
+AcDbLine
  10
-343
+230.25
  20
-13
- 40
-1.6
+54
+ 30
+0
+ 11
+230.25
+ 21
+49
+ 31
+0
   0
-CIRCLE
+LINE
   5
 A4A
 330
@@ -2347,15 +2353,21 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbCircle
+AcDbLine
  10
-331.25
+230.25
  20
-22.75
- 40
-1.6
+54
+ 30
+0
+ 11
+232.75
+ 21
+54
+ 31
+0
   0
-CIRCLE
+LINE
   5
 A4B
 330
@@ -2365,15 +2377,21 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbCircle
+AcDbLine
  10
-286.75
+232.75
  20
-43.25
- 40
-1.6
+54
+ 30
+0
+ 11
+232.75
+ 21
+49
+ 31
+0
   0
-LINE
+CIRCLE
   5
 A4C
 330
@@ -2383,473 +2401,17 @@ AcDbEntity
   8
 Laser_Bottom_Plate
 100
-AcDbLine
- 10
-292
- 20
-56.5
- 30
-0
- 11
-304
- 21
-56.5
- 31
-0
-  0
-LINE
-  5
-A4D
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-292
- 20
-59.5
- 30
-0
- 11
-292
- 21
-56.5
- 31
-0
-  0
-LINE
-  5
-A4E
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-292
- 20
-59.5
- 30
-0
- 11
-304
- 21
-59.5
- 31
-0
-  0
-LINE
-  5
-A4F
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-304
- 20
-59.5
- 30
-0
- 11
-304
- 21
-56.5
- 31
-0
-  0
-CIRCLE
-  5
-A50
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
 AcDbCircle
  10
-331.25
+222.5
  20
-43.25
- 40
-1.6
-  0
-LINE
-  5
-A51
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-312
- 20
-56.5
- 30
-0
- 11
-324
- 21
-56.5
- 31
-0
-  0
-LINE
-  5
-A52
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-312
- 20
-59.5
- 30
-0
- 11
-312
- 21
-56.5
- 31
-0
-  0
-LINE
-  5
-A53
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-312
- 20
-59.5
- 30
-0
- 11
-324
- 21
-59.5
- 31
-0
-  0
-LINE
-  5
-A54
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-324
- 20
-59.5
- 30
-0
- 11
-324
- 21
-56.5
- 31
-0
-  0
-CIRCLE
-  5
-A55
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbCircle
- 10
-213.2
- 20
-70.8
- 40
-1.6
-  0
-LINE
-  5
-A56
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-219
- 20
-86.25
- 30
-0
- 11
-224
- 21
-86.25
- 31
-0
-  0
-LINE
-  5
-A57
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-219
- 20
-88.75
- 30
-0
- 11
-219
- 21
-86.25
- 31
-0
-  0
-LINE
-  5
-A58
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-219
- 20
-88.75
- 30
-0
- 11
-224
- 21
-88.75
- 31
-0
-  0
-LINE
-  5
-A59
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-224
- 20
-88.75
- 30
-0
- 11
-224
- 21
-86.25
- 31
-0
-  0
-LINE
-  5
-A5A
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-248
- 20
-82.75
- 30
-0
- 11
-254
- 21
-82.75
- 31
-0
-  0
-LINE
-  5
-A5B
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-248
- 20
-85.25
- 30
-0
- 11
-248
- 21
-82.75
- 31
-0
-  0
-LINE
-  5
-A5C
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-248
- 20
-85.25
- 30
-0
- 11
-254
- 21
-85.25
- 31
-0
-  0
-LINE
-  5
-A5D
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbLine
- 10
-254
- 20
-85.25
- 30
-0
- 11
-254
- 21
-82.75
- 31
-0
-  0
-CIRCLE
-  5
-A5E
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbCircle
- 10
-244
- 20
-94
- 40
-1.1
-  0
-CIRCLE
-  5
-A5F
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbCircle
- 10
-256
- 20
-94
- 40
-1.1
-  0
-CIRCLE
-  5
-A60
-330
-A02
-100
-AcDbEntity
-  8
-Laser_Bottom_Plate
-100
-AcDbCircle
- 10
-211
- 20
-96.5
+62
  40
 1.3
   0
 CIRCLE
   5
-A61
+A4D
 330
 A02
 100
@@ -2861,9 +2423,477 @@ AcDbCircle
  10
 232
  20
-96.5
+79
  40
-1.3
+1.6
+  0
+LINE
+  5
+A4E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+138
+ 20
+181
+ 30
+0
+ 11
+240
+ 21
+181
+ 31
+0
+  0
+LINE
+  5
+A4F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+138
+ 20
+181
+ 30
+0
+ 11
+138
+ 21
+99
+ 31
+0
+  0
+LINE
+  5
+A50
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+138
+ 20
+99
+ 30
+0
+ 11
+240
+ 21
+99
+ 31
+0
+  0
+LINE
+  5
+A51
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+240
+ 20
+181
+ 30
+0
+ 11
+240
+ 21
+99
+ 31
+0
+  0
+CIRCLE
+  5
+A52
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbCircle
+ 10
+146
+ 20
+107
+ 40
+1.6
+  0
+LINE
+  5
+A53
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+161.25
+ 20
+115
+ 30
+0
+ 11
+164.75
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A54
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+161.25
+ 20
+129
+ 30
+0
+ 11
+161.25
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A55
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+161.25
+ 20
+129
+ 30
+0
+ 11
+164.75
+ 21
+129
+ 31
+0
+  0
+LINE
+  5
+A56
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+164.75
+ 20
+129
+ 30
+0
+ 11
+164.75
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A57
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+173.25
+ 20
+115
+ 30
+0
+ 11
+176.75
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A58
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+173.25
+ 20
+129
+ 30
+0
+ 11
+173.25
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A59
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+173.25
+ 20
+129
+ 30
+0
+ 11
+176.75
+ 21
+129
+ 31
+0
+  0
+LINE
+  5
+A5A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+176.75
+ 20
+129
+ 30
+0
+ 11
+176.75
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A5B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+185.25
+ 20
+115
+ 30
+0
+ 11
+188.75
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A5C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+185.25
+ 20
+129
+ 30
+0
+ 11
+185.25
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A5D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+185.25
+ 20
+129
+ 30
+0
+ 11
+188.75
+ 21
+129
+ 31
+0
+  0
+LINE
+  5
+A5E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+188.75
+ 20
+129
+ 30
+0
+ 11
+188.75
+ 21
+115
+ 31
+0
+  0
+CIRCLE
+  5
+A5F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbCircle
+ 10
+232
+ 20
+107
+ 40
+1.6
+  0
+LINE
+  5
+A60
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+213.25
+ 20
+115
+ 30
+0
+ 11
+216.75
+ 21
+115
+ 31
+0
+  0
+LINE
+  5
+A61
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Top_Lid
+100
+AcDbLine
+ 10
+213.25
+ 20
+129
+ 30
+0
+ 11
+213.25
+ 21
+115
+ 31
+0
   0
 LINE
   5
@@ -2873,19 +2903,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Top_Lid
 100
 AcDbLine
  10
-219
+213.25
  20
-104.25
+129
  30
 0
  11
-224
+216.75
  21
-104.25
+129
  31
 0
   0
@@ -2897,23 +2927,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Top_Lid
 100
 AcDbLine
  10
-219
+216.75
  20
-106.75
+129
  30
 0
  11
-219
+216.75
  21
-104.25
+115
  31
 0
   0
-LINE
+CIRCLE
   5
 A64
 330
@@ -2921,21 +2951,15 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Top_Lid
 100
-AcDbLine
+AcDbCircle
  10
-219
+146
  20
-106.75
- 30
-0
- 11
-224
- 21
-106.75
- 31
-0
+173
+ 40
+1.6
   0
 LINE
   5
@@ -2945,23 +2969,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Top_Lid
 100
 AcDbLine
  10
-224
+193
  20
-106.75
+152
  30
 0
  11
-224
+211
  21
-104.25
+152
  31
 0
   0
-CIRCLE
+LINE
   5
 A66
 330
@@ -2969,17 +2993,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Top_Lid
 100
-AcDbCircle
+AcDbLine
  10
-201
+193
  20
-117
- 40
-1.6
+168
+ 30
+0
+ 11
+193
+ 21
+152
+ 31
+0
   0
-CIRCLE
+LINE
   5
 A67
 330
@@ -2987,15 +3017,21 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Top_Lid
 100
-AcDbCircle
+AcDbLine
  10
-244
+193
  20
-104
- 40
-1.1
+168
+ 30
+0
+ 11
+211
+ 21
+168
+ 31
+0
   0
 LINE
   5
@@ -3005,23 +3041,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Top_Lid
 100
 AcDbLine
  10
-264.75
+211
  20
-95
+168
  30
 0
  11
-267.25
+211
  21
-95
+152
  31
 0
   0
-LINE
+CIRCLE
   5
 A69
 330
@@ -3029,21 +3065,15 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Top_Lid
 100
-AcDbLine
+AcDbCircle
  10
-264.75
+232
  20
-101
- 30
-0
- 11
-264.75
- 21
-95
- 31
-0
+173
+ 40
+1.6
   0
 LINE
   5
@@ -3053,19 +3083,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbLine
  10
-264.75
+248
  20
-101
+80.6
  30
 0
  11
-267.25
+343.6
  21
-101
+80.6
  31
 0
   0
@@ -3077,23 +3107,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbLine
  10
-267.25
+248
  20
-101
+80.6
  30
 0
  11
-267.25
+248
  21
-95
+5
  31
 0
   0
-CIRCLE
+LINE
   5
 A6C
 330
@@ -3101,15 +3131,21 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
-AcDbCircle
+AcDbLine
  10
-259
+248
  20
-104
- 40
-1.1
+5
+ 30
+0
+ 11
+343.6
+ 21
+5
+ 31
+0
   0
 LINE
   5
@@ -3119,23 +3155,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbLine
  10
-291.75
+343.6
  20
-69.75
+80.6
  30
 0
  11
-296.25
+343.6
  21
-69.75
+5
  31
 0
   0
-LINE
+CIRCLE
   5
 A6E
 330
@@ -3143,23 +3179,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-291.75
+252.8
  20
-72.25
- 30
-0
- 11
-291.75
- 21
-69.75
- 31
-0
+9.8
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A6F
 330
@@ -3167,23 +3197,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-291.75
+262.55
  20
-72.25
- 30
-0
- 11
-296.25
- 21
-72.25
- 31
-0
+13.55
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A70
 330
@@ -3191,21 +3215,15 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-296.25
+262.55
  20
-72.25
- 30
-0
- 11
-296.25
- 21
-69.75
- 31
-0
+34.05
+ 40
+1.6
   0
 LINE
   5
@@ -3215,19 +3233,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbLine
  10
-323.75
+278.8
  20
-69.75
+37.05
  30
 0
  11
-328.25
+292.8
  21
-69.75
+37.05
  31
 0
   0
@@ -3239,19 +3257,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbLine
  10
-323.75
+278.8
  20
-72.25
+40.55
  30
 0
  11
-323.75
+278.8
  21
-69.75
+37.05
  31
 0
   0
@@ -3263,19 +3281,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbLine
  10
-323.75
+278.8
  20
-72.25
+40.55
  30
 0
  11
-328.25
+292.8
  21
-72.25
+40.55
  31
 0
   0
@@ -3287,19 +3305,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbLine
  10
-328.25
+292.8
  20
-72.25
+40.55
  30
 0
  11
-328.25
+292.8
  21
-69.75
+37.05
  31
 0
   0
@@ -3311,13 +3329,13 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbCircle
  10
-285
+307.05
  20
-98
+13.55
  40
 1.6
   0
@@ -3329,15 +3347,15 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbCircle
  10
-335
+317.8
  20
-98
+20.8
  40
-1.6
+1.1
   0
 CIRCLE
   5
@@ -3347,17 +3365,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Bottom_Plate
+Laser_Middle_Deck
 100
 AcDbCircle
  10
-343
+338.8
  20
-117
+9.8
  40
 1.6
   0
-LINE
+CIRCLE
   5
 A78
 330
@@ -3365,23 +3383,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-193
+329.8
  20
-257
- 30
-0
- 11
-351
- 21
-257
- 31
-0
+20.8
+ 40
+1.1
   0
-LINE
+CIRCLE
   5
 A79
 330
@@ -3389,23 +3401,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-193
+317.8
  20
-257
- 30
-0
- 11
-193
- 21
-137
- 31
-0
+30.8
+ 40
+1.1
   0
-LINE
+CIRCLE
   5
 A7A
 330
@@ -3413,23 +3419,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-193
+307.05
  20
-137
- 30
-0
- 11
-351
- 21
-137
- 31
-0
+34.05
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A7B
 330
@@ -3437,23 +3437,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-351
+332.8
  20
-257
- 30
-0
- 11
-351
- 21
-137
- 31
-0
+30.8
+ 40
+1.1
   0
-CIRCLE
+LINE
   5
 A7C
 330
@@ -3461,15 +3455,21 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbCircle
+AcDbLine
  10
-201
+273.55
  20
-145
- 40
-1.6
+42.55
+ 30
+0
+ 11
+278.05
+ 21
+42.55
+ 31
+0
   0
 LINE
   5
@@ -3479,19 +3479,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-216.25
+273.55
  20
-180
+45.05
  30
 0
  11
-219.75
+273.55
  21
-180
+42.55
  31
 0
   0
@@ -3503,19 +3503,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-216.25
+273.55
  20
-196
+45.05
  30
 0
  11
-216.25
+278.05
  21
-180
+45.05
  31
 0
   0
@@ -3527,23 +3527,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-216.25
+278.05
  20
-196
+45.05
  30
 0
  11
-219.75
+278.05
  21
-196
+42.55
  31
 0
   0
-LINE
+CIRCLE
   5
 A80
 330
@@ -3551,23 +3551,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-219.75
+266.8
  20
-196
- 30
-0
- 11
-219.75
- 21
-180
- 31
-0
+70.8
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A81
 330
@@ -3575,21 +3569,15 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-232.25
+252.8
  20
-180
- 30
-0
- 11
-235.75
- 21
-180
- 31
-0
+75.8
+ 40
+1.6
   0
 LINE
   5
@@ -3599,19 +3587,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-232.25
+305.55
  20
-196
+42.55
  30
 0
  11
-232.25
+310.05
  21
-180
+42.55
  31
 0
   0
@@ -3623,19 +3611,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-232.25
+305.55
  20
-196
+45.05
  30
 0
  11
-235.75
+305.55
  21
-196
+42.55
  31
 0
   0
@@ -3647,19 +3635,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-235.75
+305.55
  20
-196
+45.05
  30
 0
  11
-235.75
+310.05
  21
-180
+45.05
  31
 0
   0
@@ -3671,19 +3659,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-248.25
+310.05
  20
-180
+45.05
  30
 0
  11
-251.75
+310.05
  21
-180
+42.55
  31
 0
   0
@@ -3695,19 +3683,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-248.25
+325.8
  20
-196
+41.8
  30
 0
  11
-248.25
+335.8
  21
-180
+41.8
  31
 0
   0
@@ -3719,19 +3707,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-248.25
+325.8
  20
-196
+63.8
  30
 0
  11
-251.75
+325.8
  21
-196
+41.8
  31
 0
   0
@@ -3743,23 +3731,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
 AcDbLine
  10
-251.75
+325.8
  20
-196
+63.8
  30
 0
  11
-251.75
+335.8
  21
-180
+63.8
  31
 0
   0
-CIRCLE
+LINE
   5
 A89
 330
@@ -3767,17 +3755,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbCircle
+AcDbLine
  10
-343
+335.8
  20
-145
- 40
-1.6
+63.8
+ 30
+0
+ 11
+335.8
+ 21
+41.8
+ 31
+0
   0
-LINE
+CIRCLE
   5
 A8A
 330
@@ -3785,23 +3779,17 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-290.25
+316.8
  20
-180
- 30
-0
- 11
-293.75
- 21
-180
- 31
-0
+70.8
+ 40
+1.6
   0
-LINE
+CIRCLE
   5
 A8B
 330
@@ -3809,21 +3797,15 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Middle_Deck
 100
-AcDbLine
+AcDbCircle
  10
-290.25
+338.8
  20
-196
- 30
-0
- 11
-290.25
- 21
-180
- 31
-0
+75.8
+ 40
+1.6
   0
 LINE
   5
@@ -3833,19 +3815,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-290.25
+251
  20
-196
+143.8
  30
 0
  11
-293.75
+248
  21
-196
+143.8
  31
 0
   0
@@ -3857,19 +3839,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-293.75
+248
  20
-196
+143.8
  30
 0
  11
-293.75
+248
  21
-180
+132.6
  31
 0
   0
@@ -3881,19 +3863,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-306.25
+251
  20
-180
+132.6
  30
 0
  11
-309.75
+248
  21
-180
+132.6
  31
 0
   0
@@ -3905,19 +3887,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-306.25
+251
  20
-196
+132.6
  30
 0
  11
-306.25
+251
  21
-180
+121.4
  31
 0
   0
@@ -3929,19 +3911,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-306.25
+251
  20
-196
+121.4
  30
 0
  11
-309.75
+248
  21
-196
+121.4
  31
 0
   0
@@ -3953,19 +3935,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-309.75
+248
  20
-196
+121.4
  30
 0
  11
-309.75
+248
  21
-180
+110.2
  31
 0
   0
@@ -3977,19 +3959,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-322.25
+251
  20
-180
+110.2
  30
 0
  11
-325.75
+248
  21
-180
+110.2
  31
 0
   0
@@ -4001,19 +3983,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-322.25
+251
  20
-196
+110.2
  30
 0
  11
-322.25
+251
  21
-180
+99
  31
 0
   0
@@ -4025,19 +4007,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-322.25
+347
  20
-196
+99
  30
 0
  11
-325.75
+251
  21
-196
+99
  31
 0
   0
@@ -4049,23 +4031,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-325.75
+347
  20
-196
+110.2
  30
 0
  11
-325.75
+347
  21
-180
+99
  31
 0
   0
-CIRCLE
+LINE
   5
 A96
 330
@@ -4073,15 +4055,21 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
-AcDbCircle
+AcDbLine
  10
-201
+350
  20
-249
- 40
-1.6
+110.2
+ 30
+0
+ 11
+347
+ 21
+110.2
+ 31
+0
   0
 LINE
   5
@@ -4091,19 +4079,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-318
+350
  20
-214
+121.4
  30
 0
  11
-336
+350
  21
-214
+110.2
  31
 0
   0
@@ -4115,19 +4103,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-318
+350
  20
-230
+121.4
  30
 0
  11
-318
+347
  21
-214
+121.4
  31
 0
   0
@@ -4139,19 +4127,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-318
+347
  20
-230
+132.6
  30
 0
  11
-336
+347
  21
-230
+121.4
  31
 0
   0
@@ -4163,23 +4151,23 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
 AcDbLine
  10
-336
+350
  20
-230
+132.6
  30
 0
  11
-336
+347
  21
-214
+132.6
  31
 0
   0
-CIRCLE
+LINE
   5
 A9B
 330
@@ -4187,15 +4175,21 @@ A02
 100
 AcDbEntity
   8
-Laser_Top_Lid
+Laser_Front_Wall
 100
-AcDbCircle
+AcDbLine
  10
-343
+350
  20
-249
- 40
-1.6
+143.8
+ 30
+0
+ 11
+350
+ 21
+132.6
+ 31
+0
   0
 LINE
   5
@@ -4209,15 +4203,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-366
+350
  20
-30.3333
+143.8
  30
 0
  11
-363
+347
  21
-30.3333
+143.8
  31
 0
   0
@@ -4233,15 +4227,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-363
+347
  20
-30.3333
+155
  30
 0
  11
-363
+347
  21
-17.6667
+143.8
  31
 0
   0
@@ -4257,15 +4251,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-366
+347
  20
-17.6667
+155
  30
 0
  11
-363
+327.8
  21
-17.6667
+155
  31
 0
   0
@@ -4281,15 +4275,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-366
+327.8
  20
-17.6667
+158
  30
 0
  11
-366
+327.8
  21
-5
+155
  31
 0
   0
@@ -4305,15 +4299,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-518
+327.8
  20
-5
+158
  30
 0
  11
-366
+308.6
  21
-5
+158
  31
 0
   0
@@ -4329,15 +4323,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-518
+308.6
  20
-17.6667
+158
  30
 0
  11
-518
+308.6
  21
-5
+155
  31
 0
   0
@@ -4353,15 +4347,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-521
+308.6
  20
-17.6667
+155
  30
 0
  11
-518
+289.4
  21
-17.6667
+155
  31
 0
   0
@@ -4377,15 +4371,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-521
+289.4
  20
-30.3333
+158
  30
 0
  11
-521
+289.4
  21
-17.6667
+155
  31
 0
   0
@@ -4401,15 +4395,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-521
+289.4
  20
-30.3333
+158
  30
 0
  11
-518
+270.2
  21
-30.3333
+158
  31
 0
   0
@@ -4425,15 +4419,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-518
+270.2
  20
-43
+158
  30
 0
  11
-518
+270.2
  21
-30.3333
+155
  31
 0
   0
@@ -4449,15 +4443,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-518
+270.2
  20
-43
+155
  30
 0
  11
-496.286
+251
  21
-43
+155
  31
 0
   0
@@ -4473,15 +4467,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-496.286
+251
  20
-46
+155
  30
 0
  11
-496.286
+251
  21
-43
+143.8
  31
 0
   0
@@ -4497,15 +4491,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-496.286
+276
  20
-46
+119
  30
 0
  11
-474.571
+276
  21
-46
+106
  31
 0
   0
@@ -4521,15 +4515,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-474.571
+276
  20
-46
+106
  30
 0
  11
-474.571
+273
  21
-43
+106
  31
 0
   0
@@ -4545,15 +4539,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-474.571
+273
  20
-43
+119
  30
 0
  11
-452.857
+273
  21
-43
+106
  31
 0
   0
@@ -4569,15 +4563,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-452.857
+276
  20
-46
+119
  30
 0
  11
-452.857
+273
  21
-43
+119
  31
 0
   0
@@ -4593,15 +4587,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-452.857
+292
  20
-46
+119
  30
 0
  11
-431.143
+292
  21
-46
+106
  31
 0
   0
@@ -4617,15 +4611,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-431.143
+292
  20
-46
+106
  30
 0
  11
-431.143
+289
  21
-43
+106
  31
 0
   0
@@ -4641,15 +4635,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-431.143
+289
  20
-43
+119
  30
 0
  11
-409.429
+289
  21
-43
+106
  31
 0
   0
@@ -4665,15 +4659,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-409.429
+292
  20
-46
+119
  30
 0
  11
-409.429
+289
  21
-43
+119
  31
 0
   0
@@ -4689,15 +4683,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-409.429
+308
  20
-46
+119
  30
 0
  11
-387.714
+308
  21
-46
+106
  31
 0
   0
@@ -4713,15 +4707,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-387.714
+308
  20
-46
+106
  30
 0
  11
-387.714
+305
  21
-43
+106
  31
 0
   0
@@ -4737,15 +4731,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-387.714
+305
  20
-43
+119
  30
 0
  11
-366
+305
  21
-43
+106
  31
 0
   0
@@ -4761,15 +4755,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-366
+308
  20
-43
+119
  30
 0
  11
-366
+305
  21
-30.3333
+119
  31
 0
   0
@@ -4785,15 +4779,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-397
+328
  20
-29
+119
  30
 0
  11
-397
+328
  21
-15
+106
  31
 0
   0
@@ -4809,15 +4803,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-397
+328
  20
-15
+106
  30
 0
  11
-394
+325
  21
-15
+106
  31
 0
   0
@@ -4833,15 +4827,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-394
+325
  20
-29
+119
  30
 0
  11
-394
+325
  21
-15
+106
  31
 0
   0
@@ -4857,15 +4851,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-397
+328
  20
-29
+119
  30
 0
  11
-394
+325
  21
-29
+119
  31
 0
   0
@@ -4881,15 +4875,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-413
+276
  20
-29
+146
  30
 0
  11
-413
+276
  21
-15
+133
  31
 0
   0
@@ -4905,15 +4899,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-413
+276
  20
-15
+133
  30
 0
  11
-410
+273
  21
-15
+133
  31
 0
   0
@@ -4929,15 +4923,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-410
+273
  20
-29
+146
  30
 0
  11
-410
+273
  21
-15
+133
  31
 0
   0
@@ -4953,15 +4947,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-413
+276
  20
-29
+146
  30
 0
  11
-410
+273
  21
-29
+146
  31
 0
   0
@@ -4977,15 +4971,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-429
+290
  20
-29
+146
  30
 0
  11
-429
+290
  21
-15
+133
  31
 0
   0
@@ -5001,15 +4995,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-429
+290
  20
-15
+133
  30
 0
  11
-426
+287
  21
-15
+133
  31
 0
   0
@@ -5025,15 +5019,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-426
+287
  20
-29
+146
  30
 0
  11
-426
+287
  21
-15
+133
  31
 0
   0
@@ -5049,19 +5043,19 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-429
+290
  20
-29
+146
  30
 0
  11
-426
+287
  21
-29
+146
  31
 0
   0
-CIRCLE
+LINE
   5
 AC0
 330
@@ -5071,13 +5065,19 @@ AcDbEntity
   8
 Laser_Front_Wall
 100
-AcDbCircle
+AcDbLine
  10
-445
+304
  20
-23
- 40
-6.1
+146
+ 30
+0
+ 11
+304
+ 21
+133
+ 31
+0
   0
 LINE
   5
@@ -5091,15 +5091,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-475
+304
  20
-29
+133
  30
 0
  11
-475
+301
  21
-15
+133
  31
 0
   0
@@ -5115,15 +5115,15 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-475
+301
  20
-15
+146
  30
 0
  11
-472
+301
  21
-15
+133
  31
 0
   0
@@ -5139,19 +5139,19 @@ Laser_Front_Wall
 100
 AcDbLine
  10
-472
+304
  20
-29
+146
  30
 0
  11
-472
+301
  21
-15
+146
  31
 0
   0
-LINE
+CIRCLE
   5
 AC4
 330
@@ -5161,19 +5161,13 @@ AcDbEntity
   8
 Laser_Front_Wall
 100
-AcDbLine
+AcDbCircle
  10
-475
+331
  20
-29
- 30
-0
- 11
-472
- 21
-29
- 31
-0
+140
+ 40
+6.1
   0
 LINE
   5
@@ -5183,19 +5177,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Front_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-491
+361
  20
-29
+49.8
  30
 0
  11
-491
+358
  21
-15
+49.8
  31
 0
   0
@@ -5207,19 +5201,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Front_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-491
+358
  20
-15
+49.8
  30
 0
  11
-488
+358
  21
-15
+38.6
  31
 0
   0
@@ -5231,19 +5225,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Front_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-488
+361
  20
-29
+38.6
  30
 0
  11
-488
+358
  21
-15
+38.6
  31
 0
   0
@@ -5255,19 +5249,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Front_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-491
+361
  20
-29
+38.6
  30
 0
  11
-488
+361
  21
-29
+27.4
  31
 0
   0
@@ -5283,15 +5277,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-366
+361
  20
-84.3333
+27.4
  30
 0
  11
-363
+358
  21
-84.3333
+27.4
  31
 0
   0
@@ -5307,15 +5301,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-363
+358
  20
-84.3333
+27.4
  30
 0
  11
-363
+358
  21
-71.6667
+16.2
  31
 0
   0
@@ -5331,15 +5325,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-366
+361
  20
-71.6667
+16.2
  30
 0
  11
-363
+358
  21
-71.6667
+16.2
  31
 0
   0
@@ -5355,15 +5349,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-366
+361
  20
-71.6667
+16.2
  30
 0
  11
-366
+361
  21
-59
+5
  31
 0
   0
@@ -5379,15 +5373,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-518
+457
  20
-59
+5
  30
 0
  11
-366
+361
  21
-59
+5
  31
 0
   0
@@ -5403,15 +5397,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-518
+457
  20
-71.6667
+16.2
  30
 0
  11
-518
+457
  21
-59
+5
  31
 0
   0
@@ -5427,15 +5421,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-521
+460
  20
-71.6667
+16.2
  30
 0
  11
-518
+457
  21
-71.6667
+16.2
  31
 0
   0
@@ -5451,15 +5445,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-521
+460
  20
-84.3333
+27.4
  30
 0
  11
-521
+460
  21
-71.6667
+16.2
  31
 0
   0
@@ -5475,15 +5469,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-521
+460
  20
-84.3333
+27.4
  30
 0
  11
-518
+457
  21
-84.3333
+27.4
  31
 0
   0
@@ -5499,15 +5493,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-518
+457
  20
-97
+38.6
  30
 0
  11
-518
+457
  21
-84.3333
+27.4
  31
 0
   0
@@ -5523,15 +5517,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-518
+460
  20
-97
+38.6
  30
 0
  11
-496.286
+457
  21
-97
+38.6
  31
 0
   0
@@ -5547,15 +5541,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-496.286
+460
  20
-100
+49.8
  30
 0
  11
-496.286
+460
  21
-97
+38.6
  31
 0
   0
@@ -5571,15 +5565,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-496.286
+460
  20
-100
+49.8
  30
 0
  11
-474.571
+457
  21
-100
+49.8
  31
 0
   0
@@ -5595,15 +5589,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-474.571
+457
  20
-100
+61
  30
 0
  11
-474.571
+457
  21
-97
+49.8
  31
 0
   0
@@ -5619,15 +5613,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-474.571
+457
  20
-97
+61
  30
 0
  11
-452.857
+437.8
  21
-97
+61
  31
 0
   0
@@ -5643,15 +5637,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-452.857
+437.8
  20
-100
+64
  30
 0
  11
-452.857
+437.8
  21
-97
+61
  31
 0
   0
@@ -5667,15 +5661,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-452.857
+437.8
  20
-100
+64
  30
 0
  11
-431.143
+418.6
  21
-100
+64
  31
 0
   0
@@ -5691,15 +5685,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-431.143
+418.6
  20
-100
+64
  30
 0
  11
-431.143
+418.6
  21
-97
+61
  31
 0
   0
@@ -5715,15 +5709,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-431.143
+418.6
  20
-97
+61
  30
 0
  11
-409.429
+399.4
  21
-97
+61
  31
 0
   0
@@ -5739,15 +5733,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-409.429
+399.4
  20
-100
+64
  30
 0
  11
-409.429
+399.4
  21
-97
+61
  31
 0
   0
@@ -5763,15 +5757,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-409.429
+399.4
  20
-100
+64
  30
 0
  11
-387.714
+380.2
  21
-100
+64
  31
 0
   0
@@ -5787,15 +5781,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-387.714
+380.2
  20
-100
+64
  30
 0
  11
-387.714
+380.2
  21
-97
+61
  31
 0
   0
@@ -5811,15 +5805,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-387.714
+380.2
  20
-97
+61
  30
 0
  11
-366
+361
  21
-97
+61
  31
 0
   0
@@ -5835,15 +5829,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-366
+361
  20
-97
+61
  30
 0
  11
-366
+361
  21
-84.3333
+49.8
  31
 0
   0
@@ -5859,15 +5853,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-399
+384
  20
-83
+25
  30
 0
  11
-399
+384
  21
-69
+12
  31
 0
   0
@@ -5883,15 +5877,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-399
+384
  20
-69
+12
  30
 0
  11
-396
+381
  21
-69
+12
  31
 0
   0
@@ -5907,15 +5901,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-396
+381
  20
-83
+25
  30
 0
  11
-396
+381
  21
-69
+12
  31
 0
   0
@@ -5931,15 +5925,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-399
+384
  20
-83
+25
  30
 0
  11
-396
+381
  21
-83
+25
  31
 0
   0
@@ -5955,15 +5949,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-419
+402
  20
-83
+25
  30
 0
  11
-419
+402
  21
-69
+12
  31
 0
   0
@@ -5979,15 +5973,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-419
+402
  20
-69
+12
  30
 0
  11
-416
+399
  21
-69
+12
  31
 0
   0
@@ -6003,15 +5997,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-416
+399
  20
-83
+25
  30
 0
  11
-416
+399
  21
-69
+12
  31
 0
   0
@@ -6027,15 +6021,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-419
+402
  20
-83
+25
  30
 0
  11
-416
+399
  21
-83
+25
  31
 0
   0
@@ -6051,15 +6045,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-439
+420
  20
-83
+25
  30
 0
  11
-439
+420
  21
-69
+12
  31
 0
   0
@@ -6075,15 +6069,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-439
+420
  20
-69
+12
  30
 0
  11
-436
+417
  21
-69
+12
  31
 0
   0
@@ -6099,15 +6093,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-436
+417
  20
-83
+25
  30
 0
  11
-436
+417
  21
-69
+12
  31
 0
   0
@@ -6123,15 +6117,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-439
+420
  20
-83
+25
  30
 0
  11
-436
+417
  21
-83
+25
  31
 0
   0
@@ -6147,15 +6141,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-469
+438
  20
-83
+25
  30
 0
  11
-469
+438
  21
-69
+12
  31
 0
   0
@@ -6171,15 +6165,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-469
+438
  20
-69
+12
  30
 0
  11
-466
+435
  21
-69
+12
  31
 0
   0
@@ -6195,15 +6189,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-466
+435
  20
-83
+25
  30
 0
  11
-466
+435
  21
-69
+12
  31
 0
   0
@@ -6219,15 +6213,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-469
+438
  20
-83
+25
  30
 0
  11
-466
+435
  21
-83
+25
  31
 0
   0
@@ -6243,15 +6237,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-489
+384
  20
-83
+52
  30
 0
  11
-489
+384
  21
-69
+39
  31
 0
   0
@@ -6267,15 +6261,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-489
+384
  20
-69
+39
  30
 0
  11
-486
+381
  21
-69
+39
  31
 0
   0
@@ -6291,15 +6285,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-486
+381
  20
-83
+52
  30
 0
  11
-486
+381
  21
-69
+39
  31
 0
   0
@@ -6315,15 +6309,15 @@ Laser_Back_Wall
 100
 AcDbLine
  10
-489
+384
  20
-83
+52
  30
 0
  11
-486
+381
  21
-83
+52
  31
 0
   0
@@ -6335,19 +6329,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-363
+402
  20
-138.333
+52
  30
 0
  11
-363
+402
  21
-151
+39
  31
 0
   0
@@ -6359,19 +6353,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-366
+402
  20
-138.333
+39
  30
 0
  11
-363
+399
  21
-138.333
+39
  31
 0
   0
@@ -6383,19 +6377,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-366
+399
  20
-125.667
+52
  30
 0
  11
-366
+399
  21
-138.333
+39
  31
 0
   0
@@ -6407,19 +6401,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-366
+402
  20
-125.667
+52
  30
 0
  11
-363
+399
  21
-125.667
+52
  31
 0
   0
@@ -6431,19 +6425,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-363
+420
  20
-113
+52
  30
 0
  11
-363
+420
  21
-125.667
+39
  31
 0
   0
@@ -6455,19 +6449,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-483
+420
  20
-113
+39
  30
 0
  11
-363
+417
  21
-113
+39
  31
 0
   0
@@ -6479,19 +6473,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-483
+417
  20
-113
+52
  30
 0
  11
-483
+417
  21
-125.667
+39
  31
 0
   0
@@ -6503,19 +6497,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-483
+420
  20
-125.667
+52
  30
 0
  11
-480
+417
  21
-125.667
+52
  31
 0
   0
@@ -6527,19 +6521,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-480
+438
  20
-125.667
+52
  30
 0
  11
-480
+438
  21
-138.333
+39
  31
 0
   0
@@ -6551,19 +6545,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-483
+438
  20
-138.333
+39
  30
 0
  11
-480
+435
  21
-138.333
+39
  31
 0
   0
@@ -6575,19 +6569,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-483
+435
  20
-138.333
+52
  30
 0
  11
-483
+435
  21
-151
+39
  31
 0
   0
@@ -6599,19 +6593,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Left_Wall
+Laser_Back_Wall
 100
 AcDbLine
  10
-457.2
+438
  20
-151
+52
  30
 0
  11
-483
+435
  21
-151
+52
  31
 0
   0
@@ -6627,15 +6621,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-457.2
+358
  20
-151
+120.8
  30
 0
  11
-457.2
+358
  21
-154
+132
  31
 0
   0
@@ -6651,15 +6645,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-457.2
+361
  20
-154
+120.8
  30
 0
  11
-434.4
+358
  21
-154
+120.8
  31
 0
   0
@@ -6675,15 +6669,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-434.4
+361
  20
-151
+109.6
  30
 0
  11
-434.4
+361
  21
-154
+120.8
  31
 0
   0
@@ -6699,15 +6693,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-434.4
+361
  20
-151
+109.6
  30
 0
  11
-411.6
+358
  21
-151
+109.6
  31
 0
   0
@@ -6723,15 +6717,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-411.6
+358
  20
-151
+98.4
  30
 0
  11
-411.6
+358
  21
-154
+109.6
  31
 0
   0
@@ -6747,15 +6741,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-411.6
+361
  20
-154
+98.4
  30
 0
  11
-388.8
+358
  21
-154
+98.4
  31
 0
   0
@@ -6771,15 +6765,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-388.8
+361
  20
-151
+87.2
  30
 0
  11
-388.8
+361
  21
-154
+98.4
  31
 0
   0
@@ -6795,15 +6789,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-363
+361
  20
-151
+87.2
  30
 0
  11
-388.8
+358
  21
-151
+87.2
  31
 0
   0
@@ -6819,15 +6813,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-394
+358
  20
-137
+76
  30
 0
  11
-391
+358
  21
-137
+87.2
  31
 0
   0
@@ -6843,15 +6837,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-394
+440
  20
-123
+76
  30
 0
  11
-394
+358
  21
-137
+76
  31
 0
   0
@@ -6867,15 +6861,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-394
+440
  20
-123
+76
  30
 0
  11
-391
+440
  21
-123
+87.2
  31
 0
   0
@@ -6891,15 +6885,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-391
+440
  20
-123
+87.2
  30
 0
  11
-391
+437
  21
-137
+87.2
  31
 0
   0
@@ -6915,15 +6909,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-406
+437
  20
-137
+87.2
  30
 0
  11
-403
+437
  21
-137
+98.4
  31
 0
   0
@@ -6939,15 +6933,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-406
+440
  20
-123
+98.4
  30
 0
  11
-406
+437
  21
-137
+98.4
  31
 0
   0
@@ -6963,15 +6957,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-406
+440
  20
-123
+98.4
  30
 0
  11
-403
+440
  21
-123
+109.6
  31
 0
   0
@@ -6987,15 +6981,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-403
+440
  20
-123
+109.6
  30
 0
  11
-403
+437
  21
-137
+109.6
  31
 0
   0
@@ -7011,15 +7005,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-460
+437
  20
-137
+109.6
  30
 0
  11
-457
+437
  21
-137
+120.8
  31
 0
   0
@@ -7035,15 +7029,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-460
+440
  20
-123
+120.8
  30
 0
  11
-460
+437
  21
-137
+120.8
  31
 0
   0
@@ -7059,15 +7053,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-460
+440
  20
-123
+120.8
  30
 0
  11
-457
+440
  21
-123
+132
  31
 0
   0
@@ -7083,15 +7077,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-457
+421.8
  20
-123
+132
  30
 0
  11
-457
+440
  21
-137
+132
  31
 0
   0
@@ -7107,15 +7101,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-438
+421.8
  20
-145
+132
  30
 0
  11
-422
+421.8
  21
-145
+135
  31
 0
   0
@@ -7131,15 +7125,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-438
+421.8
  20
-130
+135
  30
 0
  11
-438
+406.6
  21
-145
+135
  31
 0
   0
@@ -7155,15 +7149,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-438
+406.6
  20
-130
+132
  30
 0
  11
-422
+406.6
  21
-130
+135
  31
 0
   0
@@ -7179,15 +7173,15 @@ Laser_Left_Wall
 100
 AcDbLine
  10
-422
+406.6
  20
-130
+132
  30
 0
  11
-422
+391.4
  21
-145
+132
  31
 0
   0
@@ -7199,19 +7193,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-363
+391.4
  20
-192.333
+132
  30
 0
  11
-363
+391.4
  21
-205
+135
  31
 0
   0
@@ -7223,19 +7217,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-366
+391.4
  20
-192.333
+135
  30
 0
  11
-363
+376.2
  21
-192.333
+135
  31
 0
   0
@@ -7247,19 +7241,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-366
+376.2
  20
-179.667
+132
  30
 0
  11
-366
+376.2
  21
-192.333
+135
  31
 0
   0
@@ -7271,19 +7265,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-366
+358
  20
-179.667
+132
  30
 0
  11
-363
+376.2
  21
-179.667
+132
  31
 0
   0
@@ -7295,19 +7289,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-363
+385
  20
-167
+96
  30
 0
  11
-363
+382
  21
-179.667
+96
  31
 0
   0
@@ -7319,19 +7313,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-483
+385
  20
-167
+83
  30
 0
  11
-363
+385
  21
-167
+96
  31
 0
   0
@@ -7343,19 +7337,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-483
+385
  20
-167
+83
  30
 0
  11
-483
+382
  21
-179.667
+83
  31
 0
   0
@@ -7367,19 +7361,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-483
+382
  20
-179.667
+83
  30
 0
  11
-480
+382
  21
-179.667
+96
  31
 0
   0
@@ -7391,19 +7385,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-480
+401
  20
-179.667
+96
  30
 0
  11
-480
+398
  21
-192.333
+96
  31
 0
   0
@@ -7415,19 +7409,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-483
+401
  20
-192.333
+83
  30
 0
  11
-480
+401
  21
-192.333
+96
  31
 0
   0
@@ -7439,19 +7433,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-483
+401
  20
-192.333
+83
  30
 0
  11
-483
+398
  21
-205
+83
  31
 0
   0
@@ -7463,19 +7457,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-457.2
+398
  20
-205
+83
  30
 0
  11
-483
+398
  21
-205
+96
  31
 0
   0
@@ -7487,19 +7481,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-457.2
+417
  20
-205
+96
  30
 0
  11
-457.2
+414
  21
-208
+96
  31
 0
   0
@@ -7511,19 +7505,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-457.2
+417
  20
-208
+83
  30
 0
  11
-434.4
+417
  21
-208
+96
  31
 0
   0
@@ -7535,19 +7529,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-434.4
+417
  20
-205
+83
  30
 0
  11
-434.4
+414
  21
-208
+83
  31
 0
   0
@@ -7559,19 +7553,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-434.4
+414
  20
-205
+83
  30
 0
  11
-411.6
+414
  21
-205
+96
  31
 0
   0
@@ -7583,19 +7577,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-411.6
+397
  20
-205
+127
  30
 0
  11
-411.6
+381
  21
-208
+127
  31
 0
   0
@@ -7607,19 +7601,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-411.6
+397
  20
-208
+112
  30
 0
  11
-388.8
+397
  21
-208
+127
  31
 0
   0
@@ -7631,19 +7625,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-388.8
+397
  20
-205
+112
  30
 0
  11
-388.8
+381
  21
-208
+112
  31
 0
   0
@@ -7655,19 +7649,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-363
+381
  20
-205
+112
  30
 0
  11
-388.8
+381
  21
-205
+127
  31
 0
   0
@@ -7679,19 +7673,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-424
+411
  20
-191
+123
  30
 0
  11
-421
+408
  21
-191
+123
  31
 0
   0
@@ -7703,19 +7697,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-424
+411
  20
-177
+110
  30
 0
  11
-424
+411
  21
-191
+123
  31
 0
   0
@@ -7727,19 +7721,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-424
+411
  20
-177
+110
  30
 0
  11
-421
+408
  21
-177
+110
  31
 0
   0
@@ -7751,19 +7745,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-421
+408
  20
-177
+110
  30
 0
  11
-421
+408
  21
-191
+123
  31
 0
   0
@@ -7775,19 +7769,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-432
+419
  20
-191
+123
  30
 0
  11
-429
+416
  21
-191
+123
  31
 0
   0
@@ -7799,19 +7793,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-432
+419
  20
-177
+110
  30
 0
  11
-432
+419
  21
-191
+123
  31
 0
   0
@@ -7823,19 +7817,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-432
+419
  20
-177
+110
  30
 0
  11
-429
+416
  21
-177
+110
  31
 0
   0
@@ -7847,19 +7841,19 @@ A02
 100
 AcDbEntity
   8
-Laser_Right_Wall
+Laser_Left_Wall
 100
 AcDbLine
  10
-429
+416
  20
-177
+110
  30
 0
  11
-429
+416
  21
-191
+123
  31
 0
   0
@@ -7875,15 +7869,15 @@ Laser_Right_Wall
 100
 AcDbLine
  10
-410
+358
  20
-195
+191.8
  30
 0
  11
-396
+358
  21
-195
+203
  31
 0
   0
@@ -7899,15 +7893,15 @@ Laser_Right_Wall
 100
 AcDbLine
  10
-410
+361
  20
-185
+191.8
  30
 0
  11
-410
+358
  21
-195
+191.8
  31
 0
   0
@@ -7923,15 +7917,15 @@ Laser_Right_Wall
 100
 AcDbLine
  10
-410
+361
  20
-185
+180.6
  30
 0
  11
-396
+361
  21
-185
+191.8
  31
 0
   0
@@ -7947,15 +7941,15 @@ Laser_Right_Wall
 100
 AcDbLine
  10
-396
+361
  20
-185
+180.6
  30
 0
  11
-396
+358
  21
-195
+180.6
  31
 0
   0
@@ -7971,15 +7965,15 @@ Laser_Right_Wall
 100
 AcDbLine
  10
-460
+358
  20
-195
+169.4
  30
 0
  11
-446
+358
  21
-195
+180.6
  31
 0
   0
@@ -7995,15 +7989,15 @@ Laser_Right_Wall
 100
 AcDbLine
  10
-460
+361
  20
-185
+169.4
  30
 0
  11
-460
+358
  21
-195
+169.4
  31
 0
   0
@@ -8019,15 +8013,15 @@ Laser_Right_Wall
 100
 AcDbLine
  10
-460
+361
  20
-185
+158.2
  30
 0
  11
-446
+361
  21
-185
+169.4
  31
 0
   0
@@ -8043,15 +8037,975 @@ Laser_Right_Wall
 100
 AcDbLine
  10
-446
+361
  20
-185
+158.2
  30
 0
  11
-446
+358
  21
-195
+158.2
+ 31
+0
+  0
+LINE
+  5
+B3D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+358
+ 20
+147
+ 30
+0
+ 11
+358
+ 21
+158.2
+ 31
+0
+  0
+LINE
+  5
+B3E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+440
+ 20
+147
+ 30
+0
+ 11
+358
+ 21
+147
+ 31
+0
+  0
+LINE
+  5
+B3F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+440
+ 20
+147
+ 30
+0
+ 11
+440
+ 21
+158.2
+ 31
+0
+  0
+LINE
+  5
+B40
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+440
+ 20
+158.2
+ 30
+0
+ 11
+437
+ 21
+158.2
+ 31
+0
+  0
+LINE
+  5
+B41
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+437
+ 20
+158.2
+ 30
+0
+ 11
+437
+ 21
+169.4
+ 31
+0
+  0
+LINE
+  5
+B42
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+440
+ 20
+169.4
+ 30
+0
+ 11
+437
+ 21
+169.4
+ 31
+0
+  0
+LINE
+  5
+B43
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+440
+ 20
+169.4
+ 30
+0
+ 11
+440
+ 21
+180.6
+ 31
+0
+  0
+LINE
+  5
+B44
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+440
+ 20
+180.6
+ 30
+0
+ 11
+437
+ 21
+180.6
+ 31
+0
+  0
+LINE
+  5
+B45
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+437
+ 20
+180.6
+ 30
+0
+ 11
+437
+ 21
+191.8
+ 31
+0
+  0
+LINE
+  5
+B46
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+440
+ 20
+191.8
+ 30
+0
+ 11
+437
+ 21
+191.8
+ 31
+0
+  0
+LINE
+  5
+B47
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+440
+ 20
+191.8
+ 30
+0
+ 11
+440
+ 21
+203
+ 31
+0
+  0
+LINE
+  5
+B48
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+421.8
+ 20
+203
+ 30
+0
+ 11
+440
+ 21
+203
+ 31
+0
+  0
+LINE
+  5
+B49
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+421.8
+ 20
+203
+ 30
+0
+ 11
+421.8
+ 21
+206
+ 31
+0
+  0
+LINE
+  5
+B4A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+421.8
+ 20
+206
+ 30
+0
+ 11
+406.6
+ 21
+206
+ 31
+0
+  0
+LINE
+  5
+B4B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+406.6
+ 20
+203
+ 30
+0
+ 11
+406.6
+ 21
+206
+ 31
+0
+  0
+LINE
+  5
+B4C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+406.6
+ 20
+203
+ 30
+0
+ 11
+391.4
+ 21
+203
+ 31
+0
+  0
+LINE
+  5
+B4D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+391.4
+ 20
+203
+ 30
+0
+ 11
+391.4
+ 21
+206
+ 31
+0
+  0
+LINE
+  5
+B4E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+391.4
+ 20
+206
+ 30
+0
+ 11
+376.2
+ 21
+206
+ 31
+0
+  0
+LINE
+  5
+B4F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+376.2
+ 20
+203
+ 30
+0
+ 11
+376.2
+ 21
+206
+ 31
+0
+  0
+LINE
+  5
+B50
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+358
+ 20
+203
+ 30
+0
+ 11
+376.2
+ 21
+203
+ 31
+0
+  0
+LINE
+  5
+B51
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+391
+ 20
+169
+ 30
+0
+ 11
+377
+ 21
+169
+ 31
+0
+  0
+LINE
+  5
+B52
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+391
+ 20
+159
+ 30
+0
+ 11
+391
+ 21
+169
+ 31
+0
+  0
+LINE
+  5
+B53
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+391
+ 20
+159
+ 30
+0
+ 11
+377
+ 21
+159
+ 31
+0
+  0
+LINE
+  5
+B54
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+377
+ 20
+159
+ 30
+0
+ 11
+377
+ 21
+169
+ 31
+0
+  0
+LINE
+  5
+B55
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+423
+ 20
+169
+ 30
+0
+ 11
+409
+ 21
+169
+ 31
+0
+  0
+LINE
+  5
+B56
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+423
+ 20
+159
+ 30
+0
+ 11
+423
+ 21
+169
+ 31
+0
+  0
+LINE
+  5
+B57
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+423
+ 20
+159
+ 30
+0
+ 11
+409
+ 21
+159
+ 31
+0
+  0
+LINE
+  5
+B58
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+409
+ 20
+159
+ 30
+0
+ 11
+409
+ 21
+169
+ 31
+0
+  0
+LINE
+  5
+B59
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+383
+ 20
+194
+ 30
+0
+ 11
+380
+ 21
+194
+ 31
+0
+  0
+LINE
+  5
+B5A
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+383
+ 20
+181
+ 30
+0
+ 11
+383
+ 21
+194
+ 31
+0
+  0
+LINE
+  5
+B5B
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+383
+ 20
+181
+ 30
+0
+ 11
+380
+ 21
+181
+ 31
+0
+  0
+LINE
+  5
+B5C
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+380
+ 20
+181
+ 30
+0
+ 11
+380
+ 21
+194
+ 31
+0
+  0
+LINE
+  5
+B5D
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+393
+ 20
+194
+ 30
+0
+ 11
+390
+ 21
+194
+ 31
+0
+  0
+LINE
+  5
+B5E
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+393
+ 20
+181
+ 30
+0
+ 11
+393
+ 21
+194
+ 31
+0
+  0
+LINE
+  5
+B5F
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+393
+ 20
+181
+ 30
+0
+ 11
+390
+ 21
+181
+ 31
+0
+  0
+LINE
+  5
+B60
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+390
+ 20
+181
+ 30
+0
+ 11
+390
+ 21
+194
+ 31
+0
+  0
+LINE
+  5
+B61
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+403
+ 20
+194
+ 30
+0
+ 11
+400
+ 21
+194
+ 31
+0
+  0
+LINE
+  5
+B62
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+403
+ 20
+181
+ 30
+0
+ 11
+403
+ 21
+194
+ 31
+0
+  0
+LINE
+  5
+B63
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+403
+ 20
+181
+ 30
+0
+ 11
+400
+ 21
+181
+ 31
+0
+  0
+LINE
+  5
+B64
+330
+A02
+100
+AcDbEntity
+  8
+Laser_Right_Wall
+100
+AcDbLine
+ 10
+400
+ 20
+181
+ 30
+0
+ 11
+400
+ 21
+194
  31
 0
   0
