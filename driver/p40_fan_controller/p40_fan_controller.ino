@@ -14,9 +14,14 @@
  *   AUTO       -> Quay lai che do tu dong theo nhiet do (xoa khoa stall)
  *   FAILSAFE   -> Ep ve che do an toan 100%
  *   STATUS     -> In trang thai hien tai
+ *   ID / PING  -> Bat tay xac thuc dung mach P40 Fan Controller
  */
 
 #include <Arduino.h>
+
+// ===================== MA XAC THUC BAT TAY (HANDSHAKE) =====================
+// Sua password/ID nay giong voi DEFAULT_DEVICE_ID (hoac --device-id) ben Python daemon
+const char DEVICE_ID[] = "b134e06d429a0467445417a24308ce85b77ae350c4d461fa921e84d7dad7be60";
 
 // ===================== CAU HINH CHAN KET NOI =====================
 const int PIN_TACH    = 2;   // Chan doc xung Tach cua quat (INT0, INPUT_PULLUP)
@@ -335,6 +340,9 @@ void handleLine(char *line) {
     enterFailsafe("CMD", millis());
   } else if (strcmp(line, "STATUS") == 0) {
     sendStatus();
+  } else if (strcmp(line, "ID") == 0 || strcmp(line, "PING") == 0) {
+    Serial.print(F("ID:"));
+    Serial.println(DEVICE_ID);
   } else {
     Serial.println(F("ERR:UNKNOWN_CMD"));
   }

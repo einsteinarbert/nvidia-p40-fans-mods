@@ -19,7 +19,7 @@ import signal
 import subprocess
 import sys
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 try:
     import serial
@@ -33,6 +33,8 @@ except ImportError:
 LOG = logging.getLogger("p40-fan")
 RUNNING = True
 DEFAULT_STATUS_FILE = "/tmp/p40-fan-status.json"
+# Đặt giống const char DEVICE_ID[] trong p40_fan_controller.ino (hoặc truyền --device-id)
+DEFAULT_DEVICE_ID = "b134e06d429a0467445417a24308ce85b77ae350c4d461fa921e84d7dad7be60"
 
 
 def handle_signal(signum: int, _frame: Any) -> None:
@@ -41,22 +43,37 @@ def handle_signal(signum: int, _frame: Any) -> None:
     RUNNING = False
 
 
-def find_arduino_port() -> Optional[str]:
-    """Tự động tìm cổng Serial của Arduino Uno (/dev/ttyACM* hoặc /dev/ttyUSB*)."""
+def list_candidate_ports() -> List[str]:
+    """Liệt kê tất cả cổng USB-UART tiềm năng theo thứ tự ưu tiên."""
     known_vids = {0x2341, 0x2A03, 0x1A86, 0x0403, 0x10C4}
     ports = list(serial.tools.list_ports.comports())
 
+    prioritized: List[str] = []
+    others: List[str] = []
     for port in ports:
-        if port.vid in known_vids:
-            return port.device
-
-    for port in ports:
+        dev = port.device
+        if not dev or dev.startswith("/dev/ttyS"):
+            continue
         desc = (port.description or "").lower()
-        if "arduino" in desc or "ch340" in desc or "usb serial" in desc or "acm" in port.device.lower():
-            return port.device
+        is_arduino_like = (
+            port.vid in known_vids
+            or "arduino" in desc
+            or "ch340" in desc
+            or "usb serial" in desc
+            or "acm" in dev.lower()
+        )
+        if is_arduino_like:
+            prioritized.append(dev)
+        elif "usb" in dev.lower() or "acm" in dev.lower():
+            others.append(dev)
 
-    candidates = sorted(glob.glob("/dev/ttyACM*") + glob.glob("/dev/ttyUSB*"))
-    return candidates[0] if candidates else None
+    seen = set()
+    ordered: List[str] = []
+    for dev in prioritized + others + sorted(glob.glob("/dev/ttyACM*") + glob.glob("/dev/ttyUSB*")):
+        if dev not in seen:
+            seen.add(dev)
+            ordered.append(dev)
+    return ordered
 
 
 def resolve_gpu_index(gpu_arg: str, gpu_match: Optional[str]) -> Optional[str]:
@@ -248,8 +265,9 @@ def drain_serial_lines(
     log_stat: bool,
     state: Dict[str, Any],
     alerts: AlertManager,
-) -> None:
-    """Đọc các dòng phản hồi từ Arduino, cập nhật state và kích hoạt cảnh báo nếu kẹt quạt."""
+) -> bool:
+    """Đọc các dòng phản hồi từ Arduino, trả về True nếu nhận được phản hồi hợp lệ."""
+    received_valid = False
     while ser.in_waiting > 0:
         try:
             raw = ser.readline()
@@ -259,7 +277,10 @@ def drain_serial_lines(
         if not text:
             continue
 
-        if text.startswith("STAT,"):
+        if text == "OK" or text.startswith("OK:"):
+            received_valid = True
+        elif text.startswith("STAT,"):
+            received_valid = True
             parsed = parse_stat_line(text)
             if parsed:
                 state.update(parsed)
@@ -268,14 +289,109 @@ def drain_serial_lines(
             if log_stat:
                 LOG.info("[Arduino] %s", text)
         elif text.startswith("WARN:") or text.startswith("ERR:"):
+            received_valid = True
             LOG.warning("[Arduino] %s", text)
             if "FAN_STALL" in text:
                 state["stall"] = True
                 alerts.notify_fan_stall(state.get("rpm"), state.get("gpu_temp"))
-        elif text.startswith("INFO:") or text.startswith("BOOT:"):
+        elif text.startswith("INFO:") or text.startswith("BOOT:") or text.startswith("ID:"):
+            received_valid = True
             LOG.info("[Arduino] %s", text)
             if "FAN_RECOVERED" in text:
                 state["stall"] = False
+    return received_valid
+
+
+def verify_handshake(
+    ser: serial.Serial,
+    device_id: str,
+    state: Dict[str, Any],
+    alerts: AlertManager,
+) -> bool:
+    """Bắt tay xác thực thiết bị trả về đúng ID:<device_id>."""
+    # Chờ Arduino Uno khởi động xong qua DTR reset (tối đa 2.4s), thoát sớm ngay khi thấy BOOT/STAT
+    boot_deadline = time.monotonic() + 2.4
+    boot_seen = False
+    while RUNNING and time.monotonic() < boot_deadline and not boot_seen:
+        while ser.in_waiting > 0:
+            text = ser.readline().decode("utf-8", errors="replace").strip()
+            if not text:
+                continue
+            if text.startswith("BOOT:") or text.startswith("STAT,mode="):
+                if text.startswith("STAT,"):
+                    parsed = parse_stat_line(text)
+                    if parsed:
+                        state.update(parsed)
+                boot_seen = True
+                break
+        if not boot_seen:
+            time.sleep(0.1)
+
+    expected_reply = f"ID:{device_id}"
+    for _ in range(3):
+        if not RUNNING:
+            return False
+        ser.write(b"ID\n")
+        ser.flush()
+        wait_until = time.monotonic() + 0.6
+        while RUNNING and time.monotonic() < wait_until:
+            if ser.in_waiting > 0:
+                text = ser.readline().decode("utf-8", errors="replace").strip()
+                if text == expected_reply:
+                    LOG.info("[Handshake] Xác thực đúng DEVICE_ID thành công.")
+                    return True
+                if text.startswith("ID:"):
+                    LOG.warning("[Handshake] Sai DEVICE_ID (nhận %r, cần %r).", text, expected_reply)
+                    return False
+                if text.startswith("STAT,"):
+                    parsed = parse_stat_line(text)
+                    if parsed:
+                        state.update(parsed)
+            time.sleep(0.05)
+
+    drain_serial_lines(ser, log_stat=False, state=state, alerts=alerts)
+    return False
+
+
+def open_and_verify_port(
+    port: str,
+    args: argparse.Namespace,
+    state: Dict[str, Any],
+    alerts: AlertManager,
+) -> Optional[serial.Serial]:
+    """Mở cổng độc quyền (exclusive) và chạy bắt tay xác thực mạch."""
+    LOG.info("Đang thử kết nối %s (%d baud)...", port, args.baud)
+    try:
+        try:
+            ser = serial.Serial(port, args.baud, timeout=0.4, write_timeout=1.0, exclusive=True)
+        except TypeError:
+            ser = serial.Serial(port, args.baud, timeout=0.4, write_timeout=1.0)
+    except (serial.SerialException, OSError) as exc:
+        msg = str(exc)
+        if "lock" in msg.lower() or "busy" in msg.lower() or "resource" in msg.lower():
+            LOG.warning("Cổng %s đang bị tiến trình khác chiếm giữ (Serial Monitor?): %s", port, exc)
+        else:
+            LOG.warning("Không mở được cổng %s: %s", port, exc)
+        return None
+
+    try:
+        if args.no_handshake:
+            time.sleep(2.2)
+            ser.reset_input_buffer()
+            return ser
+
+        if verify_handshake(ser, args.device_id, state, alerts):
+            return ser
+
+        LOG.warning("Cổng %s không phản hồi chữ ký P40 Fan Controller (có thể là thiết bị USB khác) -> bỏ qua.", port)
+    except (serial.SerialException, OSError) as exc:
+        LOG.warning("Lỗi giao tiếp khi bắt tay cổng %s: %s", port, exc)
+
+    try:
+        ser.close()
+    except OSError:
+        pass
+    return None
 
 
 def run_loop(args: argparse.Namespace) -> int:
@@ -301,31 +417,35 @@ def run_loop(args: argparse.Namespace) -> int:
     sweep_start: Optional[float] = None
     last_sweep_idx = -1
 
+    last_rx_ts = 0.0
+
     while RUNNING:
-        # 1. Mở kết nối Serial nếu chưa kết nối
+        # 1. Mở kết nối Serial (khóa độc quyền + bắt tay xác thực đúng mạch P40)
         if ser is None or not ser.is_open:
-            port = args.port or find_arduino_port()
-            if not port:
+            candidates = [args.port] if args.port else list_candidate_ports()
+            if not candidates:
                 state["connected"] = False
                 state["mode"] = "DISCONNECTED"
                 state["updated_at"] = time.time()
                 write_status_json(args.status_file, state)
-                LOG.warning("Chưa tìm thấy cổng Serial của Arduino. Thử lại sau 2s...")
+                LOG.warning("Chưa tìm thấy cổng Serial USB nào. Thử lại sau 2s...")
                 time.sleep(2.0)
                 continue
 
-            try:
-                LOG.info("Đang kết nối Arduino tại %s (%d baud)...", port, args.baud)
-                ser = serial.Serial(port, args.baud, timeout=0.5, write_timeout=1.0)
-                time.sleep(2.2)  # Chờ Uno reset qua DTR xong
-                ser.reset_input_buffer()
-                state["connected"] = True
-                state["port"] = port
-                drain_serial_lines(ser, log_stat=True, state=state, alerts=alerts)
-            except (serial.SerialException, OSError) as exc:
-                LOG.error("Không mở được cổng %s: %s", port, exc)
-                ser = None
+            for port in candidates:
+                if not RUNNING:
+                    break
+                ser = open_and_verify_port(port, args, state, alerts)
+                if ser is not None:
+                    state["connected"] = True
+                    state["port"] = port
+                    last_rx_ts = time.monotonic()
+                    drain_serial_lines(ser, log_stat=True, state=state, alerts=alerts)
+                    break
+
+            if ser is None:
                 state["connected"] = False
+                state["port"] = None
                 state["mode"] = "DISCONNECTED"
                 state["updated_at"] = time.time()
                 write_status_json(args.status_file, state)
@@ -368,7 +488,13 @@ def run_loop(args: argparse.Namespace) -> int:
             show_stat = (now - last_stat_log) >= args.stat_interval
             if show_stat:
                 last_stat_log = now
-            drain_serial_lines(ser, log_stat=show_stat, state=state, alerts=alerts)
+            if drain_serial_lines(ser, log_stat=show_stat, state=state, alerts=alerts):
+                last_rx_ts = now
+
+            if not args.no_handshake and (now - last_rx_ts) > args.rx_timeout:
+                raise serial.SerialException(
+                    f"Quá {args.rx_timeout:.1f}s không nhận được phản hồi từ Arduino"
+                )
 
             state["connected"] = True
             state["updated_at"] = time.time()
@@ -462,6 +588,22 @@ def parse_args() -> argparse.Namespace:
         "--no-gui-alert",
         action="store_true",
         help="Tắt popup GUI cảnh báo (dùng cho server không có màn hình).",
+    )
+    parser.add_argument(
+        "--rx-timeout",
+        type=float,
+        default=6.0,
+        help="Timeout (giây) nếu Arduino không phản hồi -> tự đóng cổng bắt tay lại (mặc định: 6.0).",
+    )
+    parser.add_argument(
+        "--no-handshake",
+        action="store_true",
+        help="Bỏ qua bước bắt tay xác thực ID mạch (chỉ dùng để debug).",
+    )
+    parser.add_argument(
+        "--device-id",
+        default=DEFAULT_DEVICE_ID,
+        help=f"Mã/password xác thực khớp DEVICE_ID[] trên Arduino (mặc định: {DEFAULT_DEVICE_ID}).",
     )
     parser.add_argument(
         "--sim-temp",

@@ -142,6 +142,8 @@ Nguyên lý failsafe: dùng **Module Relay 5V** đặt jumper ở mức **`H` (H
    - Relay kêu **"tách"**, đèn `L` (`D13`) trên Arduino chuyển từ **nháy nhanh** sang **nháy chậm (1s/lần)**.
 
 3. **Cài chạy ngầm tự động khi khởi động (`systemd`):**
+   - Daemon mặc định khóa cổng độc quyền (`exclusive=True`), **bắt tay xác thực đúng `DEVICE_ID`** (khai báo ở đầu [p40_fan_controller.ino](./p40_fan_controller/p40_fan_controller.ino#L24) và `DEFAULT_DEVICE_ID` / `--device-id` trong [p40_fan_daemon.py](./host/p40_fan_daemon.py#L37)) để bỏ qua các USB UART lạ (ESP32, USB-RS485...), và tự ngắt tìm lại nếu quá `6s` không nhận được phản hồi.
+   - *(Khuyên dùng nếu cắm nhiều USB Serial thường xuyên)*: xem ID cố định bằng `ls -l /dev/serial/by-id/` rồi thêm `--port /dev/serial/by-id/<ten-thiet-bi>` vào `ExecStart` trong [p40-fan.service](./host/p40-fan.service) để không bao giờ động chạm tới các cổng USB khác.
    ```bash
    sudo cp /home/hieutt/Documents/free-cad/nvidia-p40/driver/host/p40-fan.service /etc/systemd/system/
    sudo systemctl daemon-reload
